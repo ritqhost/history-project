@@ -1,0 +1,11 @@
+# ẢNH TRÙNG ĐÃ BỎ
+
+| Giữ lại (#) | File giữ | Bản trùng đã bỏ |
+|---|---|---|
+| 21 | 1rnCuxFETnAXMNbnvhmESH3RHALiZ3oHrDxekLPN8X6XkeDj4AahQYTgobmJVHUt61lqD2MEAGrwRP7kOug4ZtT9uMGx9QC3I2Ir8XW0_EC6cReYq4d6P_zoGUgclB11mbAhmyaVs8KFrL5DlI2VwvuHo2KY8fvNoHY2KFTVrg-GdJWbWNm0VwhNucRyxzC5.jpeg (1920x1080) | 1rnCuxFETnAXMNbnvhmESH3RHALiZ3oHrDxekLPN8X6XkeDj4AahQYTgobmJVHUt61lqD2MEAGrwRP7kOug4ZtT9uMGx9QC3I2Ir8XW0_EC6cReYq4d6P_zoGUgclB11mbAhmyaVs8KFrL5DlI2VwvuHo2KY8fvNoHY2KFTVrg-GdJWbWNm0VwhNucRyxzC5__1_.jpeg |
+| 26 | 6OddhcwFb5kDe5KMBtKWjAxJdN3l3qPztKFtJcgGVnWnMylTJwaUbPG1hLY0Py7zxaygzC929-NnfxhpyA1iL5IOOYACo7cBOBe62oXrzreWUALYG5O3V4fqkmb2KdCSXh5FKFBXMKODdbvgCHDOf4inSbE1VBwpQw0dZrl2qc8PV-zikB09TqA0QBpJO0jC.jpeg (548x700) | 6OddhcwFb5kDe5KMBtKWjAxJdN3l3qPztKFtJcgGVnWnMylTJwaUbPG1hLY0Py7zxaygzC929-NnfxhpyA1iL5IOOYACo7cBOBe62oXrzreWUALYG5O3V4fqkmb2KdCSXh5FKFBXMKODdbvgCHDOf4inSbE1VBwpQw0dZrl2qc8PV-zikB09TqA0QBpJO0jC__1_.jpeg |
+| 36 | Декларация_и_договор_об_образовании_СССР_pdf.jpg (960x1320) | Declaration_and_Treaty_on_the_Creation_of_the_USSR-1922-page2.jpg |
+| 51 | Iiu1KcK1L56hVcjpS-MmMCOCB_usAuJ0itjHUlscsoiTnYqL0XG0ZZDmb_Ctlyg6ynEOuAKltKmVWqlt5MoI5nyU2mCv4YvkvbjcwXexq0kygLxHdgghXnXi_2ccUtLYcITFds_fHmpqlOOtw_LM2Bm0d1tiXZyxIfat99fNjRGm9tOzvl6pTLRK4-MAbCZc.jpeg (500x345) | Iiu1KcK1L56hVcjpS-MmMCOCB_usAuJ0itjHUlscsoiTnYqL0XG0ZZDmb_Ctlyg6ynEOuAKltKmVWqlt5MoI5nyU2mCv4YvkvbjcwXexq0kygLxHdgghXnXi_2ccUtLYcITFds_fHmpqlOOtw_LM2Bm0d1tiXZyxIfat99fNjRGm9tOzvl6pTLRK4-MAbCZc__1_.jpeg |
+| 57 | MwuHEss5ZEQjcBIw5n9xW9a4okWX1ZS3V_jxCQAPLwYJsLHmKBzpcOgOTH0jz0quBVa3PcXnB0U5vEVy5RMi3xJPSS9FbRWOALgl77_iIVptDxnHTbKk5WLssl5RdzDvOji1WM_W-EutEeFXj2V3xfCtkiadkWutHj0lY5nVi8dF7FF4ITBy8IJvderuw638.jpeg (3118x2000) | MwuHEss5ZEQjcBIw5n9xW9a4okWX1ZS3V_jxCQAPLwYJsLHmKBzpcOgOTH0jz0quBVa3PcXnB0U5vEVy5RMi3xJPSS9FbRWOALgl77_iIVptDxnHTbKk5WLssl5RdzDvOji1WM_W-EutEeFXj2V3xfCtkiadkWutHj0lY5nVi8dF7FF4ITBy8IJvderuw638__1_.jpeg |
+
+Ghi chú: ảnh "Lê-nin ở bàn làm việc" có 3 ảnh khác nhau (#01, #35, #64). #01 gần như trùng #35 nhưng thấp hơn nên đã loại. Hai trang văn bản cùng nội dung (bản Nga và bản Thổ Nhĩ Kỳ) chỉ là cùng trang đầu: giữ #66 và #36.

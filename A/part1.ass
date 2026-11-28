@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Default,Be Vietnam Pro,58,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,1,2,120,120,64,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:08.35,0:00:12.75,Default,,0,0,0,,Đầu thế kỉ XX, tình hình thế giới\Ncó nhiều biến động sâu sắc.
+Dialogue: 0,0:00:13.35,0:00:16.59,Default,,0,0,0,,Nước Nga, dưới sự cai trị\Ncủa chế độ Nga hoàng,
+Dialogue: 0,0:00:16.59,0:00:20.45,Default,,0,0,0,,tồn tại nhiều mâu thuẫn về\Nchính trị, kinh tế và xã hội.
+Dialogue: 0,0:00:21.05,0:00:25.75,Default,,0,0,0,,Đời sống nhân dân vô cùng khó khăn,\Nđặc biệt là công nhân và nông dân.
+Dialogue: 0,0:00:26.35,0:00:28.92,Default,,0,0,0,,Năm 1917,\NCách mạng tháng Mười Nga thắng lợi
+Dialogue: 0,0:00:28.92,0:00:32.55,Default,,0,0,0,,dưới sự lãnh đạo của Đảng Bôn-sê-vích\Nđứng đầu là V.I. Lê-nin.
+Dialogue: 0,0:00:33.15,0:00:35.44,Default,,0,0,0,,Chính quyền Xô viết được thành lập,
+Dialogue: 0,0:00:35.44,0:00:40.55,Default,,0,0,0,,mở ra một thời kì mới trong lịch sử\Nnước Nga và phong trào cách mạng thế giới.
+Dialogue: 0,0:00:41.15,0:00:43.25,Default,,0,0,0,,Tuy nhiên, thắng lợi của cách mạng
+Dialogue: 0,0:00:43.25,0:00:46.45,Default,,0,0,0,,chưa đồng nghĩa với việc\Nnhững khó khăn đã chấm dứt.
+Dialogue: 0,0:00:47.05,0:00:49.09,Default,,0,0,0,,Nước Nga tiếp tục phải đối mặt
+Dialogue: 0,0:00:49.09,0:00:53.25,Default,,0,0,0,,với cuộc nội chiến và sự\Ncan thiệp của các thế lực bên ngoài.
+Dialogue: 0,0:00:53.85,0:00:56.80,Default,,0,0,0,,Nền kinh tế bị chiến tranh\Ntàn phá nghiêm trọng,
+Dialogue: 0,0:00:56.80,0:00:59.75,Default,,0,0,0,,sản xuất đình trệ,\Nđời sống nhân dân thiếu thốn.
+Dialogue: 0,0:01:00.35,0:01:04.50,Default,,0,0,0,,Trong bối cảnh đó, tại nhiều vùng lãnh thổ\Nthuộc đế quốc Nga cũ,
+Dialogue: 0,0:01:04.50,0:01:07.75,Default,,0,0,0,,các nước cộng hòa Xô viết\Nlần lượt được thành lập.
+Dialogue: 0,0:01:08.35,0:01:12.75,Default,,0,0,0,,Nhu cầu liên kết giữa các nước\Ncộng hòa ngày càng trở nên cấp thiết.
