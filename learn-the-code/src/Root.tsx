@@ -1,0 +1,42 @@
+import React from 'react';
+import {Composition, Folder} from 'remotion';
+import {S01Title} from './scenes/S01Title';
+import {Generic} from './scenes/Generic';
+import {MapScene} from './scenes/MapScene';
+import {CardsScene} from './scenes/CardsScene';
+import {SPECS} from './specs';
+import {S02, S04, S05, S06, S07, S08} from './scenes/P1';
+
+const CUSTOM: {id: string; sec: number; C: React.FC}[] = [
+  {id: 'S02', sec: 5.0, C: S02},
+  {id: 'S04', sec: 5.3, C: S04},
+  {id: 'S05', sec: 6.8, C: S05},
+  {id: 'S06', sec: 8.0, C: S06},
+  {id: 'S07', sec: 5.9, C: S07},
+  {id: 'S08', sec: 6.8, C: S08},
+];
+
+const W = 1920;
+const H = 1080;
+const FPS = 30;
+
+export const RemotionRoot: React.FC = () => (
+  <Folder name="Scenes">
+    <Composition id="S01" component={S01Title} width={W} height={H} fps={FPS} durationInFrames={240} />
+    {CUSTOM.map((c) => (
+      <Composition key={c.id} id={c.id} component={c.C} width={W} height={H} fps={FPS} durationInFrames={Math.round(c.sec * FPS)} />
+    ))}
+    {SPECS.map((s) => (
+      <Composition
+        key={s.id}
+        id={s.id}
+        component={(s.kind === 'map' ? MapScene : s.kind === 'cards' ? CardsScene : Generic) as any}
+        defaultProps={{spec: s}}
+        width={W}
+        height={H}
+        fps={FPS}
+        durationInFrames={s.frames}
+      />
+    ))}
+  </Folder>
+);
