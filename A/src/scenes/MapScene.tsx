@@ -1,6 +1,7 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame, Easing} from 'remotion';
-import {CREAM, RED, Grain, SoftKick} from '../lib';
+import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
+import {CREAM, RED, Grain} from '../lib';
+import {Transition, WipeText, Embers} from '../kit';
 import {MAP, MOSCOW} from '../mapdata';
 import {LABELS} from '../maplabels';
 
@@ -32,14 +33,14 @@ const NAME_VI: Record<string, string> = {Russia: 'NGA', Ukraine: 'UKRAINA', Bela
 
 export const MapScene: React.FC<{spec: MapSpec}> = ({spec}) => {
   const frame = useCurrentFrame();
-  const fadeIn = ease(frame, 0, 12, Easing.out(Easing.quad));
+  const {durationInFrames} = useVideoConfig();
   const groupOf = (n: string) => spec.lit.find((l) => l.names.includes(n));
   const lines = spec.lines ?? [];
   const lineDone = lines.length ? ease(frame, lines[0].at + lines[0].len, lines[0].at + lines[0].len + 20) : 0;
 
   return (
     <AbsoluteFill style={{background: '#060606'}}>
-      <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0, opacity: fadeIn}}>
+      <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0}}>
         {Object.entries(MAP).map(([name, v]) => {
           const g = groupOf(name);
           const p = g ? (spec.litAll ? 1 : ease(frame, g.at, g.at + 26)) : 0;
@@ -100,9 +101,11 @@ export const MapScene: React.FC<{spec: MapSpec}> = ({spec}) => {
       </svg>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.7) 100%)'}} />
       {(spec.kickers ?? []).map((k, i) => (
-        <SoftKick key={i} frame={frame} text={k.text} at={k.at} until={k.until} color={k.color ?? CREAM} size={k.size} top={k.top} />
+        <WipeText key={i} frame={frame} text={k.text} at={k.at} until={k.until} x={160} y={64} w={1600} size={84} bar color={k.color ?? CREAM} />
       ))}
-      <Grain frame={frame} opacity={0.18} />
+      <Embers frame={frame} n={22} />
+      <Grain frame={frame} opacity={0.14} />
+      <Transition frame={frame} dur={durationInFrames} />
     </AbsoluteFill>
   );
 };

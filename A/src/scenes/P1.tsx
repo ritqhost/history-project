@@ -3,7 +3,7 @@
 import React from 'react';
 import {useCurrentFrame, Easing} from 'remotion';
 import {CREAM, RED} from '../lib';
-import {Scene, PhotoFrame, WipeText, Draw, Icon, ease, easeIO} from '../kit';
+import {Scene, PhotoFrame, WipeText, Head, Draw, Icon, Ping, Sparks, ease, easeIO} from '../kit';
 
 
 /* ---------------- S02: "Dau the ki XX, tinh hinh the gioi co nhieu bien dong sau sac" ---------------- */
@@ -35,6 +35,7 @@ export const S02: React.FC = () => {
         })}
         {f > 70 && <circle cx={1330} cy={590} r={26} fill={RED} opacity={ease(f, 70, 82)} />}
       </svg>
+      <Sparks x={1330} y={590} at={70} frame={f} n={16} spread={200} />
       <WipeText text="ĐẦU THẾ KỈ XX" at={40} frame={f} x={160} y={178} w={1000} size={84} bar />
       <PhotoFrame src="palace_painting" x={170} y={430} w={650} h={390} at={52} frame={f} rot={-2} from="left" pos="center 50%" />
       <WipeText text="BIẾN ĐỘNG SÂU SẮC" at={88} frame={f} x={1030} y={770} w={600} size={56} align="center" color={RED} />
@@ -59,9 +60,11 @@ export const S05: React.FC = () => {
           return <circle key={k} cx={BX} cy={Y} r={16 + t * 60} fill="none" stroke={CREAM} strokeWidth={3} opacity={(1 - t) * 0.8} />;
         })}
       </svg>
+      <Ping x={BX} y={Y} at={42} frame={f} r={200} />
+      <Sparks x={BX} y={Y} at={44} frame={f} n={22} spread={300} />
       <WipeText text="ĐẦU THẾ KỈ XX" at={8} frame={f} x={160} y={170} w={500} size={40} />
       <WipeText text="1917" at={44} frame={f} x={BX - 300} y={120} w={600} size={120} align="center" />
-      <WipeText text="CÁCH MẠNG THÁNG MƯỜI NGA" at={56} frame={f} x={BX - 480} y={290} w={960} size={52} align="center" color={RED} />
+      <WipeText text="CÁCH MẠNG THÁNG MƯỜI NGA" at={56} frame={f} x={BX - 480} y={314} w={960} size={52} align="center" color={RED} />
       <PhotoFrame src="palace_storm" x={150} y={430} w={700} h={400} at={62} frame={f} rot={-1.5} from="left" pos="center 60%" />
       <PhotoFrame src="lenin_portrait" x={1000} y={400} w={400} h={440} at={112} frame={f} rot={1.5} from="right" pos="center 18%" />
       <WipeText text="V.I." at={134} frame={f} x={1450} y={470} w={380} size={96} />
@@ -106,6 +109,12 @@ export const S06: React.FC = () => {
           </g>
         </g>
       </svg>
+      {[0, 1, 2, 3, 4].map((k) => (
+        <div key={k} style={{position: 'absolute', left: 214, top: 160, width: 900, height: 120, transformOrigin: '0px 60px', rotate: `${8 + k * 18 + Math.sin(f / 40 + k) * 3}deg`, opacity: 0.5 * ease(f, 30, 70),
+          background: 'linear-gradient(90deg, rgba(255,214,170,0.16) 0%, rgba(255,214,170,0) 100%)'}} />
+      ))}
+      <Ping x={210} y={142} at={56} frame={f} r={220} />
+      <Sparks x={210} y={150} at={56} frame={f} n={24} spread={320} up />
       <PhotoFrame src="lenin_speech" x={900} y={170} w={860} h={500} at={44} frame={f} rot={1.5} from="right" pos="center 30%" />
       <WipeText text="CHÍNH QUYỀN XÔ VIẾT ĐƯỢC THÀNH LẬP" at={74} until={150} frame={f} x={100} y={735} w={1720} size={72} align="center" />
       <WipeText text="MỘT THỜI KÌ MỚI" at={158} until={194} frame={f} x={100} y={735} w={1720} size={84} align="center" color={RED} />
@@ -134,8 +143,12 @@ export const S07: React.FC = () => {
       {bar('inset(0 50% 0 0)', -34 * split, -3 * split, 'left bottom')}
       {bar('inset(0 0 0 50%)', 34 * split, 3 * split, 'right bottom')}
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
+        <g opacity={0.3}><Draw d={`M960 ${BY - 24} L944 ${BY + 14} L976 ${BY + 40} L950 ${BY + 78} L968 ${BY + BH + 24}`} p={crack} color={RED} width={30} /></g>
         <Draw d={`M960 ${BY - 24} L944 ${BY + 14} L976 ${BY + 40} L950 ${BY + 78} L968 ${BY + BH + 24}`} p={crack} color={RED} width={9} />
       </svg>
+      <div style={{position: 'absolute', inset: 0, background: RED, opacity: f >= 84 ? 0.34 * (1 - ease(f, 84, 100, Easing.linear)) : 0}} />
+      <Sparks x={960} y={BY + BH / 2} at={84} frame={f} n={36} spread={460} />
+      <Ping x={960} y={BY + BH / 2} at={84} frame={f} r={300} count={3} color={RED} />
       <WipeText text="KHÓ KHĂN CHƯA CHẤM DỨT" at={100} frame={f} x={160} y={600} w={1600} size={104} align="center" color={RED} bar />
     </Scene>
   );
@@ -155,10 +168,31 @@ export const S08: React.FC = () => {
       <div style={panel(1010, pB)} />
       <div style={{position: 'absolute', left: 110 + 800 / 2 - 100 + osc, top: 172, opacity: pA}}><Icon name="clash" p={iA} size={200} /></div>
       <div style={{position: 'absolute', left: 1010 + 800 / 2 - 100, top: 172, opacity: pB, scale: String(1 + (f > 100 ? Math.sin((f - 100) / 6) * 0.04 : 0))}}><Icon name="inward" p={iB} size={200} /></div>
+      <Sparks x={510} y={272} at={50} frame={f} n={20} spread={240} />
+      <Ping x={1410} y={272} at={100} frame={f} r={240} count={2} />
       <WipeText text="NỘI CHIẾN" at={30} frame={f} x={110} y={392} w={800} size={64} align="center" />
       <WipeText text="CAN THIỆP TỪ BÊN NGOÀI" at={80} frame={f} x={1010} y={396} w={800} size={56} align="center" color={RED} />
       <PhotoFrame src="army_poster" x={110} y={525} w={800} h={300} at={112} frame={f} rot={-1} from="left" pos="center 14%" />
       <PhotoFrame src="foreign_parade" x={1010} y={525} w={800} h={300} at={126} frame={f} rot={1} from="right" pos="center 50%" />
+    </Scene>
+  );
+};
+
+/* ---------------- S04: hard life of workers and peasants (same language as S02-S08) ---------------- */
+export const S04: React.FC = () => {
+  const f = useCurrentFrame();
+  const iA = ease(f, 40, 76, Easing.inOut(Easing.cubic));
+  const iB = ease(f, 62, 98, Easing.inOut(Easing.cubic));
+  return (
+    <Scene bg="paper" frame={f}>
+      <Head text="VÔ CÙNG KHÓ KHĂN" frame={f} at={8} />
+      <PhotoFrame src="women_1917" x={150} y={250} w={780} h={440} at={26} frame={f} rot={-1.5} from="left" pos="center 45%" />
+      <PhotoFrame src="brodsky" x={990} y={290} w={780} h={400} at={48} frame={f} rot={1.5} from="right" pos="center 45%" />
+      <div style={{position: 'absolute', left: 150, top: 700, opacity: ease(f, 40, 52)}}><Icon name="gear" p={iA} size={96} /></div>
+      <div style={{position: 'absolute', left: 1674, top: 700, opacity: ease(f, 62, 74)}}><Icon name="wheat" p={iB} size={96} /></div>
+      <Ping x={198} y={748} at={76} frame={f} r={110} count={1} />
+      <Ping x={1722} y={748} at={98} frame={f} r={110} count={1} />
+      <WipeText text="CÔNG NHÂN · NÔNG DÂN" at={80} frame={f} x={260} y={715} w={1400} size={76} align="center" color={RED} />
     </Scene>
   );
 };

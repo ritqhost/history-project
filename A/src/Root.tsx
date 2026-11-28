@@ -5,10 +5,11 @@ import {Generic} from './scenes/Generic';
 import {MapScene} from './scenes/MapScene';
 import {CardsScene} from './scenes/CardsScene';
 import {SPECS} from './specs';
-import {S02, S05, S06, S07, S08} from './scenes/P1';
+import {S02, S04, S05, S06, S07, S08} from './scenes/P1';
 
 const CUSTOM: {id: string; sec: number; C: React.FC}[] = [
   {id: 'S02', sec: 5.0, C: S02},
+  {id: 'S04', sec: 5.3, C: S04},
   {id: 'S05', sec: 6.8, C: S05},
   {id: 'S06', sec: 8.0, C: S06},
   {id: 'S07', sec: 5.9, C: S07},

@@ -84,3 +84,28 @@ RULE: do not caption 10 and 11 as '1922 Congress' unless user confirms
 - S07: title moved y 300 -> 262 (red crack box touched title).
 - TODO next: S04, S09 v2; map labels (S10,S11); split 7 long scenes + stretch S22,S49 (scenes.json, cues); Parts 2-6; S52 credits.
 - OPEN: colour images/posters: keep original colour or red tint? (user not answered)
+
+## Round 6 (2026-11-28) - one style for all scenes + smooth cuts (user feedback: old and new scenes looked like 2 different styles)
+- Problem: S01/S04/S09 used the old language (full-bleed photo, slam text with shake, red flash, whip). S02/S05-S08 used the new language (generated bg, framed photos, wipe text). S03 + maps were in between. Each scene started with its own fade, so cuts looked random.
+- Fix 1 (one language): every scene now = generated bg (bg/*.jpg) + framed photos / icons + WipeText + same grain (0.14). No slam text, no red flash, no shake. Titles use the shared Head (same place, same red bar).
+  - S04 rebuilt in kit style (src/scenes/P1.tsx). S09 rebuilt as 3 icon cards (bars, pause, bowl). S03 cards restyled (bg 'circle', Head, cards moved up: nothing below y=860 now).
+  - Maps (S10, S11): title now WipeText/Head style, own fade-in removed. S11 title is cream (red on red map was unreadable). Label NGA moved to [1250,292] so it no longer touches MÁT-XCƠ-VA (R15 done).
+  - Background order, no neighbour repeats: S02 diag, S03 circle, S04 paper, S05 grid, S06 rays, S07 crackdark, S08 stripes, S09 grid, S10/S11 map.
+- Fix 2 (smooth cuts): shared Transition in src/kit.tsx. A slanted red band (cream edge) sweeps in during the last 8 frames of scene N and sweeps out during the first 8 frames of scene N+1. Last frame of N and first frame of N+1 are both fully red, so ffmpeg concat gives a seamless cut. Scene wrapper adds it; MapScene and S01 call it directly (S01: out only, it keeps its white-flash opening).
+  - Cost: about 0.27 s at each end of a scene is covered by the band. Keep subtitle cues away from the first/last 8 frames.
+- src/scenes/Generic.tsx is now unused (kept for reference).
+- Render check: ./queue.sh S01 ... S11; verify first/last frames with ffmpeg.
+- TODO: Parts 2-6 must use Scene/Head/Transition only (do not use Generic or Kick). S52 credits too.
+
+## Round 7 (2026-11-28) - smoother, more dynamic, VFX (user: "animation is hard and bricked ... smoother like the map ... add some vfx, not just moving parts")
+- Cause: hard cubic easing, rectangular parts sliding in a straight line, a hard-edged red band at cuts, static bg between events.
+- Motion rules now (src/kit.tsx): expo-out (bezier 0.16,1,0.3,1) for entrances, back-out (small overshoot) for photos and cards, smooth in-out for lines. Things overlap, settle, and float after landing (bob, tilt, photo drift inside the frame: translation only, NO zoom).
+- Text: WipeText is now a letter-by-letter rise (stagger) with a warm glow behind it and a glint across the red bar. No hard clip, so tone marks are safe (NFC split with Array.from).
+- Photos: fly in with tilt + overshoot, 3 stacked soft shadows (no blur), glint sweep + one ripple on landing.
+- VFX (all cheap: gradients, divs, svg; NO css filter / blend-mode / blurred shadow): Ambient (2 drifting red glows), Embers (34 rising glowing specks), Sweep (light streak every ~3.5 s), Ping (soft ripples like the map), Sparks (burst), Glint (diagonal shine), vignette, gentle camera drift of all content (+-6 px, +-0.2 deg).
+- Per-scene VFX: S02 sparks at shock point; S05 ping+sparks on 1917 node (label moved down to y=314); S06 light rays behind flag + sparks at pole top; S07 glow on crack + red flash + spark burst + 3 rings; S08 sparks at clash, rings at encirclement; S04 rings at icons; cards: glint + ripple + float + sparks on badge; S01 title no longer slams/glitches (soft rise), has ambient light.
+- Transition (kit.tsx Transition, TL=12 frames each side): was a hard slanted band, now a soft light-leak sweep (feathered edge, warm seam, rotated -7 deg). Same full-red cover on last frame of N and first frame of N+1 = seamless.
+- Render check done on stills for S01-S08; videos rendered with ./queue.sh S01..S11.
+- Rule for Parts 2-6: build ONLY with Scene/Head/PhotoFrame/WipeText/Icon + Ping/Sparks/Glint. Add at least one Ping or Sparks beat per scene where something "arrives".
+- Round 7 render result: S01-S11 rendered 1920x1080 30fps, all in the new style. First and last frame of every scene is the same red (211,19,27) except S01 first (white flash, intended) = seamless cuts. S11 title swap fixed (old title leaves at 76, new rises at 90, no overlap).
+- Render time per scene is about 3x higher than before (S01 315 s, S02 209 s, S03 333 s, S04 235 s, S05 283 s, S06 293 s, S07 179 s, S08 225 s, S09 198 s, S10 351 s, S11 225 s). 1 CPU core: no parallel render. Light mode idea if needed: fewer Embers (n=34 -> 14) and drop Ambient blobs.

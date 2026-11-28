@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, interpolate, useCurrentFrame, Easing} from 'remotion';
-import {CREAM, RED, Grain, Photo, rand, shake, snap} from '../lib';
+import {CREAM, RED, Grain, Photo, rand, shake} from '../lib';
+import {Transition, Ambient, Embers, Sweep, ease} from '../kit';
 
 const SHOTS: {src: string; pos: string}[] = [
   {src: 'nicholas', pos: 'center 12%'},
@@ -16,7 +17,6 @@ const SHOTS: {src: string; pos: string}[] = [
 const SHOT_LEN = 6;
 const MONT_START = 6;
 const MONT_END = MONT_START + SHOTS.length * SHOT_LEN; // 60
-const GLITCH = (f: number) => (f >= 150 && f < 153) || (f >= 190 && f < 192);
 
 const bigLine: React.CSSProperties = {
   fontFamily: 'Oswald',
@@ -28,20 +28,17 @@ const bigLine: React.CSSProperties = {
 
 export const S01Title: React.FC = () => {
   const frame = useCurrentFrame();
-  const glitch = GLITCH(frame);
   const inMontage = frame >= MONT_START && frame < MONT_END;
   const idx = Math.min(SHOTS.length - 1, Math.max(0, Math.floor((frame - MONT_START) / SHOT_LEN)));
   const shotStart = MONT_START + idx * SHOT_LEN;
-  const sh = shake(frame, shotStart, SHOT_LEN, 22);
+  const sh = shake(frame, shotStart, SHOT_LEN, 10);
 
   const slam = (start: number) => {
-    const t = frame - start;
-    const s = shake(frame, start, 10, 16);
+    const e = ease(frame, start, start + 26);
     return {
-      opacity: t >= 0 ? 1 : 0,
-      scale: snap(frame, start, 1.5, 4),
-      translate: `${s.x + (glitch ? (rand(frame) - 0.5) * 40 : 0)}px ${s.y}px`,
-      textShadow: glitch ? '-9px 0 #ff0033, 9px 0 #00e5ff' : 'none',
+      opacity: Math.min(1, ease(frame, start, start + 12) * 1.4),
+      scale: 1.1 - 0.1 * e,
+      translate: `0px ${(1 - e) * 36}px`,
     } as React.CSSProperties;
   };
 
@@ -71,6 +68,8 @@ export const S01Title: React.FC = () => {
       {inMontage && (
         <Photo src={SHOTS[idx].src} dx={sh.x} dy={sh.y} />
       )}
+
+      {frame >= MONT_END && <><Ambient frame={frame} /><Embers frame={frame} n={30} /></>}
 
       {/* Title block */}
       {frame >= 66 && (
@@ -108,7 +107,8 @@ export const S01Title: React.FC = () => {
         </AbsoluteFill>
       )}
 
-      <Grain frame={frame} opacity={0.22} />
+      <Sweep frame={frame - 60} />
+      <Grain frame={frame} opacity={0.18} />
 
       {/* Flashes */}
       <AbsoluteFill
@@ -126,13 +126,7 @@ export const S01Title: React.FC = () => {
           }),
         }}
       />
-      {/* Cut to black */}
-      <AbsoluteFill
-        style={{
-          background: '#000',
-          opacity: interpolate(frame, [228, 236], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
-        }}
-      />
+      <Transition frame={frame} dur={240} inn={false} />
     </AbsoluteFill>
   );
 };
