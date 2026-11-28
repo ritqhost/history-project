@@ -109,3 +109,11 @@ RULE: do not caption 10 and 11 as '1922 Congress' unless user confirms
 - Rule for Parts 2-6: build ONLY with Scene/Head/PhotoFrame/WipeText/Icon + Ping/Sparks/Glint. Add at least one Ping or Sparks beat per scene where something "arrives".
 - Round 7 render result: S01-S11 rendered 1920x1080 30fps, all in the new style. First and last frame of every scene is the same red (211,19,27) except S01 first (white flash, intended) = seamless cuts. S11 title swap fixed (old title leaves at 76, new rises at 90, no overlap).
 - Render time per scene is about 3x higher than before (S01 315 s, S02 209 s, S03 333 s, S04 235 s, S05 283 s, S06 293 s, S07 179 s, S08 225 s, S09 198 s, S10 351 s, S11 225 s). 1 CPU core: no parallel render. Light mode idea if needed: fewer Embers (n=34 -> 14) and drop Ambient blobs.
+
+## RULE (user, 2026-11-28): scenes S01...S52 are GENERATION UNITS, not real scenes
+- The S-numbers only split the work so each piece is easier to generate and render. They are NOT cuts in the final video.
+- A real scene lasts 30-45 s. A transition happens only BETWEEN real scenes, not between every S-number.
+- Inside a real scene the picture must keep flowing: one continuous background (real photo layers), elements arrive, evolve and leave without a cut, camera/parallax moves on, VFX run all the time.
+- Consequence: the red/light-leak Transition in src/kit.tsx must be used ONLY at the start/end of a real scene (30-45 s), not at every S-unit. Sub-beats inside a scene use in-scene motion (slide, morph, dissolve, parallax), never a full cover.
+- README also asks: real image backgrounds (YouTube style), one style for the whole video, no PowerPoint look.
+- Part 1 (S01-S11, 73 s) proposed as 2 real scenes: A = S01-S05 (about 33 s: title, tsarist Russia, hard life, 1917), B = S06-S11 (about 40 s: Soviet power, civil war, ruined economy, republics map, need for union). Not built yet.
