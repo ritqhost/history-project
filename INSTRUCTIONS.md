@@ -1,0 +1,42 @@
+# INSTRUCTIONS for Claude (read this first, then README.md and project-bundle/STATUS.md)
+
+This file holds the owner's rules for the video. If a rule here conflicts with an old note in `project-bundle/STATUS.md`, **this file wins**.
+Rules marked (owner) were said by the owner. Rules marked (technical) are lessons from earlier sessions.
+
+## 1. What a "scene" is (owner)
+- The numbers S01 ... S52 are **generation units**. They exist only so each piece is easier to write and render.
+- They are **not** real scenes and they are **not** cuts in the final video.
+- A **real scene lasts 30 to 45 seconds**. A transition happens **only between real scenes**.
+- Inside a real scene the picture keeps flowing: one continuous background, elements arrive, change and leave without a full-screen cut, motion and VFX run all the time.
+- Plan every part as real scenes first (about 30 to 45 s each), then split each one into S-units for rendering.
+- Part 1 (S01 to S11, 73 s) is proposed as two real scenes: A = S01 to S05 (about 33 s), B = S06 to S11 (about 40 s). Not built yet; confirm with the owner before a long render.
+
+## 2. Look and feel (owner)
+- Combine **real images** and Remotion. Prefer **real image backgrounds** (YouTube documentary style).
+- One style for the whole video. No PowerPoint look, no mixed styles.
+- Transitions and animation must be seamless, flowy and smooth. Add VFX to every scene so the video feels alive.
+- "Hard" or "bricked" motion is a fault: use soft easing, overlap motion, add atmosphere (see technical rules).
+
+## 3. Delivery (owner)
+- After **anything changes**, rebuild `project-bundle.zip` (README rule) and send it to the owner.
+- Show the video file first when the owner asks for it.
+- Keep a clear record in `project-bundle/STATUS.md`: what changed, what is done, what is open.
+- Explanations for the owner follow the style in the owner's Claude preferences (short, simple English, steps with a "done" condition, a short 80/20 summary at the end).
+
+## 4. Technical rules (technical)
+- Layout 1920 x 1080 at 30 fps. Title zone y 40 to 150. Content y 160 to 840. **Subtitle zone y >= 860 stays empty.**
+- Build only with `Scene`, `Head`, `PhotoFrame`, `WipeText`, `Icon`, `Ping`, `Sparks`, `Glint` from `project-bundle/src/kit.tsx`. Do not use the old `Generic.tsx` slam style.
+- Easing: `EXPO` for arrivals, `BACK` for small overshoot, `SMOOTH` for lines and sweeps. Never linear, never hard cubic.
+- No slow zoom. Nothing stays fully still. Give each arrival a small VFX beat.
+- Speed: this machine has 1 CPU core and software graphics. Do not use CSS `filter`, `mix-blend-mode` or blurred shadows. Use gradients, small divs and SVG.
+- Do not edit `src/` while a render queue is running (each scene re-reads the code when it starts).
+- The `Transition` in `kit.tsx` goes only at the start and end of a **real** scene (see section 1), not at every S-unit.
+- Verify every render: size and fps with `ffprobe`, cut frames with `learn-the-code/tools/check_cuts.py`, and look at frames. Say clearly what was **not** checked.
+- Do not claim work that was not done. Say when a render or push did not finish.
+
+## 5. Where things are
+- `project-bundle/` the Remotion project (source, public assets, scripts, subtitles).
+- `project-bundle/STATUS.md` progress log and open to-do list.
+- `learn-the-code/` annotated copies of the animation code and the commands used (for the owner to read and learn).
+- `generated-example/` example video from the owner.
+- `INSTRUCTIONS.md` this file.
