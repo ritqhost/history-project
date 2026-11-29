@@ -3,20 +3,19 @@
 Claude: read this file at the start of every session (see INSTRUCTIONS.md, section 0).
 Update it while you work, not only at the end. Do not claim work that was not done.
 
-Last update: 2026-11-29 (scene A in first11scene style finished and pushed)
+Last update: 2026-11-29 (scene A: YouTube look + narrative graphics, code pushed, render running)
 
 ## Now (current task)
 - See "Now: owner request, less VFX in real scene A" below first. Then scene B.
 - Task A (real scene A = S01-S05, 32.8 s): **finished and pushed**. Video: `generated-example/partA_real_scene_S01-S05.mp4`.
 - Next task: **real scene B** = S06 to S11 (about 40 s): Soviet power, civil war, ruined economy, republics map, need for union. Start it in a **new chat** (INSTRUCTIONS: one task per chat). Scene B must start with the light-leak Transition in (scene A ends in full red).
 
-## Now: scene A in the style of first11scene.mp4 (2026-11-29)
-- Owner: "I meant the style of first11scene.mp4, it looks more like a YouTube video." (Not the first render of scene A.) Rule: INSTRUCTIONS.md section 0b item 9 (style target).
-- Change: `src/scenes/RealA.tsx` rewritten. Full-screen real photos (dim 0.28 to 0.36), ONE short caption with a red bar as wide as the text. Removed: cards, icons, dark panels, photo frames, timeline. Photos follow first11scene: palace_painting, nicholas, guards, women_1917, brodsky, palace_storm, lenin_portrait. Calm motion stays (no VFX). Old version of the file: commit c01ed2a9 (git history), copy in /tmp only.
-- Captions are my wording from the S01-S05 script (CHÍNH TRỊ, KINH TẾ, XÃ HỘI, MÂU THUẪN ...). Not checked against the narration.
-- Checked before render: `npx tsc` no output; 8 stills looked at. Fixed: "1917" bar touched the next caption.
-- Render DONE (691 s): `generated-example/partA_real_scene_S01-S05_youtube.mp4` (26.2 MB, the two earlier versions stay). Checked: ffprobe = 1920x1080, 30 fps, 984 frames, 32.8 s, h264; first frame white (flash), last frame red (211,19,27); frame scan after the flash: biggest jumps are the closing sweep (frames 975-977), then the quick opening dissolves (frames 24, 25, 38, about 12 on a 0-255 scale; soft, 6-frame fades); 7 frames of the mp4 looked at. NOT checked: playback feel in a real player, caption wording against the narration, red caption readability on red photos (CÔNG NHÂN · NÔNG DÂN).
-- Scene B will be built in this same style (full-screen photo + one caption + calm motion; map stays dark with red countries). Plan table above still holds for photos and timing, but replace frames, icons and panels with captions.
+## Now: scene A = YouTube look + narrative graphics (2026-11-29)
+- Owner: the YouTube version is "very good", but he also likes the narrative nature of the old version, and there is too much blank space. Combine them, maybe add animations. Rule: INSTRUCTIONS.md section 0b item 9 (narrative layer).
+- Change (`src/scenes/RealA.tsx`): kept full-screen photos + top caption (Cap). Added a feathered dark gradient (`Strip`) and story graphics in the lower area: B2 timeline 1900-1920 draws on; B3 three icons (crown, factory, people) arrive one by one with labels, then a red bracket for MÂU THUẪN; B4 two icons (gear, wheat) CÔNG NHÂN / NÔNG DÂN; B5 timeline from ĐẦU THẾ KỈ XX to a red 1917 node, then Lenin's name. Captions now overlap in time so the top is never empty. Animation: draw-on lines and icons, labels that rise, icon float of 3 px. No sparks, pings, glints, sweeps, embers.
+- Previous version of the file: commit e141285e (git history), copy in /tmp only.
+- Checked before render: `npx tsc` no output; 12 stills looked at; graphics enlarged (icons 200 px, labels 52 px) because the first try looked too small for the empty space.
+- Render: `generated-example/partA_real_scene_S01-S05_narrative.mp4` (new name). Done condition: ffprobe 1920x1080, 30 fps, 984 frames; no hard cut; frames checked.
 
 ## Done earlier today: less VFX in real scene A (calm version)
 - Owner: "too much VFX in part A, it feels like AI". Rule added: INSTRUCTIONS.md section 0b item 9.
