@@ -163,7 +163,7 @@ const MapLayer: React.FC<{f: number}> = ({f}) => {
               fontSize={g.size} letterSpacing={5} stroke="#000" strokeWidth={8} paintOrder="stroke">{g.vi}</text>
           );
         })}
-        <text x={160} y={760} fill={CREAM} opacity={0.7} fontFamily="Be Vietnam Pro" fontWeight={500} fontSize={26} letterSpacing={2}>MINH HỌA · BIÊN GIỚI GẦN ĐÚNG</text>
+        <text x={160} y={760} fill={CREAM} opacity={0.7 * ease(f, MAP_AT + 34, MAP_AT + 58)} fontFamily="Be Vietnam Pro" fontWeight={500} fontSize={26} letterSpacing={2}>MINH HỌA · BIÊN GIỚI GẦN ĐÚNG</text>
       </svg>
     </div>
   );
