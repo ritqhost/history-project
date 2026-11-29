@@ -12,8 +12,8 @@
 import React from 'react';
 import {Img, staticFile, useCurrentFrame} from 'remotion';
 import {CREAM, RED} from '../lib';
-import {RealScene, Beat, BgShot, WipeText, Icon, ease, easeIO} from '../kit';
-import {Cap, Strip, IconLabel} from '../realparts';
+import {RealScene, Beat, BgShot, WipeText, ease, easeIO} from '../kit';
+import {Cap, Strip, IconLabel, RiseIcon} from '../realparts';
 
 export const REAL_C_FRAMES = 990;
 
@@ -28,29 +28,25 @@ const SHOTS: BgShot[] = [
 const C1: React.FC<{f: number}> = ({f}) => {
   const Y = 640, CX = 960;
   const START = [400, 700, 1220, 1520];
-  const draw = easeIO(f, 14, 66);
-  const xs = START.map((x, i) => x + (CX - x) * easeIO(f, 78 + i * 6, 144 + i * 6));
-  const nodeOp = 1 - ease(f, 150, 172);
-  const lineOp = nodeOp;
-  const shieldP = easeIO(f, 150, 192);
-  const shieldO = ease(f, 148, 164);
-  const x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const draw = easeIO(f, 14, 66);                       // the line draws on from the first node to the last
   const lineEnd = START[0] + (START[3] - START[0]) * draw;
+  const xs = START.map((x, i) => x + (CX - x) * easeIO(f, 78 + i * 6, 144 + i * 6));
+  const fade = 1 - ease(f, 142, 162);                   // nodes and line fade out as the shield rises
+  const x0 = Math.min(...xs), x1 = Math.min(Math.max(...xs), lineEnd);
   return (
     <>
       <Strip f={f} at={4} />
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-        <line x1={x0} y1={Y} x2={Math.min(x1, lineEnd)} y2={Y} stroke={CREAM} strokeWidth={5} opacity={lineOp} />
+        {x1 - x0 > 1 && <line x1={x0} y1={Y} x2={x1} y2={Y} stroke={CREAM} strokeWidth={5} opacity={fade} />}
         {xs.map((x, i) => {
-          const n = ease(f, 18 + i * 12, 34 + i * 12);
-          return <circle key={i} cx={x} cy={Y} r={16 * n} fill={RED} stroke={CREAM} strokeWidth={3.5} opacity={nodeOp} />;
+          const reach = (START[i] - START[0]) / (START[3] - START[0]);      // a node shows only after the line has reached it
+          const r = 16 * Math.max(0, Math.min(1, (draw - reach) / 0.08));
+          return r > 1 ? <circle key={i} cx={x} cy={Y} r={r} fill={RED} stroke={CREAM} strokeWidth={3.5} opacity={fade} /> : null;
         })}
       </svg>
       <WipeText text="1920" at={22} until={72} frame={f} x={START[0] - 260} y={Y + 40} w={520} size={60} align="center" />
-      <div style={{position: 'absolute', left: CX - 120, top: Y - 120, opacity: shieldO}}>
-        <Icon name="shield" p={shieldP} size={240} />
-      </div>
-      <WipeText text="LIÊN BANG" at={178} frame={f} x={CX - 260} y={Y + 128} w={520} size={56} align="center" color={RED} />
+      <RiseIcon f={f} at={128} left={CX - 120} top={Y - 120} size={240} name="shield" />
+      <WipeText text="LIÊN BANG" at={172} frame={f} x={CX - 260} y={Y + 128} w={520} size={56} align="center" color={RED} />
       <Cap text="ĐẦU NHỮNG NĂM 1920" f={f} at={12} until={74} />
       <Cap text="NHÀ NƯỚC LIÊN BANG" f={f} at={88} until={138} />
       <Cap text="YÊU CẦU KHÁCH QUAN" f={f} at={152} size={90} />
