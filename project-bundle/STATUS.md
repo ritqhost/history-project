@@ -205,3 +205,10 @@ RULE: do not caption 10 and 11 as '1922 Congress' unless user confirms
 ## Round 21 (2026-11-29) - real scene J (S42-S45)
 - `src/scenes/RealJ.tsx` (1101 frames = 36.7 s), 3 baked images (`vogeler_j`, `vogeler49_j`, `map27_j`), `J` in `render_examples.mjs`. `tsc` clean, 58 stills looked at, 6 faults fixed, short test render OK. No full render (owner renders, item 22).
 - Scenes F to I are recorded in `PROGRESS.md` (newer than this file). Details of J, open items and the S44 wording question are in `PROGRESS.md` under Now.
+
+## Round 22 (2026-11-29) - real scenes K (S46-S48) and L (S49-S52)
+- Code: `RealK.tsx`, `RealL.tsx`, `credits.ts`, `gen_world.mjs`, `worldmap.ts`; `K` and `L` in `render_examples.mjs`.
+- Checked: `npx tsc` = no output; 11 stills of K and 10 of L looked at (no overlap, no stray dot); 10-frame test render of K and L = 1920x1080, 30 fps, h264.
+- NOT checked: full render (owner renders), motion in a player, voice-over sync.
+- Open: S52 credits are mostly "chưa xác minh" (sources and licences not verified) = blocker before publication.
+- Owner command: `git pull`, then `cd project-bundle && node render_examples.mjs K L`.
