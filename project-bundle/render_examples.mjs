@@ -1,5 +1,5 @@
 // Render the real scenes and put them in ../generated-example/ (INSTRUCTIONS 0b item 21: the owner runs this).
-//   node render_examples.mjs            -> all scenes A-H + one joined video
+//   node render_examples.mjs            -> all scenes A-I + one joined video
 //   node render_examples.mjs C D E      -> only these scenes (+ joined video of them)
 // Test options (environment): FRAMES=0-29  OUTDIR=some/folder  BROWSER=/path/to/chrome  GL=swangle
 // Speed options (environment): CONCURRENCY=75% (default)  HWACCEL=if-possible (default) or disable  BITRATE=12M
@@ -10,7 +10,7 @@ import {fileURLToPath} from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = resolve(here, process.env.OUTDIR || '../generated-example');
-const ALL = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+const ALL = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
 const asked = process.argv.slice(2).map((a) => a.toUpperCase());
 const bad = asked.filter((a) => !ALL.includes(a));
 if (bad.length) {
