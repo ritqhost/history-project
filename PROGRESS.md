@@ -10,7 +10,10 @@ Last update: 2026-11-29 (scene A calm version finished and pushed)
 - Task A (real scene A = S01-S05, 32.8 s): **finished and pushed**. Video: `generated-example/partA_real_scene_S01-S05.mp4`.
 - Next task: **real scene B** = S06 to S11 (about 40 s): Soviet power, civil war, ruined economy, republics map, need for union. Start it in a **new chat** (INSTRUCTIONS: one task per chat). Scene B must start with the light-leak Transition in (scene A ends in full red).
 
-## Now: owner request, less VFX in real scene A (2026-11-29)
+## Now: owner wants a MIDDLE level for scene A (2026-11-29)
+- Owner: "I still like the style of the first scene, combine it with the calm version." Waiting for the owner to choose which atmosphere parts come back (glow, few embers, soft drift, text glow). Then: set levels in `kit.tsx`, render `partA_real_scene_S01-S05_mid.mp4`, check, push. Scene B waits.
+
+## Done earlier today: less VFX in real scene A (calm version)
 - Owner: "too much VFX in part A, it feels like AI". Rule added: INSTRUCTIONS.md section 0b item 9.
 - Change (code pushed before the render): new `Calm` mode in `src/kit.tsx`, ON by default in `RealScene`. It switches off embers, ambient glows, light sweeps, camera rotation, Ping, Sparks, Glint, text glow and photo bobbing. `RealA.tsx`: removed the ring circles in B2 and B5. Kept: photo dissolves, drift, letter rise, light-leak Transition at the end, white flash at frame 0.
 - Checked: `npx tsc` = no output; 5 stills looked at (frames 90, 300, 450, 700, 860): no embers, no glow, text and photos clean.
