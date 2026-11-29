@@ -11,9 +11,11 @@ export const Cap: React.FC<{text: string; f: number; at: number; until?: number;
   return <WipeText text={text} at={at} until={until} frame={f} x={x} y={y} w={w} size={size} bar color={color} align={left !== undefined ? 'left' : 'center'} />;
 };
 
+// INSTRUCTIONS 0b item 32 (b): the strip runs to the bottom of the frame (y 470 to 1080), so there is no hard edge at y 890.
+// The ramp ends at the same place as before (36% of 610 px = 220 px = 52% of the old 420 px), so y 470 to 890 look the same.
 export const Strip: React.FC<{f: number; at: number}> = ({f, at}) => (
-  <div style={{position: 'absolute', left: 0, top: 470, width: 1920, height: 420, opacity: ease(f, at, at + 24),
-    background: 'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.62) 52%, rgba(0,0,0,0.66) 100%)'}} />
+  <div style={{position: 'absolute', left: 0, top: 470, width: 1920, height: 610, opacity: ease(f, at, at + 24),
+    background: 'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.62) 36%, rgba(0,0,0,0.66) 100%)'}} />
 );
 
 // Icon reveal from the bottom up (INSTRUCTIONS 0b item 13): same method as RealA `Col` (clip + small rise + fade, full icon, no dash draw-on, no dots).

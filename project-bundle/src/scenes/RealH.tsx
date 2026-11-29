@@ -195,9 +195,10 @@ const H5: React.FC<{f: number}> = ({f}) => {
     <>
       <Doc f={f} src="doc_cover_h" left={250} w={CW} at={900} dir={-1} />
       <Doc f={f} src="doc_page_h" left={700} w={PW} at={1025} dir={1} />
-      <Arrow f={f} x1={1130} y1={470} x2={1330} y2={470} from={1040} to={1066} />
-      <RiseIcon f={f} at={1048} left={1350} top={360} size={200} name="shield" />
-      <WipeText text={T} at={1072} frame={f} x={1450 - tw / 2 - 40} y={572} w={Math.ceil(tw) + 80} size={TS} align="center" />
+      {/* INSTRUCTIONS 0b item 32 (b): the shield comes first (full opacity at 1056), the arrow starts after it, the title follows the arrow */}
+      <RiseIcon f={f} at={1036} left={1350} top={360} size={200} name="shield" />
+      <Arrow f={f} x1={1130} y1={470} x2={1330} y2={470} from={1056} to={1082} />
+      <WipeText text={T} at={1084} frame={f} x={1450 - tw / 2 - 40} y={572} w={Math.ceil(tw) + 80} size={TS} align="center" />
     </>
   );
 };
