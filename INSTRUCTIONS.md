@@ -60,6 +60,8 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 
 24. **Fix section 7 problems 1 and 2 (owner, 2026-11-29: answer "B").** (1) Scene A: `palace_storm` (#11) is replaced where it sits next to a date (B5, 1917) and in the opening flashes, by photos that carry no date claim (`guards` #12, `crowd`). (2) Scene B map (B5, B6): lit areas follow an APPROXIMATE 1922 shape, made with clip paths from lon/lat lines: Ukraine only east of the 1921 Riga line (about 27 degrees E) and without Crimea; Crimea lit with Russia (RSFSR); Belarus east of about 27 degrees E; Kazakhstan, Uzbekistan, Turkmenistan, Kyrgyzstan and Tajikistan lit with Russia; Kaliningrad not lit. The note on the map says "approximate 1922 borders". Dark countries keep modern borders. This is a rough map, not an exact historical one. Videos B and A need a new render by the owner (item 22).
 
+25. **Real scene F = S25 to S28 (owner, 2026-11-29: "clone and continue with F", then "yes").** Build real scene F exactly as in section 6 (1260 frames = 42.0 s, composition id `RealF`, file `src/scenes/RealF.tsx`). Same rules as A to E (items 9, 12, 13, 15, 20, 22: calm, YouTube look, narrative graphics, no dot before a graphic, hammer-and-sickle on shields, owner renders the video). Owner accepted the extra idea: in S26 one thin red line moves from the left side (Tsar) to the right side (1922 treaty) so the comparison reads as one flow. Claude does not render the full video.
+
 ## 1. What a "scene" is (owner)
 - The numbers S01 ... S52 are **generation units**. They exist only so each piece is easier to write and render.
 - They are **not** real scenes and they are **not** cuts in the final video.

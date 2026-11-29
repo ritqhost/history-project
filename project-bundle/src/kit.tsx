@@ -296,6 +296,7 @@ export const ICONS: Record<string, string[]> = {
   scales: ['M18 36 H102 M18 36 L6 74 H30 Z M102 36 L90 74 H114 Z', 'M60 12 V104', 'M30 106 H90'],
   link: ['M38 30 a30 30 0 1 0 0.01 0', 'M82 30 a30 30 0 1 0 0.01 0'],
   door: ['M18 108 V12 H66 V108 Z', 'M38 60 H112 M94 42 L112 60 L94 78'],
+  helmet: ['M22 82 Q22 26 60 26 Q98 26 98 82 Z', 'M10 82 H110', 'M60 26 V10', 'M40 96 H80'], // soldier helmet (scene F, S27)
 };
 
 // image drawn inside an icon, in the 120 x 120 icon box (owner's hammer and sickle, INSTRUCTIONS 0b item 20)

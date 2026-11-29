@@ -31,6 +31,11 @@ CFG={
  'prok_girls':    ('75r_zYiTbC_3AgaNVPGbSf5c',0.5,0.60,0.5), # #27 Prokudin-Gorsky 1909-1915, scene E S22 background (mood only, no claim)
  'smolny_gate':   ('Front_door_of_Smolny_Institute',0.5,0.50,0.5), # #43 July 1920, scene E S23 background (mood only, no claim)
  'moscow_card':   ('Moscow_Kremlin_in_1920s',0.5,0.50,0.5), # #56 postcard 1136x816 (upscaled 1.76x, dimmed), scene E S24 background (mood only)
+ # --- scene F (S25-S28), all mood only ---
+ 'peasant_f':     ('dVQhIHdA5Ury22If5z4asIEPiks6kAkg2KEoz5ugMPPq2eCqb19RaRTWpHDm6eLMojbgLk',0.5,0.5,0.5), # #72 Prokudin-Gorsky 1909-1915 (1080x786), scene F S25 background (mood only, new bake)
+ 'tsar_f':        ('public/img/nicholas.png',0.5,0.06,0.5), # #13 portrait 772x862, source NOT verified: scene F S26 left half, mood only, NO name on screen, dimmed hard
+ 'poster_may_low':('1-е_мая_(плакат,_1921)',0.5,0.62,0.5), # #03 poster 1921, LOWER crop (marchers; scene E used the top), scene F S27 background
+ 'treaty_f':      ('Декларация_и_договор_об_образовании_СССР_pdf',0.5,0.35,0.5), # #36 treaty articles page (Russian text), scene F S28 background, dim 0.75
 }
 # flat poster cut-outs (scene C, S15): out name: (catalog file stem)
 POSTERS={

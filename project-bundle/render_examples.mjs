@@ -10,7 +10,7 @@ import {fileURLToPath} from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = resolve(here, process.env.OUTDIR || '../generated-example');
-const ALL = ['A', 'B', 'C', 'D', 'E'];
+const ALL = ['A', 'B', 'C', 'D', 'E', 'F'];
 const asked = process.argv.slice(2).map((a) => a.toUpperCase());
 const bad = asked.filter((a) => !ALL.includes(a));
 if (bad.length) {
