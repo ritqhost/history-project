@@ -188,3 +188,8 @@ RULE: do not caption 10 and 11 as '1922 Congress' unless user confirms
 - Code pushed first (990528a). Render in 4 chunks, joined. ffprobe 1920x1080, 30 fps, 945 frames, 31.5 s. Video: `generated-example/partD_1129_063520.mp4`.
 - Not checked: real player, voice-over sync, treaty page text.
 - Open: scene E (S20-S24) waits for owner OK; scene B video not re-checked for dot and overlap faults.
+
+## Round 18 (2026-11-29) - fact check of A-E, plan for F-L
+- INSTRUCTIONS.md: item 19, section 6 (scene cards S25-S52, new times, subtitle frames), section 7 (open A-E problems).
+- Type check `npx tsc --noEmit`: exit 0 (before the doc edits). No code change, no render. Pushed after owner OK.
+- Option B: scenes.json durations and cues.json (S25-S51) updated from the plan. cues.json still has no entries for S12-S24. Draft files in subtitles/ not rebuilt.

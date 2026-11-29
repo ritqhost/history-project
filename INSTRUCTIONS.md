@@ -48,6 +48,8 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 
 18. **Fix scene D first (owner, 2026-11-29: "You will fix D").** Before scene E: fix the known scene D faults in `RealD.tsx` and re-render D. (a) S17 spoke lines must end at the member circle edge (`len - SAT_R`), not at its centre; a member circle grows only after its line has fully arrived (no stray circle, no dot before its graphic, item 13). (b) A ring must not show as a tiny circle when it starts to grow. Then push the code, render in chunks, check, and push the new video with a new item 12 name. Scene E waits for the owner's OK.
 
+19. **Plan for the next parts (owner, 2026-11-29: "Use the old Instructions.md").** Parts A to E: verify information only. Split S25-S52 into real scenes F to L with fact cards and new times, in section 6 of this file. This is a plan, not a build order.
+
 ## 1. What a "scene" is (owner)
 - The numbers S01 ... S52 are **generation units**. They exist only so each piece is easier to write and render.
 - They are **not** real scenes and they are **not** cuts in the final video.
@@ -96,3 +98,363 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 - `generated-example/` example videos: `first11scene.mp4` from the owner, and the videos Claude generates (for example `part1_smooth_S01-S11.mp4`, Part 1 in the smooth style, 73 s).
 - `PROGRESS.md` live plan: Now, Done, Next, open questions, log. Read it first, update it while you work.
 - `INSTRUCTIONS.md` this file.
+
+## 6. Plan for real scenes F to L (owner approved the section on 2026-11-29)
+
+Status: **plan only. Nothing is built.** This plan replaces the S25-S52 rows of `project-bundle/STORYBOARD.md` where they differ. Scene times are longer than in `scenes.json` where subtitles were too fast (16 characters per second). `scenes.json` and `cues.json` hold these times and cues (updated 2026-11-29).
+
+| Scene | Units | Topic | Frames | Seconds | Starts at |
+|---|---|---|---|---|---|
+| F | S25-S28 | Equality, the Tsar comparison, the Soviets | 1260 | 42.0 | 2:59.90 |
+| G | S29-S32 | Lenin summary, start of the process | 972 | 32.4 | 3:41.90 |
+| H | S33-S37 | 1919-1922, the Congress, the documents | 1119 | 37.3 | 4:14.30 |
+| I | S38-S41 | Four republics, USSR, Constitution 1924 | 1131 | 37.7 | 4:51.60 |
+| J | S42-S45 | Meaning | 1101 | 36.7 | 5:29.30 |
+| K | S46-S48 | World effect, first conclusion | 1071 | 35.7 | 6:06.00 |
+| L | S49-S52 | Conclusion and credits | 1098 | 36.6 | 6:41.70 |
+
+End of video: 7:18.30. Start times assume A to E = 179.9 s.
+
+### Rules for all scenes F to L
+- Items 9, 12, 13 and 15 of section 0b apply: full-screen photo, calm motion, narrative graphics on a feathered gradient, no dot before a graphic, icons reveal bottom to top.
+- One top caption at a time. A caption leaves 12 frames before the next one starts (`until` = next `at` - 12). No caption in the last 12 frames of a scene except the one that is already on screen.
+- Light-leak Transition only at the start and end of a real scene.
+- Subtitle zone y >= 860 stays empty in the picture. Subtitles come from the cues below.
+- Image numbers (#) are from `project-bundle/catalog/IMAGE_CATALOG.md`. "New crop" = not the crop used before. Photos are mood only unless a card says otherwise. Look at each baked image before use.
+- A "Source: script" card was checked only against the owner's script, not an outside source.
+
+### Real scene F = S25-S28: Equality, the Tsar comparison, the Soviets
+`RealF`, `src/scenes/RealF.tsx`, **1260 frames = 42.0 s**, video time 2:59.90 to 3:41.90.
+
+#### S25 | frames 0-360 | 12.0 s
+- Subtitles (frames in this scene):
+  - 10-90: Tư tưởng ấy thể hiện một quan điểm tiến bộ
+  - 90-161: trong việc giải quyết vấn đề dân tộc,
+  - 161-241: hướng tới xây dựng một nhà nước thống nhất
+  - 241-352: nhưng vẫn tôn trọng quyền bình / đẳng của các nước cộng hòa.
+- Show: Background #72 (peasant family, 1909-1915, mood only, new bake). Large scales icon, centre: left pan THỐNG NHẤT, right pan BÌNH ĐẲNG. The beam tilts, then settles level.
+- Top captions: `QUAN ĐIỂM TIẾN BỘ` at 12; `NHÀ NƯỚC THỐNG NHẤT` at 161; `TÔN TRỌNG BÌNH ĐẲNG` at 241.
+- Limits: "Progressive" is the judgement of the script. Do not add a claim that equality was complete in practice.
+- Source: script.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S26 | frames 360-774 | 13.8 s
+- Subtitles (frames in this scene):
+  - 370-441: Đây cũng là điểm khác biệt đáng chú ý
+  - 441-526: khi so sánh với chế độ Nga hoàng trước đây –
+  - 526-585: một chế độ quân chủ chuyên chế,
+  - 585-664: trong đó quyền lực tập trung vào hoàng đế
+  - 664-766: và tồn tại sự bất bình đẳng, / áp bức giữa các dân tộc.
+- Show: Split screen, the divider wipes down. Left: #13 crop (portrait, source NOT verified, no name on screen) with crown icon and arrows into one point. Right: three equal circles under the label HIỆP ƯỚC 1922. Left words arrive on cues 3-5.
+- Top captions: `ĐIỂM KHÁC BIỆT` at 370; `CHẾ ĐỘ NGA HOÀNG` at 441; `QUÂN CHỦ CHUYÊN CHẾ` at 526; `QUYỀN LỰC Ở HOÀNG ĐẾ` at 585; `BẤT BÌNH ĐẲNG DÂN TỘC` at 664.
+- Limits: A Duma existed from 1906, so do not write "no parliament". Keep to the script words.
+- Source: script; Fundamental Laws 1906 (search result only, page not read) [L1].
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S27 | frames 774-1020 | 8.2 s
+- Subtitles (frames in this scene):
+  - 784-874: Bên cạnh đó, nhà nước Xô viết đề cao vai trò
+  - 874-1012: của công nhân, nông dân và binh / lính thông qua hệ thống các Xô viết.
+- Show: Background #03 poster 1921, lower crop (marchers; scene E used the top). Three icons rise bottom to top: gear, wheat, helmet (new icon). Three lines join into one node XÔ VIẾT.
+- Top captions: `NHÀ NƯỚC XÔ VIẾT` at 784; `CÔNG · NÔNG · BINH` at 874.
+- Limits: No claim about how free the elections of the Soviets were.
+- Source: script.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S28 | frames 1020-1260 | 8.0 s
+- Subtitles (frames in this scene):
+  - 1030-1123: Đây là mô hình tổ chức / chính quyền được xây dựng
+  - 1123-1252: trên cơ sở những quan điểm chính / trị mới sau Cách mạng tháng Mười.
+- Show: Background #36 (treaty articles page, dim 0.75). Vertical diagram, top to bottom: ĐẠI HỘI XÔ VIẾT -> BAN CHẤP HÀNH TRUNG ƯƠNG -> HỘI ĐỒNG DÂN ỦY. Small label: THEO HIỆP ƯỚC 1922. Each box is a label on the gradient, no bordered card.
+- Top captions: `MÔ HÌNH CHÍNH QUYỀN` at 1030; `QUAN ĐIỂM CHÍNH TRỊ MỚI` at 1123.
+- Limits: Write HỘI ĐỒNG DÂN ỦY. The storyboard phrase "Hội đồng Bộ trưởng Dân ủy" is wrong. The Presidium is left out for simplicity.
+- Source: Treaty articles 2 and 11 [S1].
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+### Real scene G = S29-S32: Lenin summary, start of the process
+`RealG`, `src/scenes/RealG.tsx`, **972 frames = 32.4 s**, video time 3:41.90 to 4:14.30.
+
+#### S29 | frames 0-303 | 10.1 s
+- Subtitles (frames in this scene):
+  - 10-82: Có thể khẳng định, tư tưởng của Lê-nin
+  - 82-175: về một liên bang tự nguyện, / bình đẳng và đoàn kết
+  - 175-295: đã đặt nền tảng quan trọng cho / sự ra đời của Liên bang Xô viết.
+- Show: Flat portrait #06 right side. Three bars build a base from the bottom: TỰ NGUYỆN, BÌNH ĐẲNG, ĐOÀN KẾT; the label LIÊN BANG XÔ VIẾT stands on them. Background #77, new crop.
+- Top captions: `TƯ TƯỞNG CỦA LÊ-NIN` at 12; `NỀN TẢNG QUAN TRỌNG` at 175.
+- Limits: Principles only. No quotation marks and no invented quote from Lenin.
+- Source: script.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S30 | frames 303-477 | 5.8 s
+- Subtitles (frames in this scene):
+  - 313-384: Quá trình thành lập Liên bang Xô viết
+  - 384-469: được đánh dấu bằng những sự kiện quan trọng.
+- Show: Background #57, left crop. One timeline draws on: 1917 | 1919-1922 | 30.12.1922 | 31.1.1924. Nodes show only after the line reaches them.
+- Top captions: `QUÁ TRÌNH THÀNH LẬP` at 313; `NHỮNG MỐC QUAN TRỌNG` at 384.
+- Limits: Use only these four marks.
+- Source: script; [S1] [S2].
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S31 | frames 477-669 | 6.4 s
+- Subtitles (frames in this scene):
+  - 487-579: Sau thắng lợi của Cách / mạng tháng Mười năm 1917,
+  - 579-661: chính quyền Xô viết được thành lập tại Nga.
+- Show: Keep the timeline. Node 1917 turns red. Background #08 (women, Petrograd 1917, verified), new crop.
+- Top captions: `CÁCH MẠNG THÁNG MƯỜI 1917` at 487; `CHÍNH QUYỀN XÔ VIẾT` at 579.
+- Limits: #08 shows a march of women, not the October rising. No caption on the photo.
+- Source: script; catalog #08.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S32 | frames 669-972 | 10.1 s
+- Subtitles (frames in this scene):
+  - 679-821: Trong những năm tiếp theo, cùng với sự / phát triển của phong trào cách mạng,
+  - 821-964: các nước cộng hòa Xô viết lần lượt ra / đời tại những vùng lãnh thổ khác nhau.
+- Show: Dark map, outline draw-on (different from scene B). Light in time order: Nga -> Ukraina -> Bê-la-rút -> Ngoại Kavkaz. BLOCKER: correct the map to 1922 borders first, or remove inner borders and mark it as a schematic.
+- Top captions: `PHONG TRÀO CÁCH MẠNG` at 679; `CÁC NƯỚC CỘNG HÒA RA ĐỜI` at 821.
+- Limits: No dates on the map. Ukraine: first proclaimed 25.12.1917; Belarus: 1.1.1919. The federation of Transcaucasia dates from 1922; do not light it as a 1917-1919 state.
+- Source: [S4] [S5] [S6].
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+### Real scene H = S33-S37: 1919-1922, the Congress, the documents
+`RealH`, `src/scenes/RealH.tsx`, **1119 frames = 37.3 s**, video time 4:14.30 to 4:51.60.
+
+#### S33 | frames 0-273 | 9.1 s
+- Subtitles (frames in this scene):
+  - 10-92: Trong giai đoạn từ năm 1919 đến năm 1922,
+  - 92-183: các nước cộng hòa Xô / viết từng bước tăng cường
+  - 183-265: hợp tác về quân sự, kinh tế và chính trị.
+- Show: Background #54 (drill, 1920, no names), new crop. A bar 1919-1922 fills. Icons: helmet (QUÂN SỰ), factory (KINH TẾ), people (CHÍNH TRỊ).
+- Top captions: `GIAI ĐOẠN 1919-1922` at 12; `TĂNG CƯỜNG HỢP TÁC` at 183.
+- Limits: Add no treaty or date that the script does not give.
+- Source: script.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S34 | frames 273-504 | 7.7 s
+- Subtitles (frames in this scene):
+  - 283-390: Mối quan hệ liên kết ngày / càng chặt chẽ đã tạo tiền đề
+  - 390-496: cho việc thành lập một nhà / nước liên bang thống nhất.
+- Show: Background #78 (Prokudin-Gorsky, mood only; 800 px, dim 0.65). Four steps rise from left to right and end at the shield LIÊN BANG.
+- Top captions: `LIÊN KẾT CHẶT CHẼ` at 283; `TIỀN ĐỀ THỐNG NHẤT` at 390.
+- Limits: Mood photo only.
+- Source: script.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S35 | frames 504-681 | 5.9 s
+- Subtitles (frames in this scene):
+  - 514-610: Đến năm 1922, vấn đề thống / nhất các nước cộng hòa
+  - 610-673: được đặt ra một cách chính thức.
+- Show: Large year counts 1919 -> 1922 and stops red. Background #56, new crop.
+- Top captions: `NĂM 1922` at 514; `VẤN ĐỀ THỐNG NHẤT` at 610.
+- Limits: No day or month here.
+- Source: script.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S36 | frames 681-888 | 6.9 s
+- Subtitles (frames in this scene):
+  - 691-771: Ngày 30 tháng 12 năm 1922, tại Mát-xcơ-va,
+  - 771-880: Đại hội Xô viết toàn Liên bang / lần thứ nhất được tổ chức.
+- Show: Background #76, new crop (Bolshoi; date and licence NOT verified). Large 30.12.1922, a pin MÁT-XCƠ-VA.
+- Top captions: `30.12.1922 · MÁT-XCƠ-VA` at 691; `ĐẠI HỘI XÔ VIẾT LẦN I` at 771.
+- Limits: Do NOT show Lenin (ill, absent). Do not use #14, #15, #22 or `hall` as the Congress. Do not say the building photo was taken that day.
+- Source: [S3]; catalog #76.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S37 | frames 888-1119 | 7.7 s
+- Subtitles (frames in this scene):
+  - 898-1023: Đại hội đã thông qua Tuyên ngôn / thành lập và Hiệp ước thành lập
+  - 1023-1111: Liên bang Cộng hòa Xã hội chủ nghĩa Xô viết.
+- Show: Cover #34 slides in flat, then page 1 #66 slides in beside it. Full colour or the red grade, one choice for all documents.
+- Top captions: `THÔNG QUA HAI VĂN KIỆN` at 898; `TUYÊN NGÔN VÀ HIỆP ƯỚC` at 1023.
+- Limits: Say THÔNG QUA as the script does. Final confirmation came with the 1924 Constitution (not verified in this check; do not add it on screen).
+- Source: script; catalog #34 #66.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+### Real scene I = S38-S41: Four republics, USSR, Constitution 1924
+`RealI`, `src/scenes/RealI.tsx`, **1131 frames = 37.7 s**, video time 4:51.60 to 5:29.30.
+
+#### S38 | frames 0-291 | 9.7 s
+- Subtitles (frames in this scene):
+  - 10-92: Ban đầu, Liên bang gồm bốn nước cộng hòa:
+  - 92-183: Một là, Cộng hòa Xã hội / chủ nghĩa Xô viết Nga.
+  - 183-283: Hai là, Cộng hòa Xã hội / chủ nghĩa Xô viết Ukraina.
+- Show: Page #37 cut-out, signature block. Highlight column 1 (РСФСР), then column 2 (УССР). Source px (797x1100 file): column 1 x 35-237, column 2 x 237-382, y from 310. Check on a still.
+- Top captions: `BỐN NƯỚC CỘNG HÒA` at 12; `1. NGA` at 92; `2. UKRAINA` at 183.
+- Limits: Highlight starts with the matching subtitle cue.
+- Source: [S1]; image #37.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S39 | frames 291-531 | 8.0 s
+- Subtitles (frames in this scene):
+  - 301-396: Ba là, Cộng hòa Xã hội / chủ nghĩa Xô viết Belarus.
+  - 396-523: Bốn là, Cộng hòa Xã hội chủ nghĩa / Xô viết Liên bang Ngoại Kavkaz.
+- Show: Same page, no cut. Page order is РСФСР, УССР, ЗСФСР, БССР. So highlight column 4 (БССР, x 527-750) for Belarus, THEN column 3 (ЗСФСР, x 382-527). End: all four lit.
+- Top captions: `3. BÊ-LA-RÚT` at 301; `4. NGOẠI KAVKAZ` at 396.
+- Limits: Do not light the columns from left to right.
+- Source: [S1]; image #37.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S40 | frames 531-831 | 10.0 s
+- Subtitles (frames in this scene):
+  - 541-670: Sự kiện ngày 30 tháng 12 năm 1922 / đánh dấu sự ra đời chính thức
+  - 670-768: của Liên bang Cộng hòa / Xã hội chủ nghĩa Xô viết,
+  - 768-823: thường được gọi là Liên Xô.
+- Show: Cover #34, crop to the emblem and title. The words LIÊN XÔ rise large and red.
+- Top captions: `SỰ RA ĐỜI CHÍNH THỨC` at 541; `LIÊN XÔ` at 768.
+- Limits: Do not call the emblem on the cover "the 1922 emblem" (its date is not verified).
+- Source: script; catalog #34.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S41 | frames 831-1131 | 10.0 s
+- Subtitles (frames in this scene):
+  - 841-898: Đến ngày 31 tháng 1 năm 1924,
+  - 898-989: Hiến pháp đầu tiên của / Liên Xô được thông qua,
+  - 989-1123: tiếp tục hoàn thiện cơ sở pháp lý / và tổ chức của nhà nước liên bang.
+- Show: Background #57, new crop. Large 31.1.1924, book icon, line to LIÊN BANG.
+- Top captions: `31.1.1924` at 841; `HIẾN PHÁP ĐẦU TIÊN` at 898; `HOÀN THIỆN PHÁP LÝ` at 989.
+- Limits: The repo has no 1924 constitution image. Do not present a 1922 document as the Constitution.
+- Source: [S2].
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+### Real scene J = S42-S45: Meaning
+`RealJ`, `src/scenes/RealJ.tsx`, **1101 frames = 36.7 s**, video time 5:29.30 to 6:06.00.
+
+#### S42 | frames 0-300 | 10.0 s
+- Subtitles (frames in this scene):
+  - 10-131: Sự ra đời của Liên bang Xô viết / mang ý nghĩa lịch sử to lớn,
+  - 131-224: không chỉ đối với các / nước cộng hòa thành viên
+  - 224-292: mà còn đối với tình hình thế giới.
+- Show: Globe (as scene A) with two ripples: inner = member republics, outer = world. Background #50 (drawing, 1924).
+- Top captions: `Ý NGHĨA LỊCH SỬ` at 12; `VỚI CÁC NƯỚC THÀNH VIÊN` at 131; `VỚI THẾ GIỚI` at 224.
+- Limits: This is the judgement of the script.
+- Source: script.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S43 | frames 300-660 | 12.0 s
+- Subtitles (frames in this scene):
+  - 310-423: Trước hết, đây là kết quả của / quá trình đoàn kết và hợp tác
+  - 423-483: giữa các nước cộng hòa Xô viết,
+  - 483-573: tạo điều kiện để cùng / nhau củng cố chính quyền,
+  - 573-652: khôi phục kinh tế và xây dựng xã hội mới.
+- Show: Background #49 (painting, 1926). Four shields join into a chain; three labels: CHÍNH QUYỀN, KINH TẾ, XÃ HỘI MỚI.
+- Top captions: `ĐOÀN KẾT VÀ HỢP TÁC` at 310; `CỦNG CỐ CHÍNH QUYỀN` at 483; `XÂY DỰNG XÃ HỘI MỚI` at 573.
+- Limits: No economic numbers.
+- Source: script.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S44 | frames 660-906 | 8.2 s
+- Subtitles (frames in this scene):
+  - 670-769: Thứ hai, sự thành lập / Liên Xô đánh dấu sự ra đời
+  - 769-898: của nhà nước liên bang xã hội / chủ nghĩa đầu tiên trên thế giới.
+- Show: Dark schematic map. One red area glows. Large words ĐẦU TIÊN.
+- Top captions: `NHÀ NƯỚC LIÊN BANG XHCN` at 670; `ĐẦU TIÊN TRÊN THẾ GIỚI` at 769.
+- Limits: CHECK WITH TEACHER: Soviet Russia (RSFSR, 1918) already called itself a socialist federative republic. The script means the union of several Soviet republics.
+- Source: script; [S7] (search result only).
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S45 | frames 906-1101 | 6.5 s
+- Subtitles (frames in this scene):
+  - 916-997: Đây là một sự kiện có ảnh hưởng sâu rộng
+  - 997-1093: đến tiến trình phát triển / của lịch sử hiện đại.
+- Show: Timeline from 1922 along THẾ KỈ XX. A wave moves along it. Background #20 (1927 map page).
+- Top captions: `ẢNH HƯỞNG SÂU RỘNG` at 916; `LỊCH SỬ HIỆN ĐẠI` at 997.
+- Limits: If an end mark shows the USSR, it is 1991.
+- Source: script; 1991 is general knowledge.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+### Real scene K = S46-S48: World effect, first conclusion
+`RealK`, `src/scenes/RealK.tsx`, **1071 frames = 35.7 s**, video time 6:06.00 to 6:41.70.
+
+#### S46 | frames 0-417 | 13.9 s
+- Subtitles (frames in this scene):
+  - 10-98: Thứ ba, sự ra đời của / Liên Xô đã cổ vũ mạnh mẽ
+  - 98-218: phong trào cách mạng và phong / trào đấu tranh giải phóng dân tộc
+  - 218-300: tại nhiều quốc gia, đặc biệt là các dân tộc
+  - 300-409: đang đấu tranh chống chủ nghĩa / thực dân và giành độc lập.
+- Show: Flat cut-outs: #65 (1920s) and #49 (1926), plus thin ripples on a schematic world map.
+- Top captions: `CỔ VŨ MẠNH MẼ` at 12; `GIẢI PHÓNG DÂN TỘC` at 98; `GIÀNH ĐỘC LẬP` at 300.
+- Limits: Do not use #03 or #43 here: they are older than the USSR. Name no country or person that the script does not name.
+- Source: script; [S8] (search result only).
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S47 | frames 417-621 | 6.8 s
+- Subtitles (frames in this scene):
+  - 427-524: Từ đó, Liên Xô trở thành / một nhân tố quan trọng
+  - 524-613: trong đời sống chính trị quốc tế thế kỉ XX.
+- Show: Schematic world map. Ripples go out from Moscow.
+- Top captions: `NHÂN TỐ QUAN TRỌNG` at 427; `CHÍNH TRỊ QUỐC TẾ` at 524.
+- Limits: Mark the map as a schematic.
+- Source: script.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S48 | frames 621-1071 | 15.0 s
+- Subtitles (frames in this scene):
+  - 631-740: Sự ra đời của Liên bang Cộng / hòa Xã hội chủ nghĩa Xô viết
+  - 740-788: ngày 30 tháng 12 năm 1922
+  - 788-876: là kết quả của những / điều kiện lịch sử cụ thể,
+  - 876-948: xuất phát từ nhu cầu đoàn kết, hợp tác
+  - 948-1063: và bảo vệ thành quả cách mạng / của các nước cộng hòa Xô viết.
+- Show: Background #77, new crop. Date 30.12.1922, then icons arrive: link (ĐOÀN KẾT), gear (HỢP TÁC), shield (BẢO VỆ).
+- Top captions: `30.12.1922` at 631; `ĐIỀU KIỆN LỊCH SỬ` at 788; `ĐOÀN KẾT · HỢP TÁC` at 876; `BẢO VỆ THÀNH QUẢ` at 948.
+- Limits: Summary only. No new fact.
+- Source: script.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+### Real scene L = S49-S52: Conclusion and credits
+`RealL`, `src/scenes/RealL.tsx`, **1098 frames = 36.6 s**, video time 6:41.70 to 7:18.30.
+
+#### S49 | frames 0-318 | 10.6 s
+- Subtitles (frames in this scene):
+  - 10-98: Đặc biệt, tư tưởng của / Lê-nin về sự tự nguyện,
+  - 98-171: bình đẳng và đoàn kết giữa các dân tộc
+  - 171-310: đã góp phần quan trọng định hướng quá / trình thành lập nhà nước liên bang.
+- Show: Flat portrait #06 left side (mirror of the layout of unit 29, not of the image). Three words cross the screen one by one.
+- Top captions: `TỰ NGUYỆN` at 12; `BÌNH ĐẲNG · ĐOÀN KẾT` at 98; `ĐỊNH HƯỚNG LIÊN BANG` at 171.
+- Limits: No invented quote.
+- Source: script.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S50 | frames 318-672 | 11.8 s
+- Subtitles (frames in this scene):
+  - 328-414: Sự kiện này không chỉ / đánh dấu một bước ngoặt
+  - 414-513: trong lịch sử nước Nga và / các nước cộng hòa Xô viết,
+  - 513-586: mà còn tạo nên những ảnh hưởng sâu sắc
+  - 586-664: đối với lịch sử thế giới trong thế kỉ XX.
+- Show: Two marks 1917 and 1922 on one line; a ripple goes to THẾ GIỚI. Background #57, wide crop.
+- Top captions: `MỘT BƯỚC NGOẶT` at 328; `NƯỚC NGA VÀ CỘNG HÒA` at 414; `ẢNH HƯỞNG SÂU SẮC` at 513; `THẾ KỈ XX` at 586.
+- Limits: No new fact.
+- Source: script.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S51 | frames 672-858 | 6.2 s
+- Subtitles (frames in this scene):
+  - 682-736: Liên bang Xô viết ra đời –
+  - 736-850: một dấu mốc quan trọng trong / lịch sử thế giới hiện đại.
+- Show: Cover #34 centre. Final title, then 30.12.1922. No flag unless a checked image is added.
+- Top captions: `LIÊN BANG XÔ VIẾT RA ĐỜI` at 682; `DẤU MỐC LỊCH SỬ` at 736.
+- Limits: No new fact.
+- Source: script.
+- Done when: subtitles match the text, each graphic starts with its cue, and stills show no overlap.
+
+#### S52 | frames 858-1098 | 8.0 s
+- Subtitle: none.
+- The caption of S51 leaves before this unit starts.
+- Show: image credits for every image used in A to L (number, short title, author or archive, licence), slow soft scroll.
+- Limits: **BLOCKER**: several licences and sources are not verified (for example #13, #61, #76). #32 needs Bundesarchiv CC BY-SA credit if used. Verify or replace before publication.
+- Done when: each used image has one credit line with a checked source, and the text is readable.
+
+### Sources for the fact cards
+- [S1] Union Treaty, translation: https://en.wikisource.org/wiki/Translation:Agreement_on_the_formation_of_the_USSR
+- [S2] 1924 Constitution: https://en.wikipedia.org/wiki/1924_Constitution_of_the_Soviet_Union
+- [S3] Lenin in December 1922: https://history.com/articles/lenin-stalin-differences-soviet-union
+- [S4] Ukraine 1917: https://en.wikipedia.org/wiki/Ukrainian_People%27s_Republic_of_Soviets
+- [S5] Belarus 1919: https://en.wikipedia.org/wiki/Socialist_Soviet_Republic_of_Byelorussia
+- [S6] Transcaucasia 1922: https://en.wikipedia.org/wiki/Transcaucasian_Socialist_Federative_Soviet_Republic
+- [S7] RSFSR Constitution 1918 (search result, page not read): https://en.wikipedia.org/wiki/1918_Constitution_of_Soviet_Russia
+- [S8] Soviet anti-colonial influence (search result, page not read): https://www.britannica.com:443/topic/Western-colonialism/The-United-States-and-the-Soviet-Union
+- [L1] Fundamental Laws 1906 (search result, page not read): https://en.wikipedia.org/wiki/Russian_Constitution_of_1906
+
+## 7. Open problems in A to E (found 2026-11-29, NOT fixed; wait for the owner's OK)
+1. Scene A uses `palace_storm` (#11) with the year 1917. The photo is from a rehearsal of the 1920 re-enactment: https://pushkin-house.squarespace.com/blog/2018/11/25/the-1920-mass-spectacle-which-blurred-the-lines-between-of-the-october-revolution . Proposed: label it "Ảnh dàn dựng năm 1920" or replace it.
+2. Scene B map uses modern borders. Central Asia is dark although parts were in Soviet Russia; Crimea and western Ukraine do not fit 1922. Proposed: correct the map.
+3. Scene E has code (`RealE.tsx`) but no video in `generated-example/`.
+4. The source of the portrait #13 is not verified.
