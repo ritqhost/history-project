@@ -154,4 +154,4 @@ RULE: do not caption 10 and 11 as '1922 Congress' unless user confirms
 - Faults found on 5 frames of that video: B3 caption overlap at 20 s; stray CHÍNH TRỊ label; B5 year labels touching ĐẦU THẾ KỈ XX; hard edge of the lower `Strip` at y = 890.
 - Fix: first B3 caption gets `until={164}`; the three bottom `Rail` blocks and the `Rail` component are removed (they repeated other labels and sat in the subtitle zone); `Strip` runs to the bottom (height 610, no hard edge).
 - Checked: `npx tsc` no output; stills at frames 420, 600, 810 looked at.
-- NOT checked: playback in a real player; all other caption changes; scene B frames; voice-over sync. The new render is `partA_real_scene_S01-S05_full_v2.mp4` (see PROGRESS.md for its check result).
+- NOT checked: playback in a real player; all other caption changes; scene B frames; voice-over sync. Output: `generated-example/partA_real_scene_S01-S05_full_v2.mp4` (984 frames, 32.8 s, 25.2 MB, rendered in 5 chunks and joined with `-c copy`). Checked: ffprobe, frame scan (differs from the old video only in frames 402-776), first/last colour, 3 mp4 frames. Details in PROGRESS.md.

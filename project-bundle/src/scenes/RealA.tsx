@@ -60,8 +60,11 @@ const Col: React.FC<{f: number; at: number; cx: number; icon: string; label: str
     <>
       <div style={{position: 'absolute', left: cx - 340, top: 262, width: 680, height: 530, opacity: o,
         background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.52) 46%, rgba(0,0,0,0) 74%)'}} />
-      <div style={{position: 'absolute', left: cx - 95, top: 318, opacity: o, translate: `0px ${Math.sin((f - at) / 34) * 3}px`, rotate: `${rot}deg`}}>
-        <Icon name={icon} p={p} size={190} />
+      <div style={{position: 'absolute', left: cx - 95, top: 318, width: 190, height: 190, opacity: o,
+        translate: `0px ${Math.sin((f - at) / 34) * 3 + (1 - p) * 26}px`, clipPath: `inset(${(1 - p) * 230 - 20}px -20px -20px -20px)`}}>
+        <div style={{width: 190, height: 190, rotate: `${rot}deg`}}>
+          <Icon name={icon} p={1} size={190} />
+        </div>
       </div>
       <WipeText text={label} at={at + 22} frame={f} x={cx - W / 2} y={520} w={W} size={66} align="center" />
       <div style={{position: 'absolute', left: cx - ruleW / 2, top: 604, width: ruleW, height: 5, background: RED}} />
@@ -80,10 +83,13 @@ const Bracket: React.FC<{f: number; at: number; xs: number[]}> = ({f, at, xs}) =
   const node = ease(f, at + 22, at + 36);
   return (
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-      {xs.map((x) => <line key={x} x1={x} y1={Y - 26} x2={x} y2={Y} stroke={RED} strokeWidth={8} strokeLinecap="round" opacity={p > 0.02 ? 1 : 0} />)}
-      <line x1={X0} y1={Y} x2={X0 + w} y2={Y} stroke={RED} strokeWidth={8} strokeLinecap="round" />
-      <line x1={mid} y1={Y} x2={mid} y2={Y + 30 * node} stroke={RED} strokeWidth={8} strokeLinecap="round" />
-      <circle cx={mid} cy={Y + 34} r={13 * node} fill={RED} stroke={CREAM} strokeWidth={3} />
+      {xs.map((x) => {
+        const t = Math.min(1, Math.max(0, (w - (x - X0)) / 24));
+        return t > 0.15 ? <line key={x} x1={x} y1={Y - 26 * t} x2={x} y2={Y} stroke={RED} strokeWidth={8} strokeLinecap="butt" /> : null;
+      })}
+      {w > 1 && <line x1={X0} y1={Y} x2={X0 + w} y2={Y} stroke={RED} strokeWidth={8} strokeLinecap="butt" />}
+      {node > 0.05 && <line x1={mid} y1={Y} x2={mid} y2={Y + 30 * node} stroke={RED} strokeWidth={8} strokeLinecap="butt" />}
+      {node > 0.3 && <circle cx={mid} cy={Y + 34} r={13 * node} fill={RED} stroke={CREAM} strokeWidth={3} />}
     </svg>
   );
 };
@@ -97,7 +103,7 @@ const B1: React.FC<{f: number}> = ({f}) => {
   return (
     <>
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-        <g stroke={CREAM} strokeWidth={4} strokeLinecap="round" opacity={0.85}>
+        <g stroke={CREAM} strokeWidth={4} strokeLinecap="butt" opacity={0.85 * Math.min(1, A / 24)}>
           <path d={`M${L} ${T + A} V${T} H${L + A}`} fill="none" />
           <path d={`M${R - A} ${T} H${R} V${T + A}`} fill="none" />
           <path d={`M${L} ${B - A} V${B} H${L + A}`} fill="none" />
@@ -127,8 +133,8 @@ const Globe: React.FC<{f: number}> = ({f}) => {
     <>
       <div style={{position: 'absolute', left: cx - 330, top: cy - 330, width: 660, height: 660, opacity: o,
         background: 'radial-gradient(circle at 50% 50%, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.5) 42%, rgba(0,0,0,0) 70%)'}} />
-      <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: o}}>
-        <circle cx={cx} cy={cy} r={R} fill="none" stroke={CREAM} strokeWidth={5} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - ring} transform={`rotate(-90 ${cx} ${cy})`} />
+      <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: o, clipPath: `inset(${cy + R + 14 - (2 * R + 28) * ring}px 0 0 0)`}}>
+        <circle cx={cx} cy={cy} r={R} fill="none" stroke={CREAM} strokeWidth={5} />
         {lats.map((l, i) => {
           const y = cy + l * R, rx = Math.sqrt(Math.max(0, 1 - l * l)) * R;
           return <ellipse key={i} cx={cx} cy={y} rx={rx} ry={rx * 0.16} fill="none" stroke={CREAM} strokeWidth={2.5} opacity={0.55} />;
@@ -170,8 +176,8 @@ const B2: React.FC<{f: number}> = ({f}) => {
         })}
         <circle cx={mx} cy={Y} r={15 * ease(f, 44, 56)} fill={RED} stroke={CREAM} strokeWidth={4} />
       </svg>
-      <WipeText text="ĐẦU THẾ KỈ XX" at={14} frame={f} x={0} y={150} w={1920} size={92} align="center" color={CREAM} bar />
-      <WipeText text="BIẾN ĐỘNG SÂU SẮC" at={80} frame={f} x={0} y={250} w={1920} size={92} align="center" color={CREAM} bar />
+      <WipeText text="ĐẦU THẾ KỈ XX" at={14} until={70} frame={f} x={0} y={150} w={1920} size={92} align="center" color={CREAM} bar />
+      <WipeText text="BIẾN ĐỘNG SÂU SẮC" at={78} frame={f} x={0} y={150} w={1920} size={92} align="center" color={CREAM} bar />
     </>
   );
 };
@@ -209,7 +215,7 @@ const B5: React.FC<{f: number}> = ({f}) => {
   const X0 = 260, X1 = 1660, Y = 740;
   const mx = X0 + (X1 - X0) * cp;
   const num: React.CSSProperties = {position: 'absolute', left: 0, top: 290, width: 1920, textAlign: 'center', fontFamily: 'Oswald', fontWeight: 700, fontSize: 300, letterSpacing: 10, lineHeight: 1};
-  const chainP = easeIO(f, 90, 160);
+  const chainP = easeIO(f, 90, 140);
   return (
     <>
       <div style={{opacity: out}}>
@@ -222,7 +228,7 @@ const B5: React.FC<{f: number}> = ({f}) => {
             return <line key={i} x1={x} y1={Y - 10} x2={x} y2={Y + 10} stroke={CREAM} strokeWidth={3} opacity={0.7 * ease(f, 0, 20)} />;
           })}
           <rect x={X0} y={Y - 8} width={mx - X0} height={16} fill={RED} />
-          <circle cx={mx} cy={Y} r={16} fill={RED} stroke={CREAM} strokeWidth={4} />
+          <circle cx={mx} cy={Y} r={16 * Math.min(1, (mx - X0) / 30)} fill={RED} stroke={CREAM} strokeWidth={4} />
         </svg>
         <WipeText text="ĐẦU THẾ KỈ XX" at={8} frame={f} x={X0 - 260} y={Y + 34} w={520} size={46} align="center" />
         <WipeText text="1917" at={48} frame={f} x={X1 - 260} y={Y + 30} w={520} size={60} align="center" color={RED} />
@@ -233,10 +239,11 @@ const B5: React.FC<{f: number}> = ({f}) => {
           <div style={{position: 'absolute', left: 1020, top: 0, width: 900, height: 1080, opacity: ease(f, 82, 106),
             background: 'linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 35%, rgba(0,0,0,0.72) 100%)'}} />
           <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-            <line x1={1180} y1={300} x2={1180} y2={300 + 400 * chainP} stroke={RED} strokeWidth={6} strokeLinecap="round" />
-            {[300, 470, 700].map((y, i) => (
-              <circle key={y} cx={1180} cy={y} r={14 * ease(f, 92 + i * 26, 106 + i * 26)} fill={i === 2 ? RED : CREAM} stroke={CREAM} strokeWidth={3} />
-            ))}
+            {chainP > 0.004 && <line x1={1180} y1={300} x2={1180} y2={300 + 400 * chainP} stroke={RED} strokeWidth={6} strokeLinecap="butt" />}
+            {[300, 470, 700].map((y, i) => {
+              const g = Math.min(1, Math.max(0, (chainP - (y - 300) / 400 - (i === 0 ? 0.05 : 0)) * 14));
+              return g > 0.05 ? <circle key={y} cx={1180} cy={y} r={14 * g} fill={i === 2 ? RED : CREAM} stroke={CREAM} strokeWidth={3} /> : null;
+            })}
           </svg>
           <WipeText text="CÁCH MẠNG THÁNG MƯỜI" at={94} frame={f} x={1230} y={262} w={640} size={50} align="left" color="rgba(241,230,207,0.92)" />
           <WipeText text="ĐẢNG BÔN-SÊ-VÍCH" at={120} frame={f} x={1230} y={424} w={640} size={62} align="left" />
