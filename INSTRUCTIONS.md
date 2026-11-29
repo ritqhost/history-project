@@ -20,6 +20,8 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 6. **Files over 100 MB: split and push in parts** (details in section 3). Never leave a finished file out of GitHub because of its size.
 7. These rules replace the older wording "after each finished task" in section 3: now it is **after every change**.
 
+8. **Images: search the repo first (owner, 2026-11-29).** The owner says the repo has enough images. Do not ask the owner for more photos. Search the repo first: `project-bundle/public/photo` and `public/img` (13 full-size images, 2000x1160), `project-bundle/catalog` (catalog of 79 images, 12 contact sheets, `KEEP_overview.png`), and git history. Plan every real scene from what the repo holds. Use a photo twice only with a new crop, a new place and a new motion. Say which images are only thumbnails (too small for a full-screen background) and do not stretch them.
+
 ## 1. What a "scene" is (owner)
 - The numbers S01 ... S52 are **generation units**. They exist only so each piece is easier to write and render.
 - They are **not** real scenes and they are **not** cuts in the final video.

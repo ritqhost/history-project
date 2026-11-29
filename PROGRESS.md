@@ -3,11 +3,27 @@
 Claude: read this file at the start of every session (see INSTRUCTIONS.md, section 0).
 Update it while you work, not only at the end. Do not claim work that was not done.
 
-Last update: 2026-11-29 (task A finished)
+Last update: 2026-11-29 (task B plan written)
 
 ## Now (current task)
 - Task A (real scene A = S01-S05, 32.8 s): **finished and pushed**. Video: `generated-example/partA_real_scene_S01-S05.mp4`.
 - Next task: **real scene B** = S06 to S11 (about 40 s): Soviet power, civil war, ruined economy, republics map, need for union. Start it in a **new chat** (INSTRUCTIONS: one task per chat). Scene B must start with the light-leak Transition in (scene A ends in full red).
+
+## Plan: real scene B = S06 to S11 (task B, step 1)
+Length: 40.2 s = 1206 frames at 30 fps (S06 8.0 + S07 5.9 + S08 6.8 + S09 6.5 + S10 8.0 + S11 5.0). Composition id: `RealB`, file `src/scenes/RealB.tsx`. Built only with kit parts (`RealScene`, `PhotoBg`, `Beat`, `PhotoFrame`, `WipeText`, `Icon`, `Ping`, `Sparks`, `Glint`, map). The light-leak Transition goes only at the start (scene A ends in full red) and at the end. No cut inside.
+
+| Beat | Time (s) | Story | Background (real photo, drift only) | In-scene motion and VFX |
+|---|---|---|---|---|
+| B1 (S06) | 0 - 8.0 | Soviet power begins | `lenin_speech` | Flag rises, `brodsky` in a PhotoFrame, WipeText, Sparks at the flag pole |
+| B2 (S07) | 8.0 - 13.9 | Victory does not end the hard times | dissolve to `palace_storm` (mood only) | "VICTORY" bar fills, then cracks; red flash, Sparks, 3 rings |
+| B3 (S08) | 13.9 - 20.7 | Civil war and foreign intervention | dissolve to `army_poster`, then `foreign_parade` | 2 icons (clash, encirclement), Ping at the clash |
+| B4 (S09) | 20.7 - 27.2 | Ruined economy | dissolve to `guards` (snow, mood only) | 3 icon cards (falling bars, pause, empty bowl), Glint |
+| B5 (S10) | 27.2 - 35.2 | Soviet republics appear one by one | photo `crowd` fades down; soft map rises from it | Water lights up, Ping rings, labels |
+| B6 (S11) | 35.2 - 40.2 | Need for union | map stays (same scene) | Curved links to Moscow, glowing dots, then the end Transition |
+
+Rules for this plan: no caption on `hall`, `crowd`, `foreign_parade` (identity not checked). The map uses modern borders: label it "illustrative". Keep subtitle zone y >= 860 empty. Photos left for later parts: `women_1917`, `bloody_sunday`, `nicholas`, `lenin_portrait`, `palace_painting`, `hall`.
+Done condition for step 1: this plan is in the file (done).
+Image note: the repo holds 13 full-size images. The other 66 images exist only as small thumbnails in `catalog/sheets_by_category` (about 150 px each), so they cannot be a full-screen background.
 
 ## Done
 - [x] 2026-11-29 Cloned the repo. Read INSTRUCTIONS.md, README.md, STATUS.md, STORYBOARD.md.
@@ -34,11 +50,12 @@ npx remotion still src/index.ts RealA out/a.png --frame=130 --browser-executable
 4. Later: Parts 2 to 6, credits scene S52, subtitles (check reading speed against the new beats), final merge.
 
 ## Open questions and decisions
-- Only 13 real photos are in the repo. The 79 sorted images are not in the repo. Photos will repeat in a 30 to 45 s scene. Owner: send more photos, or accept repeats?
+- Photos: owner says the repo has enough images (2026-11-29). Fact: 13 full-size images; the other 66 are only thumbnails in the contact sheets. Plan B uses 7 full-size images, no repeats. Open: for Parts 2 to 6, are thumbnails acceptable as small framed photos?
 - Zip: decided by the owner. No more `project-bundle.zip` (the repo on GitHub is the delivery). The old zip (47.6 MB, commit 620cea6) is still in the repo. Open: delete it from the repo tree? (It stays in git history either way.)
 - Token: owner gave a GitHub token in chat. Use only for push. Never save it. Owner must delete it after the session.
 
 ## Log (newest first)
+- 2026-11-29 Owner: the repo has enough images; search it. Searched: 13 full-size, 66 thumbnails only. Rule added to INSTRUCTIONS.md (0b item 8). Task B plan written in PROGRESS.md.
 - 2026-11-29 Owner rule: no more project-bundle.zip. Removed the zip rules from INSTRUCTIONS.md (section 3), marked the README line obsolete, cleaned PROGRESS.md and learn-the-code notes.
 - 2026-11-29 Task A finished: RealA.mp4 (984 frames, 32.8 s) rendered in 999 s, pushed, checked with ffprobe, frame scan and 8 video frames. STATUS.md Round 8 written.
 - 2026-11-29 Owner rule added (INSTRUCTIONS 0b item 6 and section 3): a file over 100 MB is split into parts under 90 MB and pushed in separate pushes, with a join note.
