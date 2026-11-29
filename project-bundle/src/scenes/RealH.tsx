@@ -70,15 +70,15 @@ const H1: React.FC<{f: number}> = ({f}) => {
       letterSpacing: 5, color: CREAM, opacity: o, translate: `0px ${(1 - o) * 20}px`}}>{t}</div>;
   };
   return (
-    <Leave f={f} to={262}>
+    <Leave f={f} to={272}>
       {w > 1 && <div style={{position: 'absolute', left: BX0, top: BY, width: w, height: BH, background: RED}} />}
       {w > 1 && <div style={{position: 'absolute', left: BX0 - 2, top: BY - 14, width: 4, height: BH + 28, background: CREAM}} />}
       {p > 0.985 && <div style={{position: 'absolute', left: BX1 - 2, top: BY - 14, width: 4, height: BH + 28, background: CREAM}} />}
       {lab('1919', BX0, 30)}
       {lab('1922', BX1, 104)}
-      <IconLabel f={f} at={192} cx={480} top={500} size={170} name="helmet" label="QUÂN SỰ" lw={600} />
-      <IconLabel f={f} at={216} cx={960} top={500} size={170} name="factory" label="KINH TẾ" lw={600} />
-      <IconLabel f={f} at={240} cx={1440} top={500} size={170} name="people" label="CHÍNH TRỊ" lw={600} />
+      <IconLabel f={f} at={186} cx={480} top={500} size={170} name="helmet" label="QUÂN SỰ" lw={600} />
+      <IconLabel f={f} at={204} cx={960} top={500} size={170} name="factory" label="KINH TẾ" lw={600} />
+      <IconLabel f={f} at={222} cx={1440} top={500} size={170} name="people" label="CHÍNH TRỊ" lw={600} />
     </Leave>
   );
 };
@@ -122,6 +122,14 @@ const H2: React.FC<{f: number}> = ({f}) => {
 const RX0 = 480, RX1 = 1440, RY = 740;
 const YEARS = ['1919', '1920', '1921', '1922'];
 const RXS = [0, 1, 2, 3].map((k) => RX0 + ((RX1 - RX0) * k) / 3);
+// the frame at which the rail line has reached a tick (the last tick sits at the line end, so it is reached when the line is within 0.5 px)
+const REACH_H = RXS.map((x, k) => {
+  for (let t = 522; t <= 590; t++) {
+    const lx = RX0 + (RX1 - RX0) * easeIO(t, 522, 588);
+    if (k === 0 ? lx - RX0 > 1 : lx >= x - 0.5) return t;
+  }
+  return 588;
+});
 const H3: React.FC<{f: number}> = ({f}) => {
   const run = easeIO(f, 522, 588);
   const v = Math.round(1919 + 3 * run);
@@ -138,9 +146,8 @@ const H3: React.FC<{f: number}> = ({f}) => {
       {bar > 0.02 && <div style={{position: 'absolute', left: 960 - 330 * bar, top: 664, width: 660 * bar, height: 8, background: RED}} />}
       {lx - RX0 > 1 && <div style={{position: 'absolute', left: RX0, top: RY - 3, width: lx - RX0, height: 6, background: CREAM}} />}
       {RXS.map((x, k) => {
-        const reach = RX0 + (RX1 - RX0) * ((k * 1) / 3);
-        const s = ease(f, 522 + (k / 3) * 60, 522 + (k / 3) * 60 + 14);
-        if (s < 0.05 || lx < reach + 2) return null;
+        const s = ease(f, REACH_H[k], REACH_H[k] + 14);
+        if (f < REACH_H[k] || s < 0.05) return null;
         const last = k === 3;
         const col = last ? mix(C_CREAM, C_RED, red) : CREAM;
         return (
@@ -165,7 +172,7 @@ const H4: React.FC<{f: number}> = ({f}) => {
       <WipeText text={D} at={700} frame={f} x={960 - dw / 2 - 40} y={350} w={Math.ceil(dw) + 80} size={DS} align="center" />
       <RiseIcon f={f} at={728} left={640} top={622} size={140} name="pin" />
       <WipeText text={M} at={746} frame={f} x={810} y={652} w={560} size={MS} align="left" />
-      <WipeText text={L} at={790} frame={f} x={960 - lw / 2 - 40} y={788} w={Math.ceil(lw) + 80} size={LS} align="center" color={RED} />
+      <WipeText text={L} at={790} frame={f} x={960 - lw / 2 - 40} y={788} w={Math.ceil(lw) + 80} size={LS} align="center" />
     </Leave>
   );
 };
@@ -188,9 +195,9 @@ const H5: React.FC<{f: number}> = ({f}) => {
     <>
       <Doc f={f} src="doc_cover_h" left={250} w={CW} at={900} dir={-1} />
       <Doc f={f} src="doc_page_h" left={700} w={PW} at={1025} dir={1} />
-      <Arrow f={f} x1={1130} y1={470} x2={1330} y2={470} from={1062} to={1090} />
-      <RiseIcon f={f} at={1074} left={1350} top={360} size={200} name="shield" />
-      <WipeText text={T} at={1096} frame={f} x={1450 - tw / 2 - 40} y={572} w={Math.ceil(tw) + 80} size={TS} align="center" />
+      <Arrow f={f} x1={1130} y1={470} x2={1330} y2={470} from={1040} to={1066} />
+      <RiseIcon f={f} at={1048} left={1350} top={360} size={200} name="shield" />
+      <WipeText text={T} at={1072} frame={f} x={1450 - tw / 2 - 40} y={572} w={Math.ceil(tw) + 80} size={TS} align="center" />
     </>
   );
 };
