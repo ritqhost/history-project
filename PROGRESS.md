@@ -6,7 +6,10 @@ Update it while you work, not only at the end. Do not claim work that was not do
 Last update: 2026-11-29 (new session: owner added full-size images to catalog; scene B started)
 
 ## Now (current task)
-- **2026-11-29 new chat: owner said "clone and continue, I just added images to project-bundle/catalog/".** Task = real scene B (S06-S11), now planned with the new full-size catalog images (INSTRUCTIONS 0b item 10). Steps: (1) INSTRUCTIONS + PROGRESS updated [done]; (2) bake chosen catalog images to `public/photo/`; (3) write `src/scenes/RealB.tsx`, register `RealB` in `Root.tsx`; (4) `tsc` + stills; (5) commit code, render, check, commit video. No GitHub token in this chat: commits stay local until the owner gives a token.
+- **2026-11-29 new chat: owner said "clone and continue, I just added images to project-bundle/catalog/".** Task = real scene B (S06-S11), planned with the new full-size catalog images (INSTRUCTIONS 0b item 10).
+  - [done] INSTRUCTIONS + PROGRESS updated. [done] 6 catalog images baked (`bake_catalog.py`): smolny #44, winter_group #41, army_parade #54, army_poster18 #17, poster_labour #70, kremlin #57. [done] `src/scenes/RealB.tsx` + `src/realparts.tsx`, `RealB` registered in `Root.tsx`. [done] `tsc` = no output; 11 stills looked at, B4 background dimmed (0.36 -> 0.52) after the first look.
+  - [running] full render `./render.sh RealB` (1206 frames, 40.2 s). Done condition: ffprobe 1920x1080, 30 fps, 1206 frames; no hard cut inside; frames looked at.
+  - No GitHub token in this chat: code is committed locally (commit e63eb58), NOT pushed. Push at the next chance (INSTRUCTIONS 0b item 4).
 - See "Now: owner request, less VFX in real scene A" below first. Then scene B.
 - Task A (real scene A = S01-S05, 32.8 s): **finished and pushed**. Video: `generated-example/partA_real_scene_S01-S05.mp4`.
 - Next task: **real scene B** = S06 to S11 (about 40 s): Soviet power, civil war, ruined economy, republics map, need for union. Start it in a **new chat** (INSTRUCTIONS: one task per chat). Scene B must start with the light-leak Transition in (scene A ends in full red).
