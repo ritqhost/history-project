@@ -16,7 +16,7 @@ export const Strip: React.FC<{f: number; at: number}> = ({f, at}) => (
     background: 'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.62) 52%, rgba(0,0,0,0.66) 100%)'}} />
 );
 
-export const IconLabel: React.FC<{f: number; at: number; cx: number; top?: number; name: string; label: string; dim?: number; size?: number}> = ({f, at, cx, top = 556, name, label, dim = 1, size = 200}) => {
+export const IconLabel: React.FC<{f: number; at: number; cx: number; top?: number; name: string; label: string; dim?: number; size?: number; lw?: number}> = ({f, at, cx, top = 556, name, label, dim = 1, size = 200, lw = 520}) => {
   const p = easeIO(f, at, at + 36);
   const o = ease(f, at, at + 16);
   return (
@@ -24,7 +24,7 @@ export const IconLabel: React.FC<{f: number; at: number; cx: number; top?: numbe
       <div style={{position: 'absolute', left: cx - size / 2, top, opacity: o * dim, translate: `0px ${Math.sin((f - at) / 34) * 3}px`}}>
         <Icon name={name} p={p} size={size} />
       </div>
-      <WipeText text={label} at={at + 22} frame={f} x={cx - 260} y={top + size + 2} w={520} size={52} align="center" color={CREAM} />
+      <WipeText text={label} at={at + 22} frame={f} x={cx - lw / 2} y={top + size + 2} w={lw} size={52} align="center" color={CREAM} />
     </>
   );
 };

@@ -30,6 +30,8 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 
 11. **Redo real scene A: fill the empty space, combine politics, economy and society (owner, 2026-11-29).** The owner says scene A still has a lot of empty space, and that it makes the video feel empty. Rules: (a) add more animation and story graphics so no large area stays blank (use the full frame, not only the top caption and a small strip); (b) **combine "chính trị, kinh tế, xã hội" on ONE screen** (all three stay visible together and then join into "mâu thuẫn"); do not change page for each word; (c) fewer separate "pages": one idea flows into the next with overlap; (d) still calm (item 9): no sparks, pings, glints, sweeps, embers; motion = draw-on lines, soft rise, slow drift, parallax of photo layers. The owner keeps his GitHub token in the chat until this task is done; use it only for the push, never save it.
 
+14. **Real scene C = S12 to S15 (owner, 2026-11-29: "yes PART 2").** After scene B, the owner confirms: build real scene C from generation units S12 to S15 (Part 2 of the script: reasons for the union, 33.0 s = 990 frames). Same rules as A and B (item 9: YouTube look, calm, narrative graphics on a feathered gradient, no sparks, pings, glints, sweeps or embers). S16 to S18 go to a later scene D with S19. Start of scene C = light-leak Transition in (scene B ends in full red). Posters (S15) are shown as flat, red-graded cut-outs that slide in; no frames with borders.
+
 ## 1. What a "scene" is (owner)
 - The numbers S01 ... S52 are **generation units**. They exist only so each piece is easier to write and render.
 - They are **not** real scenes and they are **not** cuts in the final video.

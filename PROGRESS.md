@@ -3,9 +3,22 @@
 Claude: read this file at the start of every session (see INSTRUCTIONS.md, section 0).
 Update it while you work, not only at the end. Do not claim work that was not done.
 
-Last update: 2026-11-29 (scene B built, rendered, checked; code and video pushed)
+Last update: 2026-11-29 (scene C = S12-S15 planned; build not started)
 
 ## Now (current task)
+- **2026-11-29 (new chat) owner: "clone and continue on part C" -> "yes PART 2" = real scene C = S12 to S15 (33.0 s = 990 frames). INSTRUCTIONS 0b item 14.** Composition id `RealC`, file `src/scenes/RealC.tsx`.
+  - Plan (frames at 30 fps; S12 0-213, S13 213-513, S14 513-717, S15 717-990):
+
+| Beat | Frames | Story | Background (real photo) | Graphics (calm) |
+|---|---|---|---|---|
+| C1 (S12) | 0-213 | Early 1920s: a union state becomes an objective need | `hall` (mood only, no claim) | 4 nodes converge, a shield draws on, label LIÊN BANG |
+| C2 (S13) | 213-513 | Reason 1: defend October gains, resist hostile forces, strengthen power | `guards` (mood only) | 3 icons (shield, inward, people), then red MỤC TIÊU CHUNG |
+| C3 (S14) | 513-717 | Reason 2: war left the economy badly damaged | `crowd`, dimmed (mood only) | 2 icons (falling bars, factory) |
+| C4 (S15) | 717-990 | Mutual help restores production and life | `poster_labour` (#70) new crop, dim 0.6 | 3 posters (#63, #75, #55) slide in from left / bottom / right, flat, red-graded |
+
+  - Rules used: no photo claim in captions; posters carry Russian text, no caption names them; subtitle zone y >= 860 stays empty; the end Transition stays (scene D will start with a Transition in).
+  - Steps: (1) task and plan written [done]; (2) bake posters + new crop (`bake_catalog.py`: `poster_labour_c`, `post63`, `post75`, `post55`), add `shield` icon (`kit.tsx`), `lw` option in `IconLabel`, write `RealC.tsx`, register `RealC` in `Root.tsx` [done]; (3) `npx tsc` = no output; 18 stills looked at in 3 rounds; faults found and fixed: C1 and C2/C3/C4 captions overlapped at the changes (each `until` + 12 now ends before the next caption starts), C2 labels touched each other (labels shortened, icons spaced) [done]; (4) push code [pending], then full render `./render.sh RealC` -> `generated-example/partC_real_scene_S12-S15.mp4` [pending]; (5) ffprobe + cut check + frames, push video [pending].
+  - NOT decided by the owner yet: render `partA_real_scene_S01-S05_full_v2.mp4` (still open, see below). Not started in this chat.
 - **2026-11-29 (later) owner: "check problems" on the repo.** Found by looking at frames of `partA_real_scene_S01-S05_full.mp4` (5 frames): (1) B3 caption CHẾ ĐỘ NGA HOÀNG overlapped MÂU THUẪN at 20 s; (2) stray small CHÍNH TRỊ label (the bottom `Rail`, which repeated the column labels and sat in the subtitle zone y >= 860); (3) B5 bottom `Rail` year labels touched the ĐẦU THẾ KỈ XX label; (4) hard edge of the lower dark `Strip` at y = 890 (visible band at 14 s). Also: the `_full` video was rendered from commit 253ccde, before the TS fix in 6e3aa81, so it may not match HEAD.
   - [done] Fix in `src/scenes/RealA.tsx`: first B3 caption ends (`until={164}`) before MÂU THUẪN starts (176); three `Rail` uses and the unused `Rail` component removed; `Strip` now runs to the bottom of the frame (610 px, no hard edge). `npx tsc` = no output. Stills at frames 420, 600, 810 looked at: no overlap, no stray label, no band.
   - [pending] push code -> full render `./render.sh RealA` -> `generated-example/partA_real_scene_S01-S05_full_v2.mp4` (new name, the old file stays) -> ffprobe + cut check + frames -> push video.
