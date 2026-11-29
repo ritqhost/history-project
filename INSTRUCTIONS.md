@@ -17,7 +17,8 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 3. **Push every change and every step of progress as soon as it happens**: code, docs, `PROGRESS.md`, `STATUS.md`, videos. Use small commits with clear messages (what changed and why). Before a push: fetch and merge if the remote is newer; never overwrite the owner's changes. A render may run while you push (a push does not change `src/`).
 4. If a push fails or there is no token: commit locally, say it clearly in the reply, and push at the next chance. Never claim a push that did not finish. Check it: the remote hash from `git ls-remote` must equal `git rev-parse HEAD`.
 5. **Push the code before you run it (owner, 2026-11-29).** Before any render, test or long run, commit and push the code and the commands to run it, so the owner can run and test it too. Then run it yourself. After the run, push the finished product (video, results, notes) as well. Order: **push code -> run -> check -> push result.** If you change the code after the first push (for example a fix after a test), push the new code again before the next run.
-6. These rules replace the older wording "after each finished task" in section 3: now it is **after every change**.
+6. **Files over 100 MB: split and push in parts** (details in section 3). Never leave a finished file out of GitHub because of its size.
+7. These rules replace the older wording "after each finished task" in section 3: now it is **after every change**.
 
 ## 1. What a "scene" is (owner)
 - The numbers S01 ... S52 are **generation units**. They exist only so each piece is easier to write and render.
@@ -41,7 +42,13 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 
 - **Put everything that is done on GitHub (owner).** See section 0b: push after **every** change, not only after a finished task. Add all the results to the GitHub repo: code and docs, `STATUS.md`, `project-bundle.zip` rules, and every generated video. Put videos in `generated-example/` (do not overwrite the owner's files there; use a new, clear file name). Do not leave finished work only in the chat.
 - Pushing needs a GitHub token from the owner (fine-grained, only this repo, Contents = Read and write, short expiry). Use it only for the push, never save it in a file or in the git config, and remind the owner to delete it afterwards. If there is no token, say so clearly, commit locally, and give the owner the zip.
-- GitHub rejects any single file over 100 MB. Keep each video under 100 MB (join fewer scenes or re-encode). If the remote has new commits, fetch and merge first; never overwrite the owner's changes.
+- GitHub rejects any single file over 100 MB. **If a file is over 100 MB, split it into parts under 90 MB and push the parts in separate commits and pushes (owner, 2026-11-29).** Do not drop the file and do not skip the push. Rules for splitting:
+  - **Video:** cut by time at clean points, no re-encode, so each part plays alone: `ffmpeg -i big.mp4 -c copy -f segment -segment_time 60 -reset_timestamps 1 name_part%02d.mp4`. Lower `-segment_time` until every part is under 90 MB. Name parts `name_part01.mp4`, `name_part02.mp4`, ... in `generated-example/`.
+  - **Zip or other file:** `split -b 90M -d file.zip file.zip.part_` and push the parts.
+  - **Always** add a short `README` line (next to the parts, or in `PROGRESS.md`) that says how to join them: video `ffmpeg -f concat -safe 0 -i list.txt -c copy name.mp4`; zip `cat file.zip.part_* > file.zip`.
+  - A single push may also fail when it is very large: push the parts one by one (`git add part01 && commit && push`, then part 02, ...).
+  - Check each part: size under 90 MB, and the join test gives the same size as the original (`ls -l`) or, for video, the same duration (`ffprobe`).
+  - If the remote has new commits, fetch and merge first; never overwrite the owner's changes.
 
 ## 4. Technical rules (technical)
 - Layout 1920 x 1080 at 30 fps. Title zone y 40 to 150. Content y 160 to 840. **Subtitle zone y >= 860 stays empty.**
