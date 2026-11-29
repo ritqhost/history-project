@@ -2,7 +2,7 @@
 // Same rules as RealA (INSTRUCTIONS 0b item 9): full-screen real photo, ONE short caption near the top with a red bar,
 // light story graphics in the lower area on a feathered gradient, calm motion (no sparks, pings, glints, sweeps, embers).
 // Backgrounds come from the owner's new catalog images (baked by bake_catalog.py to public/photo/).
-// Map (B5, B6) is dark with red lit countries and the same caption style. Modern borders: the map is marked "illustrative".
+// Map (B5, B6) is dark with red lit countries and the same caption style. Approximate 1922 areas (clip paths, item 24); the map is marked "illustrative".
 //
 // Beats (absolute frames, 30 fps):
 //   B1 S06 Soviet power        0-240   | lenin_speech -> smolny
@@ -19,6 +19,7 @@ import {RealScene, Beat, BgShot, WipeText, ease, easeIO} from '../kit';
 import {Cap, Strip, IconLabel} from '../realparts';
 import {MAP, MOSCOW} from '../mapdata';
 import {LABELS} from '../maplabels';
+import {CLIPS} from '../map1922';
 
 export const REAL_B_FRAMES = 1206;
 
@@ -110,11 +111,13 @@ const B4: React.FC<{f: number}> = ({f}) => (
 
 /* ---------- B5 + B6 (S10, S11): dark map over the Kremlin photo ---------- */
 const MAP_AT = 846;
-const LIT = [
-  {names: ['Ukraine'], at: 886},
-  {names: ['Russia'], at: 936},
-  {names: ['Belarus'], at: 982},
-  {names: ['Georgia', 'Armenia', 'Azerbaijan'], at: 1028},
+// APPROXIMATE 1922 shape (INSTRUCTIONS 0b item 24): `clip` cuts a country to its 1922 area (see gen_map3.mjs).
+type Part = {name: string; clip?: keyof typeof CLIPS};
+const LIT: {parts: Part[]; at: number}[] = [
+  {parts: [{name: 'Ukraine', clip: 'ukr'}], at: 886},
+  {parts: [{name: 'Russia', clip: 'rus'}, {name: 'Ukraine', clip: 'crimea'}, {name: 'Kazakhstan'}, {name: 'Uzbekistan'}, {name: 'Turkmenistan'}, {name: 'Kyrgyzstan'}, {name: 'Tajikistan'}], at: 936},
+  {parts: [{name: 'Belarus', clip: 'blr'}], at: 982},
+  {parts: [{name: 'Georgia'}, {name: 'Armenia'}, {name: 'Azerbaijan'}], at: 1028},
 ];
 const LINK_AT = 1070, LINK_LEN = 46;
 const ANCHOR: Record<string, number[]> = {Ukraine: LABELS.Ukraine, Belarus: LABELS.Belarus, Georgia: LABELS.Caucasus, Armenia: LABELS.Caucasus, Azerbaijan: LABELS.Caucasus};
@@ -129,20 +132,27 @@ const ctrl = (c: number[]) => {
 const MapLayer: React.FC<{f: number}> = ({f}) => {
   if (f < MAP_AT) return null;
   const rise = ease(f, MAP_AT, MAP_AT + 40, (t) => t * t * (3 - 2 * t));
-  const groupOf = (n: string) => LIT.find((l) => l.names.includes(n));
-  const linkDone = ease(f, LINK_AT + LINK_LEN, LINK_AT + LINK_LEN + 20);
+    const linkDone = ease(f, LINK_AT + LINK_LEN, LINK_AT + LINK_LEN + 20);
   const links = ['Ukraine', 'Belarus', 'Georgia', 'Armenia', 'Azerbaijan'];
   return (
     <div style={{position: 'absolute', inset: 0, opacity: rise}}>
       <div style={{position: 'absolute', inset: 0, background: 'rgba(6,6,6,0.94)'}} />
       <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0}}>
-        {Object.entries(MAP).map(([name, v]) => {
-          const g = groupOf(name);
-          const p = g ? ease(f, g.at, g.at + 26) : 0;
-          return (
-            <path key={name} d={v.d} fill={p > 0 ? RED : '#161616'} fillOpacity={p > 0 ? 0.25 + 0.6 * p : 1}
-              stroke={p > 0 ? CREAM : '#3b3b3b'} strokeOpacity={p > 0 ? 0.35 + 0.65 * p : 1} strokeWidth={p > 0 ? 2.5 : 1.2} />
-          );
+        <defs>
+          {Object.entries(CLIPS).map(([id, pts]) => (
+            <clipPath key={id} id={`c1922-${id}`}><polygon points={pts} /></clipPath>
+          ))}
+        </defs>
+        {Object.entries(MAP).map(([name, v]) => (
+          <path key={name} d={v.d} fill="#161616" stroke="#3b3b3b" strokeWidth={1.2} />
+        ))}
+        {LIT.map((g, gi) => {
+          const p = ease(f, g.at, g.at + 26);
+          if (p <= 0) return null;
+          return g.parts.map((pt, i) => (
+            <path key={`${gi}-${i}`} d={MAP[pt.name].d} clipPath={pt.clip ? `url(#c1922-${pt.clip})` : undefined}
+              fill={RED} fillOpacity={0.25 + 0.6 * p} stroke={CREAM} strokeOpacity={0.35 + 0.65 * p} strokeWidth={2.5} />
+          ));
         })}
         {links.map((n, i) => {
           const c = ANCHOR[n];
@@ -165,7 +175,7 @@ const MapLayer: React.FC<{f: number}> = ({f}) => {
           </g>
         )}
         {LIT.map((g, i) => {
-          const n = g.names[0]; const vi = NAME_VI[n];
+          const n = g.parts[0].name; const vi = NAME_VI[n];
           const a = n === 'Russia' ? LABELS.Russia : ANCHOR[n];
           const p = ease(f, g.at + 8, g.at + 26);
           return (
@@ -173,7 +183,7 @@ const MapLayer: React.FC<{f: number}> = ({f}) => {
               fontSize={n === 'Russia' ? 78 : 40} letterSpacing={5} stroke="#000" strokeWidth={8} paintOrder="stroke">{vi}</text>
           );
         })}
-        <text x={160} y={806} fill={CREAM} opacity={0.7} fontFamily="Be Vietnam Pro" fontWeight={500} fontSize={28} letterSpacing={2}>BẢN ĐỒ MINH HỌA (BIÊN GIỚI HIỆN NAY)</text>
+        <text x={160} y={760} fill={CREAM} opacity={0.7} fontFamily="Be Vietnam Pro" fontWeight={500} fontSize={26} letterSpacing={2}>MINH HỌA · BIÊN GIỚI 1922 GẦN ĐÚNG</text>
       </svg>
     </div>
   );
