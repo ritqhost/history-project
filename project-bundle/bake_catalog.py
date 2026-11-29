@@ -13,6 +13,7 @@ CFG={
  'army_parade':   ('Kalinin_Trotsky_Polish–Soviet_War',0.5,0.55,0.5), # #54
  'army_poster18': ('1918._Только_командиры_из_среды_рабочих_и_крестьян_поведут_Красную_Армию_к_окончательной_победе',0.5,0.40,0.5), # #17
  'poster_labour': ('b558VQtGf3KMiiujkBHgEqxgpDBR8tCIgSKvORMnSWtduLoM3E-2yDuQXqTknv25--MX1cH_CebRojUKIbcdQ1HcaNTWiHqkIwpF6nsku2q0-EmKso-IAZir0CvwN8seUhfWgX78R5EDA1-IFeze7M3rYF7xy1oAi67STRDKzxOx1no2WRk_LqLVXGhWYi9D',0.5,0.3,0.5), # #70
+ 'poster_seven':  ('Poster-1920',0.5,0.5,0.5), # #61 poster 1920: one plows, seven eat (S04)
  'kremlin':       ('MwuHEss5ZEQjcBIw5n9xW9a4okWX1ZS3V_jxCQAPLwYJsLHmKBzpcOgOTH0jz0quBVa3PcXnB0U5vEVy5RMi3xJPSS9FbRWOALgl77_iIVptDxnHTbKk5WLssl5RdzDvOji1WM_W-EutEeFXj2V3xfCtkiadkWutHj0lY5nVi8dF7FF4ITBy8IJvderuw638',0.5,0.5,0.5), # #57
 }
 yy,xx=np.mgrid[0:H,0:W]
@@ -32,4 +33,7 @@ def bake(name,stem,fx,fy,tint):
     Image.fromarray((out*255).clip(0,255).astype('uint8')).save(f'public/photo/{name}.jpg',quality=93)
     print('baked',name,'<-',f[:50],f'({Image.open(os.path.join(CAT,f)).size[0]}px wide)')
 if __name__=='__main__':
-    for n,(stem,fx,fy,tint) in CFG.items(): bake(n,stem,fx,fy,tint)
+    import sys
+    only=sys.argv[1:]
+    for n,(stem,fx,fy,tint) in CFG.items():
+        if not only or n in only: bake(n,stem,fx,fy,tint)
