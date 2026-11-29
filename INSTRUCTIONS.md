@@ -11,6 +11,13 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 - If `PROGRESS.md` and `project-bundle/STATUS.md` disagree, `PROGRESS.md` is newer for the current task; this file still wins for rules.
 - Keep entries short, plain English. Every step has a "done" condition.
 
+## 0b. Keep INSTRUCTIONS.md and GitHub always current (owner, 2026-11-29)
+1. **Update this file first.** When the owner sends a prompt about anything (a new rule, a change, a new task, a preference, a correction), write it into `INSTRUCTIONS.md` **at once, before you do the work**. The owner must never have to remind you. If it is only a task, put it in `PROGRESS.md` too. Say in the reply what you added.
+2. **Push every file as soon as you generate it.** Do not wait for the task to end. This covers every folder of the repo: `project-bundle/` (source, `public/`, scripts, subtitles, catalog, `STATUS.md`), `generated-example/` (every video, new clear file name), `learn-the-code/` (copies, notes, commands), and the root files (`INSTRUCTIONS.md`, `PROGRESS.md`, `README.md`). Read the repo folder names to decide where a new file belongs. Only scratch is excluded by `.gitignore` (`node_modules/`, `out/`, render logs).
+3. **Push every change and every step of progress as soon as it happens**: code, docs, `PROGRESS.md`, `STATUS.md`, videos. Use small commits with clear messages (what changed and why). Before a push: fetch and merge if the remote is newer; never overwrite the owner's changes. A render may run while you push (a push does not change `src/`).
+4. If a push fails or there is no token: commit locally, say it clearly in the reply, and push at the next chance. Never claim a push that did not finish. Check it: the remote hash from `git ls-remote` must equal `git rev-parse HEAD`.
+5. These rules replace the older wording "after each finished task" in section 3: now it is **after every change**.
+
 ## 1. What a "scene" is (owner)
 - The numbers S01 ... S52 are **generation units**. They exist only so each piece is easier to write and render.
 - They are **not** real scenes and they are **not** cuts in the final video.
@@ -31,7 +38,7 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 - Keep a clear record in `project-bundle/STATUS.md`: what changed, what is done, what is open.
 - Explanations for the owner follow the style in the owner's Claude preferences (short, simple English, steps with a "done" condition, a short 80/20 summary at the end).
 
-- **Put everything that is done on GitHub (owner).** After each finished task, add all the results to the GitHub repo: code and docs, `STATUS.md`, `project-bundle.zip` rules, and every generated video. Put videos in `generated-example/` (do not overwrite the owner's files there; use a new, clear file name). Do not leave finished work only in the chat.
+- **Put everything that is done on GitHub (owner).** See section 0b: push after **every** change, not only after a finished task. Add all the results to the GitHub repo: code and docs, `STATUS.md`, `project-bundle.zip` rules, and every generated video. Put videos in `generated-example/` (do not overwrite the owner's files there; use a new, clear file name). Do not leave finished work only in the chat.
 - Pushing needs a GitHub token from the owner (fine-grained, only this repo, Contents = Read and write, short expiry). Use it only for the push, never save it in a file or in the git config, and remind the owner to delete it afterwards. If there is no token, say so clearly, commit locally, and give the owner the zip.
 - GitHub rejects any single file over 100 MB. Keep each video under 100 MB (join fewer scenes or re-encode). If the remote has new commits, fetch and merge first; never overwrite the owner's changes.
 
