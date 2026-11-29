@@ -155,3 +155,10 @@ RULE: do not caption 10 and 11 as '1922 Congress' unless user confirms
 - Fix: first B3 caption gets `until={164}`; the three bottom `Rail` blocks and the `Rail` component are removed (they repeated other labels and sat in the subtitle zone); `Strip` runs to the bottom (height 610, no hard edge).
 - Checked: `npx tsc` no output; stills at frames 420, 600, 810 looked at.
 - NOT checked: playback in a real player; all other caption changes; scene B frames; voice-over sync. Output: `generated-example/partA_real_scene_S01-S05_full_v2.mp4` (984 frames, 32.8 s, 25.2 MB, rendered in 5 chunks and joined with `-c copy`). Checked: ffprobe, frame scan (differs from the old video only in frames 402-776), first/last colour, 3 mp4 frames. Details in PROGRESS.md.
+
+## Round 13 (2026-11-29) - real scene C = S12 to S15 (INSTRUCTIONS 0b item 14)
+- New: `src/scenes/RealC.tsx` (990 frames = 33.0 s, composition `RealC`): C1 nodes converge into a shield (`hall`), C2 three aims (`guards`), C3 two icons (`crowd`), C4 three flat posters #63, #75, #55 over a new crop of #70. Shared: `RiseIcon` and `lw` option in `src/realparts.tsx`, `shield` icon in `src/kit.tsx`, poster baking in `bake_catalog.py`.
+- Video: `generated-example/partC_1129_051241.mp4` (render in 4 chunks, joined with ffmpeg concat). Checked: ffprobe 1920x1080, 30 fps, 990 frames, 33.0 s; first and last frame (211,19,27); no hard cut inside; 5 frames looked at.
+- NOT checked: playback in a real player; voice-over sync; Russian poster text; date and place of `hall`, `guards`, `crowd` (mood only).
+- Open: scene D (S16-S19), credits, subtitles, final merge.
+
