@@ -212,3 +212,7 @@ RULE: do not caption 10 and 11 as '1922 Congress' unless user confirms
 - NOT checked: full render (owner renders), motion in a player, voice-over sync.
 - Open: S52 credits are mostly "chưa xác minh" (sources and licences not verified) = blocker before publication.
 - Owner command: `git pull`, then `cd project-bundle && node render_examples.mjs K L`.
+
+## Item 32 (2026-11-29)
+- Added `make_final.mjs` (`npm run final`), `gen_cues.py`, `subtitle_cues.json`, `subtitles/subtitles_FINAL.srt|ass`: join A-L, burn subtitles, split under 90 MB, push.
+- Fixed in code: S37 shield before arrow (RealH); shared `Strip` runs to the frame bottom (realparts.tsx). Scenes B-H need a new render.
