@@ -42,6 +42,8 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 
 15. **Scene A fault, round 3 (owner, 2026-11-29, in Vietnamese): the third branch mark is missing at 19 s.** At 19 s of scene A (beat B3, frame about 570) the red dot appears and 3 branches grow up from the bracket (CHÍNH TRỊ, KINH TẾ, XÃ HỘI). One mark is missing at XÃ HỘI. Rule: every column in a `Bracket` must get its own tick mark, **including the last one**. A tick may not depend on a line length that the line never reaches. After any change to `Bracket`, look at a still of the full bracket (all ticks, then the red node) in B3 and in B4, and check the end frame of each bracket, not only the middle of the draw-on.
 
+16. **Real scene D = S16 to S19 (owner, 2026-11-29: "continue with part D").** Build real scene D from generation units S16 to S19 (reason 3, need for one state structure, summary of 4 reasons, Lenin's role). Length 31.5 s = 945 frames (S16 6.5 + S17 9.1 + S18 10.0 + S19 5.9). Composition id `RealD`, file `src/scenes/RealD.tsx`. Same rules as A, B and C (items 9, 12, 13, 14, 15: YouTube look, calm, narrative graphics on a feathered gradient, no sparks, pings, glints, sweeps or embers; no dot before a graphic; icons reveal bottom to top; check every caption change; push code before the render). Start = light-leak Transition in (scene C ends in full red). Catalog status: image #06 = DUNG (verified, Lenin 1920); image #64 = DUNG but source not verified, so it carries no name or date claim.
+
 ## 1. What a "scene" is (owner)
 - The numbers S01 ... S52 are **generation units**. They exist only so each piece is easier to write and render.
 - They are **not** real scenes and they are **not** cuts in the final video.
