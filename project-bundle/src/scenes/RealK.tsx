@@ -48,7 +48,7 @@ const Seg: React.FC<{f: number; x1: number; y1: number; x2: number; y2: number; 
 
 /* ---------- K1 + K2 (S46, S47): schematic world map, ripples from Moscow ---------- */
 const [MX, MY] = WORLD_MOSCOW;
-const MAP_OUT = 621; // the map fades out while the S48 photo is already behind it
+const MAP_OUT = 604; // the map is gone (604 + 22 = 626) before the S48 date caption (631): no map word on the photo (stills check 640)
 // every ripple: starts at `at`, grows slowly from r 40 to R and fades. Thin red line only (no fill).
 const RINGS = [
   {at: 22, dur: 176}, {at: 70, dur: 176},     // S46 "cổ vũ mạnh mẽ" (cue 10)
@@ -57,8 +57,8 @@ const RINGS = [
 ];
 const RING_R = 940;
 const MapLayer: React.FC<{f: number}> = ({f}) => {
-  if (f >= MAP_OUT + 32) return null;
-  const o = 1 - easeIO(f, MAP_OUT, MAP_OUT + 30);
+  if (f >= MAP_OUT + 22) return null;
+  const o = 1 - easeIO(f, MAP_OUT, MAP_OUT + 22);
   const node = ease(f, 18, 34);
   return (
     <div style={{position: 'absolute', inset: 0, opacity: o}}>
