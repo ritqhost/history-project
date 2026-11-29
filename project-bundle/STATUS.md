@@ -117,3 +117,13 @@ RULE: do not caption 10 and 11 as '1922 Congress' unless user confirms
 - Consequence: the red/light-leak Transition in src/kit.tsx must be used ONLY at the start/end of a real scene (30-45 s), not at every S-unit. Sub-beats inside a scene use in-scene motion (slide, morph, dissolve, parallax), never a full cover.
 - README also asks: real image backgrounds (YouTube style), one style for the whole video, no PowerPoint look.
 - Part 1 (S01-S11, 73 s) proposed as 2 real scenes: A = S01-S05 (about 33 s: title, tsarist Russia, hard life, 1917), B = S06-S11 (about 40 s: Soviet power, civil war, ruined economy, republics map, need for union). Not built yet.
+
+## Round 8 (2026-11-29) - real scene A built and rendered
+- Real scene A = S01-S05 as ONE scene, 984 frames = 32.8 s, id `RealA` (src/scenes/RealA.tsx). Output: generated-example/partA_real_scene_S01-S05.mp4 (31.4 MB).
+- New kit parts (src/kit.tsx): `PhotoBg` (real photos dissolve, drift only, no zoom), `Beat` (content block that arrives, then leaves softly), `RealScene` (wrapper: photo bg + ambient + embers + sweep + vignette + grain + Transition at the ends only). `CardsScene` split into `CardsContent` + wrapper (same look, S03 unchanged). `Sweep` has an optional `starts` list.
+- Checked: ffprobe = 1920x1080, 30 fps, 984 frames, 32.8 s, h264. First frame white (intended flash at video start), last frame red (211,19,27) = ready to join real scene B. Frame-difference scan: no hard cut inside the scene (median diff 0.42; only jumps are the opening flash and the closing sweep). Looked at 8 frames of the mp4 and 9 stills.
+- Bugs found and fixed by looking at frames: ghost text at beat changes (beats now leave 8 frames early); red text unreadable on photos (now cream on a dark panel); V.I. / LE-NIN lines touched (more space); `ease` with a zero-length range crashed the render (fixed in `Beat`).
+- NOT checked: playback in a real player (motion feel), subtitle timing on the new scene (no subtitles burned yet), reading speed against the new beat timing, render on another machine.
+- Render time: 999 s for 984 frames (about 1 s per frame, 1 CPU core).
+- Photo repeat: nicholas, palace_storm and others appear in the quick opening dissolves and again later. Only 13 photos in the repo.
+- Next: real scene B (S06-S11, about 40 s).
