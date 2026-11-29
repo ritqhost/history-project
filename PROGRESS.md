@@ -3,9 +3,12 @@
 Claude: read this file at the start of every session (see INSTRUCTIONS.md, section 0).
 Update it while you work, not only at the end. Do not claim work that was not done.
 
-Last update: 2026-11-29 (scene J built, 58 stills looked at, 6 faults fixed)
+Last update: 2026-11-29 (scenes K and L in work)
 
 ## Now (current task)
+- **2026-11-29 (new chat) owner: "clone and continue, build K and L continuously, no question" = build real scene K (S46 to S48, 1071 frames = 35.7 s) and then real scene L (S49 to S52, 1098 frames = 36.6 s). INSTRUCTIONS 0b item 31.** Compositions `RealK` and `RealL`, files `src/scenes/RealK.tsx` and `src/scenes/RealL.tsx`.
+  - Steps (each has a done condition): (1) rule written first (item 31) [done]; (2) cloned, token used per command only [done]; (3) `npm install`, `npx tsc` baseline = no output [open]; (4) K: world map data, baked images, `RealK.tsx`, registered, `K` in render script, `tsc` clean, stills looked at, code pushed BEFORE the stills check [open]; (5) L: baked images, `RealL.tsx`, credits list from the catalog, registered, `L` in render script, `tsc` clean, stills looked at, code pushed [open]; (6) short test render of K and L (render script changed) [open]; (7) PROGRESS and STATUS updated, push checked with `git ls-remote` [open].
+  - Owner renders (item 22): `git pull`, then `cd project-bundle && node render_examples.mjs K L`.
 - **2026-11-29 (new chat) owner: "clone and continue", then "yes" to "build scene J now?" = build real scene J = S42 to S45 (36.7 s = 1101 frames). INSTRUCTIONS 0b item 30.** Composition `RealJ`, file `src/scenes/RealJ.tsx`.
   - Done so far: (1) rule written first (item 30) [done]; (2) cloned, `npm install` OK [done]; (3) baked 3 images with `bake_catalog.py`: `vogeler_j` (#50 drawing 1924, border and caption line cropped), `vogeler49_j` (#49 painting 1926, lower part), `map27_j` (#20 book page 1927), all looked at [done]; (4) `RealJ.tsx` written, `RealJ` registered in `Root.tsx`, `J` added to `render_examples.mjs`; `npx tsc` = no output [done].
   - Design: S42 wireframe globe, inner red ring = member republics (cue 131), outer cream ring = the world (cue 224); S43 four shields rise, red links join them, labels CHÍNH QUYỀN, KINH TẾ, XÃ HỘI MỚI (no numbers); S44 dark map (scene G shape), the four republics light as ONE red area that breathes softly, big words ĐẦU TIÊN; S45 timeline from 1922 with a wave that runs along it, big 1922 and THẾ KỈ XX, NO end mark (so no 1991 claim).
