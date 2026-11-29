@@ -3,11 +3,20 @@
 Claude: read this file at the start of every session (see INSTRUCTIONS.md, section 0).
 Update it while you work, not only at the end. Do not claim work that was not done.
 
-Last update: 2026-11-29 (task B plan written)
+Last update: 2026-11-29 (scene A: less VFX, re-render running)
 
 ## Now (current task)
+- See "Now: owner request, less VFX in real scene A" below first. Then scene B.
 - Task A (real scene A = S01-S05, 32.8 s): **finished and pushed**. Video: `generated-example/partA_real_scene_S01-S05.mp4`.
 - Next task: **real scene B** = S06 to S11 (about 40 s): Soviet power, civil war, ruined economy, republics map, need for union. Start it in a **new chat** (INSTRUCTIONS: one task per chat). Scene B must start with the light-leak Transition in (scene A ends in full red).
+
+## Now: owner request, less VFX in real scene A (2026-11-29)
+- Owner: "too much VFX in part A, it feels like AI". Rule added: INSTRUCTIONS.md section 0b item 9.
+- Change (code pushed before the render): new `Calm` mode in `src/kit.tsx`, ON by default in `RealScene`. It switches off embers, ambient glows, light sweeps, camera rotation, Ping, Sparks, Glint, text glow and photo bobbing. `RealA.tsx`: removed the ring circles in B2 and B5. Kept: photo dissolves, drift, letter rise, light-leak Transition at the end, white flash at frame 0.
+- Checked: `npx tsc` = no output; 5 stills looked at (frames 90, 300, 450, 700, 860): no embers, no glow, text and photos clean.
+- Re-render: `generated-example/partA_real_scene_S01-S05_calm.mp4` (new name; the first version stays). Done condition: ffprobe 1920x1080, 30 fps, 984 frames; frame scan has no hard cut.
+- Not checked: how the motion feels in a real player.
+- Scene B (plan above) uses the same calm mode. Start it after A is accepted.
 
 ## Plan: real scene B = S06 to S11 (task B, step 1)
 Length: 40.2 s = 1206 frames at 30 fps (S06 8.0 + S07 5.9 + S08 6.8 + S09 6.5 + S10 8.0 + S11 5.0). Composition id: `RealB`, file `src/scenes/RealB.tsx`. Built only with kit parts (`RealScene`, `PhotoBg`, `Beat`, `PhotoFrame`, `WipeText`, `Icon`, `Ping`, `Sparks`, `Glint`, map). The light-leak Transition goes only at the start (scene A ends in full red) and at the end. No cut inside.

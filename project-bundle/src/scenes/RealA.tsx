@@ -1,6 +1,7 @@
 // REAL SCENE A = old generation units S01 to S05 as ONE continuous scene (984 frames = 32.8 s).
 // Rules: INSTRUCTIONS.md section 1. One photo background that dissolves (no cuts), content arrives/leaves inside Beat blocks,
 // light-leak Transition only at the end (the white flash at frame 0 is the start of the whole video).
+// VFX are calm (INSTRUCTIONS 0b item 9): no embers, sparks, pings, glints, sweeps or camera rotation. The Transition at the end stays.
 // Layout: title y 40-150 | content y 160-840 | subtitle zone y >= 860 stays empty.
 //
 // Beats (absolute frames):   B1 title 0-240 (S01) | B2 timeline 240-390 (S02) | B3 cards 390-621 (S03)
@@ -67,10 +68,6 @@ const B2: React.FC<{f: number}> = ({f}) => {
             </g>
           ) : null;
         })}
-        {f > 70 && [0, 1, 2].map((k) => {
-          const t = ((f - 70 + k * 18) % 54) / 54;
-          return <circle key={k} cx={960} cy={625} r={70 + t * 230} fill="none" stroke={CREAM} strokeWidth={4} opacity={(1 - t) * 0.7 * ease(f, 70, 82)} />;
-        })}
       </svg>
       <Ping x={960} y={625} at={70} frame={f} r={320} len={44} count={2} />
       <Sparks x={960} y={625} at={72} frame={f} n={18} spread={300} />
@@ -118,10 +115,6 @@ const B5: React.FC<{f: number}> = ({f}) => {
         <line x1={AX} y1={Y} x2={AX + (BX - AX) * lineP} y2={Y} stroke={CREAM} strokeWidth={5} />
         <circle cx={AX} cy={Y} r={11} fill={CREAM} />
         <circle cx={BX} cy={Y} r={16 * nodeB} fill={RED} stroke={CREAM} strokeWidth={4} />
-        {f > 42 && [0, 1].map((k) => {
-          const t = ((f - 42 + k * 25) % 50) / 50;
-          return <circle key={k} cx={BX} cy={Y} r={16 + t * 60} fill="none" stroke={CREAM} strokeWidth={3} opacity={(1 - t) * 0.8} />;
-        })}
       </svg>
       <Ping x={BX} y={Y} at={42} frame={f} r={200} />
       <Sparks x={BX} y={Y} at={44} frame={f} n={22} spread={300} />

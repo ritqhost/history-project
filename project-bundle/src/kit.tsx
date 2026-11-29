@@ -2,9 +2,13 @@
 // LAYOUT ZONES (1920x1080): title y 40-150 | content y 160-840 | SUBTITLE ZONE y >= 860 (keep empty)
 // MOTION RULES: expo/back easing (never linear or hard cubic), things overlap and settle, nothing is static.
 // SPEED RULE: no CSS filter, no mix-blend-mode, no blurred shadows. VFX = gradients, particles, rings.
-import React from 'react';
+import React, {createContext, useContext} from 'react';
 import {AbsoluteFill, Img, staticFile, interpolate, Easing, useVideoConfig} from 'remotion';
 import {CREAM, RED, Grain, rand} from './lib';
+
+// CALM mode (owner rule, INSTRUCTIONS 0b item 9): real scenes keep VFX rare and quiet. RealScene turns this on.
+// In calm mode Ping, Sparks, Glint, the text glow and the photo bobbing are switched off.
+export const Calm = createContext(false);
 
 const EXPO = Easing.bezier(0.16, 1, 0.3, 1); // fast start, long soft landing
 const BACK = Easing.bezier(0.34, 1.45, 0.64, 1); // small overshoot, then settle
@@ -70,7 +74,9 @@ export const Sweep: React.FC<{frame: number; starts?: number[]}> = ({frame, star
 };
 
 // Expanding ripples (same soft idea as the map pings).
-export const Ping: React.FC<{x: number; y: number; at: number; frame: number; r?: number; len?: number; color?: string; count?: number}> = ({x, y, at, frame, r = 170, len = 40, color = CREAM, count = 2}) => (
+export const Ping: React.FC<{x: number; y: number; at: number; frame: number; r?: number; len?: number; color?: string; count?: number}> = ({x, y, at, frame, r = 170, len = 40, color = CREAM, count = 2}) => {
+  if (useContext(Calm)) return null;
+  return (
   <>
     {Array.from({length: count}, (_, k) => {
       const t = (frame - at - k * 8) / len;
@@ -83,12 +89,14 @@ export const Ping: React.FC<{x: number; y: number; at: number; frame: number; r?
       );
     })}
   </>
-);
+  );
+};
 
 // One-shot burst of glowing sparks that fly out and fall.
 export const Sparks: React.FC<{x: number; y: number; at: number; frame: number; n?: number; spread?: number; len?: number; up?: boolean}> = ({x, y, at, frame, n = 20, spread = 260, len = 42, up = false}) => {
+  const calm = useContext(Calm);
   const t = (frame - at) / len;
-  if (t < 0 || t > 1) return null;
+  if (calm || t < 0 || t > 1) return null;
   return (
     <>
       {Array.from({length: n}, (_, i) => {
@@ -109,7 +117,7 @@ export const Sparks: React.FC<{x: number; y: number; at: number; frame: number; 
 
 // A diagonal glint that crosses a box once (put inside an overflow:hidden box).
 export const Glint: React.FC<{frame: number; at: number; w: number; h: number; len?: number}> = ({frame, at, w, h, len = 26}) => {
-  if (frame < at || frame > at + len) return null;
+  if (useContext(Calm) || frame < at || frame > at + len) return null;
   const t = ease(frame, at, at + len, SMOOTH);
   return <div style={{position: 'absolute', left: 0, top: -h * 0.3, width: w * 0.35, height: h * 1.6, rotate: '18deg', translate: `${-w * 0.4 + t * w * 1.4}px 0px`,
     background: 'linear-gradient(90deg, rgba(255,246,230,0) 0%, rgba(255,246,230,0.34) 50%, rgba(255,246,230,0) 100%)'}} />;
@@ -180,6 +188,7 @@ export const PhotoFrame: React.FC<{
   src: string; x: number; y: number; w: number; h: number; at: number; frame: number;
   rot?: number; from?: 'left' | 'right' | 'bottom'; pos?: string;
 }> = ({src, x, y, w, h, at, frame, rot = 0, from = 'left', pos = 'center 40%'}) => {
+  const calm = useContext(Calm);
   const p = ease(frame, at, at + 34);
   const q = ease(frame, at, at + 38, BACK);
   const op = ease(frame, at, at + 10, SMOOTH);
@@ -188,8 +197,8 @@ export const PhotoFrame: React.FC<{
   const tx = from === 'left' ? -off : from === 'right' ? off : 0;
   const ty = from === 'bottom' ? off * 0.7 : 0;
   const t = frame - at;
-  const bob = Math.sin(t / 26) * 4;
-  const tilt = (1 - q) * (from === 'right' ? 9 : -9) + Math.sin(t / 41) * 0.35;
+  const bob = calm ? 0 : Math.sin(t / 26) * 4;
+  const tilt = (1 - q) * (from === 'right' ? 9 : -9) + (calm ? 0 : Math.sin(t / 41) * 0.35);
   const px = Math.sin(t / 48) * 9, py = Math.cos(t / 55) * 6;
   return (
     <>
@@ -214,6 +223,7 @@ export const WipeText: React.FC<{
   text: string; at: number; until?: number; frame: number; x: number; y: number; w: number; size: number;
   color?: string; align?: 'left' | 'center'; bar?: boolean; font?: string;
 }> = ({text, at, until, frame, x, y, w, size, color = CREAM, align = 'left', bar = false, font = 'Oswald'}) => {
+  const calm = useContext(Calm);
   if (frame < at || (until !== undefined && frame >= until + 12)) return null;
   const chars = Array.from(text.normalize('NFC'));
   const stagger = Math.min(1.2, 16 / chars.length);
@@ -223,7 +233,7 @@ export const WipeText: React.FC<{
   const gx = align === 'center' ? w / 2 : Math.min(w / 2, chars.length * size * 0.33);
   return (
     <div style={{position: 'absolute', left: x, top: y, width: w, textAlign: align, opacity: out}}>
-      <div style={{position: 'absolute', left: gx - size * 6, top: -size * 0.9, width: size * 12, height: size * 3, opacity: glow * 0.9,
+      <div style={{position: 'absolute', left: gx - size * 6, top: -size * 0.9, width: size * 12, height: size * 3, opacity: calm ? 0 : glow * 0.9,
         background: `radial-gradient(ellipse at 50% 50%, ${color === RED ? 'rgba(212,21,29,0.30)' : 'rgba(212,21,29,0.26)'} 0%, rgba(212,21,29,0) 68%)`}} />
       <div style={{position: 'relative', display: 'inline-block', fontFamily: font, fontWeight: 700, fontSize: size, lineHeight: 1.1, letterSpacing: 5, color, whiteSpace: 'nowrap'}}>
         {chars.map((c, i) => {
@@ -330,22 +340,24 @@ export const Beat: React.FC<{f: number; from: number; to: number; leave?: number
 
 // Real-scene wrapper: photo background + ambient light + embers + camera drift + sweep + vignette + grain.
 // inn/out = light-leak transition at the start/end (use only at the edges of a REAL scene). flash = white flash at frame 0.
-export const RealScene: React.FC<{shots: BgShot[]; frame: number; children: React.ReactNode; inn?: boolean; out?: boolean; flash?: boolean; embers?: number}> = ({shots, frame, children, inn = true, out = true, flash = false, embers = 26}) => {
+export const RealScene: React.FC<{shots: BgShot[]; frame: number; children: React.ReactNode; inn?: boolean; out?: boolean; flash?: boolean; embers?: number; calm?: boolean}> = ({shots, frame, children, inn = true, out = true, flash = false, embers = 0, calm = true}) => {
   const {durationInFrames} = useVideoConfig();
   const starts = Array.from({length: Math.ceil(durationInFrames / 116)}, (_, i) => 34 + i * 116);
   return (
+    <Calm.Provider value={calm}>
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       <PhotoBg frame={frame} shots={shots} />
-      <Ambient frame={frame} />
-      <Embers frame={frame} n={embers} />
-      <AbsoluteFill style={{translate: `${Math.sin(frame / 38) * 6}px ${Math.cos(frame / 46) * 4}px`, rotate: `${Math.sin(frame / 70) * 0.22}deg`}}>
+      {!calm && <Ambient frame={frame} />}
+      {embers > 0 && <Embers frame={frame} n={embers} />}
+      <AbsoluteFill style={calm ? undefined : {translate: `${Math.sin(frame / 38) * 6}px ${Math.cos(frame / 46) * 4}px`, rotate: `${Math.sin(frame / 70) * 0.22}deg`}}>
         {children}
       </AbsoluteFill>
-      <Sweep frame={frame} starts={starts} />
+      {!calm && <Sweep frame={frame} starts={starts} />}
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)'}} />
       <Grain frame={frame} opacity={0.14} />
       {flash && <AbsoluteFill style={{background: '#fff', opacity: interpolate(frame, [0, 6], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />}
       <Transition frame={frame} dur={durationInFrames} inn={inn} out={out} />
     </AbsoluteFill>
+    </Calm.Provider>
   );
 };

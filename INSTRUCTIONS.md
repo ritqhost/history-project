@@ -22,6 +22,8 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 
 8. **Images: search the repo first (owner, 2026-11-29).** The owner says the repo has enough images. Do not ask the owner for more photos. Search the repo first: `project-bundle/public/photo` and `public/img` (13 full-size images, 2000x1160), `project-bundle/catalog` (catalog of 79 images, 12 contact sheets, `KEEP_overview.png`), and git history. Plan every real scene from what the repo holds. Use a photo twice only with a new crop, a new place and a new motion. Say which images are only thumbnails (too small for a full-screen background) and do not stretch them.
 
+9. **Less VFX (owner, 2026-11-29): too much VFX looks like AI.** In real scenes keep VFX rare and quiet: few or no embers, no spark bursts and no ring pings on every arrival, no light sweep every few seconds, no camera rotation. Photo, clean type and soft easing carry the scene. At most one small accent per beat, and only where it helps the story. This applies to real scene A (reduce it now) and to every new real scene (B and later). It replaces the older rule "give each arrival a small VFX beat" (section 4) and "add atmosphere" (section 2).
+
 ## 1. What a "scene" is (owner)
 - The numbers S01 ... S52 are **generation units**. They exist only so each piece is easier to write and render.
 - They are **not** real scenes and they are **not** cuts in the final video.
@@ -56,7 +58,7 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 - Layout 1920 x 1080 at 30 fps. Title zone y 40 to 150. Content y 160 to 840. **Subtitle zone y >= 860 stays empty.**
 - Build only with `Scene`, `Head`, `PhotoFrame`, `WipeText`, `Icon`, `Ping`, `Sparks`, `Glint` from `project-bundle/src/kit.tsx`. Do not use the old `Generic.tsx` slam style.
 - Easing: `EXPO` for arrivals, `BACK` for small overshoot, `SMOOTH` for lines and sweeps. Never linear, never hard cubic.
-- No slow zoom. Nothing stays fully still. Give each arrival a small VFX beat.
+- No slow zoom. Nothing stays fully still. VFX: rare and quiet (see section 0b item 9).
 - Speed: this machine has 1 CPU core and software graphics. Do not use CSS `filter`, `mix-blend-mode` or blurred shadows. Use gradients, small divs and SVG.
 - Do not edit `src/` while a render queue is running (each scene re-reads the code when it starts).
 - The `Transition` in `kit.tsx` goes only at the start and end of a **real** scene (see section 1), not at every S-unit.
