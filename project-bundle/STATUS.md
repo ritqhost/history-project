@@ -134,3 +134,9 @@ RULE: do not caption 10 and 11 as '1922 Congress' unless user confirms
 - Kept: photo dissolves with slow drift, letter-by-letter text rise, panels, icons draw-on, soft Beat leave, vignette, grain, white flash at frame 0, light-leak Transition at the end.
 - Output: generated-example/partA_real_scene_S01-S05_calm.mp4 (984 frames, 32.8 s, rendered in 835 s).
 - NOT checked: playback in a real player; whether the owner finds this level enough. Open: tune further (for example remove the white flash, or the vignette).
+
+## Round 10 (2026-11-29) - style of first11scene.mp4 (owner: "more like a YouTube video")
+- `src/scenes/RealA.tsx` rewritten: full-screen real photo (dim 0.28 to 0.36), one caption with a red bar as wide as the text (`Cap` helper). No cards, icons, panels, frames or timelines. Calm motion stays (Calm mode from Round 9).
+- Output: generated-example/partA_real_scene_S01-S05_youtube.mp4 (984 frames, 32.8 s, rendered in 691 s).
+- Cards, `PhotoFrame`, `Icon`, map and timeline code stay in the kit for older scenes; real scenes do not use them now.
+- NOT checked: playback in a real player; caption wording vs narration; red caption on red photo.

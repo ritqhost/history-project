@@ -3,7 +3,7 @@
 Claude: read this file at the start of every session (see INSTRUCTIONS.md, section 0).
 Update it while you work, not only at the end. Do not claim work that was not done.
 
-Last update: 2026-11-29 (scene A in first11scene style: code pushed, render running)
+Last update: 2026-11-29 (scene A in first11scene style finished and pushed)
 
 ## Now (current task)
 - See "Now: owner request, less VFX in real scene A" below first. Then scene B.
@@ -15,7 +15,8 @@ Last update: 2026-11-29 (scene A in first11scene style: code pushed, render runn
 - Change: `src/scenes/RealA.tsx` rewritten. Full-screen real photos (dim 0.28 to 0.36), ONE short caption with a red bar as wide as the text. Removed: cards, icons, dark panels, photo frames, timeline. Photos follow first11scene: palace_painting, nicholas, guards, women_1917, brodsky, palace_storm, lenin_portrait. Calm motion stays (no VFX). Old version of the file: commit c01ed2a9 (git history), copy in /tmp only.
 - Captions are my wording from the S01-S05 script (CHÍNH TRỊ, KINH TẾ, XÃ HỘI, MÂU THUẪN ...). Not checked against the narration.
 - Checked before render: `npx tsc` no output; 8 stills looked at. Fixed: "1917" bar touched the next caption.
-- Render: `generated-example/partA_real_scene_S01-S05_youtube.mp4` (new name). Done condition: ffprobe 1920x1080, 30 fps, 984 frames; no hard cut inside; stills checked.
+- Render DONE (691 s): `generated-example/partA_real_scene_S01-S05_youtube.mp4` (26.2 MB, the two earlier versions stay). Checked: ffprobe = 1920x1080, 30 fps, 984 frames, 32.8 s, h264; first frame white (flash), last frame red (211,19,27); frame scan after the flash: biggest jumps are the closing sweep (frames 975-977), then the quick opening dissolves (frames 24, 25, 38, about 12 on a 0-255 scale; soft, 6-frame fades); 7 frames of the mp4 looked at. NOT checked: playback feel in a real player, caption wording against the narration, red caption readability on red photos (CÔNG NHÂN · NÔNG DÂN).
+- Scene B will be built in this same style (full-screen photo + one caption + calm motion; map stays dark with red countries). Plan table above still holds for photos and timing, but replace frames, icons and panels with captions.
 
 ## Done earlier today: less VFX in real scene A (calm version)
 - Owner: "too much VFX in part A, it feels like AI". Rule added: INSTRUCTIONS.md section 0b item 9.
@@ -71,6 +72,7 @@ npx remotion still src/index.ts RealA out/a.png --frame=130 --browser-executable
 - Token: owner gave a GitHub token in chat. Use only for push. Never save it. Owner must delete it after the session.
 
 ## Log (newest first)
+- 2026-11-29 Scene A in first11scene style rendered (691 s), checked, pushed: `partA_real_scene_S01-S05_youtube.mp4`. Code pushed before the render (commit ac12c241).
 - 2026-11-29 Scene A calm version rendered (835 s), checked, pushed: `partA_real_scene_S01-S05_calm.mp4`. Code pushed before the render (commit c01ed2a9). Rule: INSTRUCTIONS 0b item 9.
 - 2026-11-29 Owner: the repo has enough images; search it. Searched: 13 full-size, 66 thumbnails only. Rule added to INSTRUCTIONS.md (0b item 8). Task B plan written in PROGRESS.md.
 - 2026-11-29 Owner rule: no more project-bundle.zip. Removed the zip rules from INSTRUCTIONS.md (section 3), marked the README line obsolete, cleaned PROGRESS.md and learn-the-code notes.
