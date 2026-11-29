@@ -148,3 +148,10 @@ RULE: do not caption 10 and 11 as '1922 Congress' unless user confirms
 - Output: generated-example/partB_real_scene_S06-S11_youtube.mp4 (29.0 MB, rendered in 1006 s). Checked: ffprobe 1920x1080, 30 fps, 1206 frames; first/last frame (211,19,27); no hard cut inside.
 - Image notes: #73 (girl with bowl, needs owner confirmation) NOT used. #25 (860 px) and #23 (860 px, `foreign_parade`) are small: only mood, no captions with names or places.
 - NOT checked: playback in a real player, caption timing against the voice-over, map borders are modern (labelled illustrative).
+
+## Round 12 (2026-11-29) - real scene A full-frame redo (INSTRUCTIONS 0b item 11) and fix of faults found by frame check
+- `src/scenes/RealA.tsx` was rewritten in commit 253ccde (full frame: politics + economy + society on one screen, bracket into MÂU THUẪN, workers + peasants, year wire 1900-1917, chain Cách mạng -> Đảng -> Lê-nin). Video `generated-example/partA_real_scene_S01-S05_full.mp4` came from that commit (before the TS fix in 6e3aa81).
+- Faults found on 5 frames of that video: B3 caption overlap at 20 s; stray CHÍNH TRỊ label; B5 year labels touching ĐẦU THẾ KỈ XX; hard edge of the lower `Strip` at y = 890.
+- Fix: first B3 caption gets `until={164}`; the three bottom `Rail` blocks and the `Rail` component are removed (they repeated other labels and sat in the subtitle zone); `Strip` runs to the bottom (height 610, no hard edge).
+- Checked: `npx tsc` no output; stills at frames 420, 600, 810 looked at.
+- NOT checked: playback in a real player; all other caption changes; scene B frames; voice-over sync. The new render is `partA_real_scene_S01-S05_full_v2.mp4` (see PROGRESS.md for its check result).

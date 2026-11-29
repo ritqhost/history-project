@@ -45,8 +45,8 @@ const TopShade: React.FC = () => (
 
 // Feathered dark strip in lower area for narrative graphics (no solid cards)
 const Strip: React.FC<{f: number; at: number}> = ({f, at}) => (
-  <div style={{position: 'absolute', left: 0, top: 470, width: 1920, height: 420, opacity: ease(f, at, at + 24),
-    background: 'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.62) 52%, rgba(0,0,0,0.66) 100%)'}} />
+  <div style={{position: 'absolute', left: 0, top: 470, width: 1920, height: 610, opacity: ease(f, at, at + 24),
+    background: 'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.62) 36%, rgba(0,0,0,0.66) 100%)'}} />
 );
 
 // One column: feathered dark backdrop, icon draws on, label, red rule, two lines. Stays on screen.
@@ -84,25 +84,6 @@ const Bracket: React.FC<{f: number; at: number; xs: number[]}> = ({f, at, xs}) =
       <line x1={X0} y1={Y} x2={X0 + w} y2={Y} stroke={RED} strokeWidth={8} strokeLinecap="round" />
       <line x1={mid} y1={Y} x2={mid} y2={Y + 30 * node} stroke={RED} strokeWidth={8} strokeLinecap="round" />
       <circle cx={mid} cy={Y + 34} r={13 * node} fill={RED} stroke={CREAM} strokeWidth={3} />
-    </svg>
-  );
-};
-
-// Progress rail: a line that fills, with tick marks and labels
-const Rail: React.FC<{f: number; at: number; x0: number; x1: number; y: number; labels: {x: number; text: string}[]; color?: string}> = ({
-  f, at, x0, x1, y, labels, color = CREAM
-}) => {
-  const p = easeIO(f, at, at + 60);
-  const w = (x1 - x0) * p;
-  return (
-    <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-      <line x1={x0} y1={y} x2={x0 + w} y2={y} stroke={color} strokeWidth={5} strokeLinecap="round" />
-      {labels.map(({x, text}) => (
-        <g key={text} opacity={ease(f, at + (x - x0) / (x1 - x0) * 60 - 10, at + (x - x0) / (x1 - x0) * 60 + 10)}>
-          <line x1={x} y1={y - 12} x2={x} y2={y + 12} stroke={color} strokeWidth={4} />
-          <text x={x} y={y + 40} textAnchor="middle" fill={color} fontFamily="Oswald" fontWeight={700} fontSize={36}>{text}</text>
-        </g>
-      ))}
     </svg>
   );
 };
@@ -203,14 +184,8 @@ const B3: React.FC<{f: number}> = ({f}) => (
     <Col f={f} at={64} cx={960} icon="factory" label="KINH TẾ" lines={['NÔNG NGHIỆP', 'LẠC HẬU']} />
     <Col f={f} at={118} cx={1520} icon="people" label="XÃ HỘI" lines={['BẤT BÌNH ĐẲNG', 'BÓC LỘT NẶNG NỀ']} />
     <Bracket f={f} at={170} xs={[400, 960, 1520]} />
-    <WipeText text="CHẾ ĐỘ NGA HOÀNG" at={8} frame={f} x={0} y={150} w={1920} size={92} align="center" color={CREAM} bar />
+    <WipeText text="CHẾ ĐỘ NGA HOÀNG" at={8} until={164} frame={f} x={0} y={150} w={1920} size={92} align="center" color={CREAM} bar />
     <WipeText text="MÂU THUẪN" at={176} frame={f} x={0} y={150} w={1920} size={120} align="center" color={RED} bar />
-    // Continuous rail across bottom showing the three pillars
-    <Rail f={f} at={200} x0={400} x1={1520} y={830} labels={[
-      {x: 400, text: 'CHÍNH TRỊ'},
-      {x: 960, text: 'KINH TẾ'},
-      {x: 1520, text: 'XÃ HỘI'},
-    ]} color={RED} />
   </>
 );
 
@@ -222,11 +197,6 @@ const B4: React.FC<{f: number}> = ({f}) => (
     <Col f={f} at={50} cx={1280} icon="wheat" spin="sway" label="NÔNG DÂN" lines={['THIẾU RUỘNG ĐẤT', 'TÔ THUẾ NẶNG']} />
     <Bracket f={f} at={98} xs={[640, 1280]} />
     <WipeText text="VÔ CÙNG KHÓ KHĂN" at={8} frame={f} x={0} y={150} w={1920} size={100} align="center" color={CREAM} bar />
-    // Rail showing the two pillars
-    <Rail f={f} at={120} x0={640} x1={1280} y={830} labels={[
-      {x: 640, text: 'CÔNG NHÂN'},
-      {x: 1280, text: 'NÔNG DÂN'},
-    ]} color={RED} />
   </>
 );
 
@@ -273,15 +243,6 @@ const B5: React.FC<{f: number}> = ({f}) => {
           <WipeText text="V.I. LÊ-NIN" at={146} frame={f} x={1230} y={640} w={660} size={110} align="left" color={RED} bar />
         </>
       )}
-      // Bottom rail: continuous timeline with key moments
-      <Rail f={f} at={4} x0={260} x1={1660} y={830} labels={[
-        {x: 260, text: '1900'},
-        {x: 570, text: '1905'},
-        {x: 880, text: '1910'},
-        {x: 1190, text: '1915'},
-        {x: 1500, text: '1917'},
-        {x: 1660, text: '1920'},
-      ]} color={RED} />
     </>
   );
 };
