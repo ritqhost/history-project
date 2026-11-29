@@ -49,6 +49,10 @@ CFG={
  # --- scene I (S38-S41) ---
  'moscow_i':      ('Moscow_Kremlin_in_1920s',0.5,0.5,0.5), # #56 postcard, NEW crop (left part, tower and tram), scene I S38-S40 background (mood only, dim 0.62)
  'kremlin_i':     ('MwuHEss5ZEQjcBIw5n9xW9a4okWX1ZS3V_jxCQAPLwYJsLHmKBzpcOgOTH0jz0quBVa3PcXnB0U5vEVy5RMi3xJPSS9FbRWOALgl77_iIVptDxnHTbKk5WLssl5RdzDvOji1WM_W-EutEeFXj2V3xfCtkiadkWutHj0lY5nVi8dF7FF4ITBy8IJvderuw638',0.5,0.5,0.5), # #57 NEW crop (lower middle: palace front and wall), scene I S41 background (mood only)
+ # --- scene J (S42-S45) ---
+ 'vogeler_j':     ('Heinrich_Vogeler_Kulturarbeit_der_Studenten_unter_Bauern',0.5,0.5,0.5), # #50 drawing 1924 (1280x943), border and caption line cropped away, scene J S42 background (mood only, no claim)
+ 'vogeler49_j':   ('Heinrich_Vogeler_Karelia_and_Murmansk_(1926)_detail',0.5,0.5,0.5), # #49 painting 1926 (1280x1707), lower part (crowd, red flags), scene J S43 background (mood only)
+ 'map27_j':       ('1926censusmapping',0.5,0.35,0.5), # #20 book page 1927 (1280x994), map and list of regions (Russian text, mood only), scene J S45 background, dim 0.7
 }
 # flat poster cut-outs (scene C, S15): out name: (catalog file stem)
 POSTERS={
@@ -60,7 +64,7 @@ POSTERS['doc_cover_h']='Cover_of_the_1922_Declaration_and_Treaty_on_the_Formatio
 POSTERS['doc_page_h']='Sovyet_Sosyalist_Cumhuriyetler_Birliği_Kuruluş_Bildirgesi_ve_Antlaşması_djvu' # #66 page 1, scene H S37 flat cut-out
 POSTERS['post65']='Soviet_Poster_1' # #65 960x1417 Arabic-script poster, scene E S23 flat cut-out
 IMG_FLAT={'lenin_1920':'public/img/lenin_portrait.png'} # #06 Lenin 1920 (Commons, public domain), scene D S19 flat cut-out
-CROPS={'kremlin_d':(0.35,0.12,1.0,0.70),'kremlin_g':(0.0,0.10,0.62,0.78),'village_g':(0.0,0.40,0.62,0.80),'drill_h':(0.0,0.10,0.75,1.0),'moscow_h':(0.38,0.04,0.98,0.80),'bolshoi_h':(0.04,0.18,0.76,0.80),'bolshoi_h2':(0.50,0.10,1.0,0.72),'moscow_i':(0.0,0.12,0.62,0.95),'kremlin_i':(0.18,0.30,0.82,0.92)} # #57: right part (bell tower, cathedrals), scene D S18
+CROPS={'kremlin_d':(0.35,0.12,1.0,0.70),'kremlin_g':(0.0,0.10,0.62,0.78),'village_g':(0.0,0.40,0.62,0.80),'drill_h':(0.0,0.10,0.75,1.0),'moscow_h':(0.38,0.04,0.98,0.80),'bolshoi_h':(0.04,0.18,0.76,0.80),'bolshoi_h2':(0.50,0.10,1.0,0.72),'moscow_i':(0.0,0.12,0.62,0.95),'kremlin_i':(0.18,0.30,0.82,0.92),'vogeler_j':(0.03,0.04,0.97,0.86),'vogeler49_j':(0.0,0.50,1.0,0.945)} # #57: right part (bell tower, cathedrals), scene D S18
 # flat crop of a document (scene E, S24): out name: (catalog stem, (x0,y0,x1,y1) in source pixels, output width)
 DOC_CROPS={'sig_page_i':('Declaration_and_Treaty_on_the_Creation_of_the_USSR-1922-page3',(30,300,765,1100),980),'cover_emblem_i':('Cover_of_the_1922_Declaration_and_Treaty_on_the_Formation_of_the_USSR',(225,150,595,405),900),'cover_title_i':('Cover_of_the_1922_Declaration_and_Treaty_on_the_Formation_of_the_USSR',(195,625,640,830),1100),'treaty_top':('Declaration_and_Treaty_on_the_Creation_of_the_USSR-1922-page3',(70,95,700,180),1400)} # #37 top block: articles 22-26 (26 = free exit from the Union); scene I: sig_page_i = #37 signature block (4 columns), cover_emblem_i and cover_title_i = #34 cover crops
 yy,xx=np.mgrid[0:H,0:W]
