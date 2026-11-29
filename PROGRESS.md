@@ -14,7 +14,6 @@ Last update: 2026-11-29 (task A finished)
 - [x] 2026-11-29 Task C (setup test): `npm install` OK, `tsc` = 0 errors, Chromium v158 at `/tmp/chromium`, still frame rendered.
 - [x] 2026-11-29 Added PROGRESS.md, `.gitignore`, and owner rules in INSTRUCTIONS.md (section 0 and 0b).
 - [x] 2026-11-29 Task A: real scene A built, rendered (999 s), checked, pushed. See STATUS.md Round 8 for details and what was NOT checked.
-- [x] 2026-11-29 `project-bundle.zip` rebuilt after the change.
 
 ## Run it yourself (owner)
 ```bash
@@ -36,11 +35,12 @@ npx remotion still src/index.ts RealA out/a.png --frame=130 --browser-executable
 
 ## Open questions and decisions
 - Only 13 real photos are in the repo. The 79 sorted images are not in the repo. Photos will repeat in a 30 to 45 s scene. Owner: send more photos, or accept repeats?
-- project-bundle.zip is about 50 MB. Owner rule 'push every generated file' means it goes to GitHub. Each new zip adds about 50 MB to the repo history. Current choice: push a new zip after each finished task (not after every small change). Owner: confirm or change. Over 100 MB: split (INSTRUCTIONS section 3).
+- Zip: decided by the owner. No more `project-bundle.zip` (the repo on GitHub is the delivery). The old zip (47.6 MB, commit 620cea6) is still in the repo. Open: delete it from the repo tree? (It stays in git history either way.)
 - Token: owner gave a GitHub token in chat. Use only for push. Never save it. Owner must delete it after the session.
 
 ## Log (newest first)
-- 2026-11-29 Task A finished: RealA.mp4 (984 frames, 32.8 s) rendered in 999 s, pushed, checked with ffprobe, frame scan and 8 video frames. STATUS.md Round 8 written. Zip rebuilt.
+- 2026-11-29 Owner rule: no more project-bundle.zip. Removed the zip rules from INSTRUCTIONS.md (section 3), marked the README line obsolete, cleaned PROGRESS.md and learn-the-code notes.
+- 2026-11-29 Task A finished: RealA.mp4 (984 frames, 32.8 s) rendered in 999 s, pushed, checked with ffprobe, frame scan and 8 video frames. STATUS.md Round 8 written.
 - 2026-11-29 Owner rule added (INSTRUCTIONS 0b item 6 and section 3): a file over 100 MB is split into parts under 90 MB and pushed in separate pushes, with a join note.
 - 2026-11-29 Owner rule added (INSTRUCTIONS 0b, item 5): push the code BEFORE running it, so the owner can run and test it; then run; then push the finished product. RealA code was already on GitHub (commit 00225e7) while the render runs.
 - 2026-11-29 Owner rules added to INSTRUCTIONS.md section 0b: (1) write every owner prompt into INSTRUCTIONS.md at once, (2) push every generated file at once, all folders, (3) push every change and progress at once. Pushed code, notes and docs while RealA renders.

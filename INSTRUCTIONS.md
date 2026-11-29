@@ -35,17 +35,17 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 - "Hard" or "bricked" motion is a fault: use soft easing, overlap motion, add atmosphere (see technical rules).
 
 ## 3. Delivery (owner)
-- After **anything changes**, rebuild `project-bundle.zip` (README rule) and send it to the owner.
+- **No zip (owner, 2026-11-29).** Do **not** build or send `project-bundle.zip` anymore. The GitHub repo is the delivery: the owner clones it or downloads it from GitHub. The old line in `README.md` that says to reproduce `project-bundle.zip` is **obsolete**; this file wins. Do not add the zip back. (The old `project-bundle.zip` that is already in the repo stays until the owner says to delete it.)
 - Show the video file first when the owner asks for it.
 - Keep a clear record in `project-bundle/STATUS.md`: what changed, what is done, what is open.
 - Explanations for the owner follow the style in the owner's Claude preferences (short, simple English, steps with a "done" condition, a short 80/20 summary at the end).
 
-- **Put everything that is done on GitHub (owner).** See section 0b: push after **every** change, not only after a finished task. Add all the results to the GitHub repo: code and docs, `STATUS.md`, `project-bundle.zip` rules, and every generated video. Put videos in `generated-example/` (do not overwrite the owner's files there; use a new, clear file name). Do not leave finished work only in the chat.
-- Pushing needs a GitHub token from the owner (fine-grained, only this repo, Contents = Read and write, short expiry). Use it only for the push, never save it in a file or in the git config, and remind the owner to delete it afterwards. If there is no token, say so clearly, commit locally, and give the owner the zip.
+- **Put everything that is done on GitHub (owner).** See section 0b: push after **every** change, not only after a finished task. Add all the results to the GitHub repo: code and docs, `STATUS.md`, `PROGRESS.md`, and every generated video. Put videos in `generated-example/` (do not overwrite the owner's files there; use a new, clear file name). Do not leave finished work only in the chat.
+- Pushing needs a GitHub token from the owner (fine-grained, only this repo, Contents = Read and write, short expiry). Use it only for the push, never save it in a file or in the git config, and remind the owner to delete it afterwards. If there is no token, say so clearly, commit locally, and tell the owner which files changed.
 - GitHub rejects any single file over 100 MB. **If a file is over 100 MB, split it into parts under 90 MB and push the parts in separate commits and pushes (owner, 2026-11-29).** Do not drop the file and do not skip the push. Rules for splitting:
   - **Video:** cut by time at clean points, no re-encode, so each part plays alone: `ffmpeg -i big.mp4 -c copy -f segment -segment_time 60 -reset_timestamps 1 name_part%02d.mp4`. Lower `-segment_time` until every part is under 90 MB. Name parts `name_part01.mp4`, `name_part02.mp4`, ... in `generated-example/`.
-  - **Zip or other file:** `split -b 90M -d file.zip file.zip.part_` and push the parts.
-  - **Always** add a short `README` line (next to the parts, or in `PROGRESS.md`) that says how to join them: video `ffmpeg -f concat -safe 0 -i list.txt -c copy name.mp4`; zip `cat file.zip.part_* > file.zip`.
+  - **Any other big file:** `split -b 90M -d file file.part_` and push the parts.
+  - **Always** add a short `README` line (next to the parts, or in `PROGRESS.md`) that says how to join them: video `ffmpeg -f concat -safe 0 -i list.txt -c copy name.mp4`; other file `cat file.part_* > file`.
   - A single push may also fail when it is very large: push the parts one by one (`git add part01 && commit && push`, then part 02, ...).
   - Check each part: size under 90 MB, and the join test gives the same size as the original (`ls -l`) or, for video, the same duration (`ffprobe`).
   - If the remote has new commits, fetch and merge first; never overwrite the owner's changes.

@@ -42,7 +42,7 @@ ffmpeg -f concat -safe 0 -i list.txt -c copy part1.mp4
 git add -A && git commit -m "..."
 git fetch origin && git merge origin/main     # your rename A -> project-bundle merged cleanly
 git push origin main                          # used a one-time auth header, nothing saved on disk
-zip -rq project-bundle.zip project-bundle README.md -x "project-bundle/node_modules/*" "project-bundle/out/*"
+# (zip is not used anymore: the owner decided on 2026-11-29 that the GitHub repo is the delivery)
 ```
 
 ## Things that went wrong (so you can learn from them)
