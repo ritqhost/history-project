@@ -84,6 +84,7 @@ npx remotion still src/index.ts RealA out/a.png --frame=130 --browser-executable
 - Token: owner gave a GitHub token in chat. Use only for push. Never save it. Owner must delete it after the session.
 
 ## Log (newest first)
+- 2026-11-29 Owner rule: name every new output video `part<LETTER>_<MMDD>_<HHMMSS>.mp4` (push time). Written in INSTRUCTIONS.md 0b item 12 (also section 0b item 2, section 3). Old videos keep their names.
 - 2026-11-29 Scene A `_full_v2` rendered in chunks, checked, pushed: `partA_real_scene_S01-S05_full_v2.mp4`.
 - 2026-11-29 Check of the repo: tsc clean, local = remote, ffprobe OK for A_full and B, A last frame = B first frame (211,19,27). Fixed 4 visual faults in `RealA.tsx` (see Now). Code push first, then render, then video push. Owner token used only for the push, not saved; owner must delete it.
 - 2026-11-29 Scene A full-frame narrative version (INSTRUCTIONS 0b item 11): `RealA.tsx` rewritten with continuous Strip gradient, Rail timelines in B2-B5, three columns (politics/economy/society) joined by Bracket into MÂU THUẪN, two columns (workers/peasants) joined by bracket, year wire 1900→1917 + chain Cách mạng→Đảng→Lê-nin. Beats overlap (leave=8). Calm mode (no VFX). Render 186 s -> `partA_real_scene_S01-S05_full.mp4` (25.4 MB). Checked: ffprobe 1920x1080 30fps 984 frames 32.8s; first frame white flash, last frame red (211,19,30) matches RealB; check_cuts.py: no hard cuts inside. Code commit 253ccde ready to push.
