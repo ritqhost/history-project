@@ -27,8 +27,8 @@ export const REAL_J_FRAMES = 1101;
 
 const SHOTS: BgShot[] = [
   {src: 'vogeler_j', from: 0, dim: 0.62},
-  {src: 'vogeler49_j', from: 306, fade: 30, dim: 0.68, dir: -1},
-  {src: 'map27_j', from: 902, fade: 34, dim: 0.72},
+  {src: 'vogeler49_j', from: 306, fade: 30, dim: 0.52, dir: -1},
+  {src: 'map27_j', from: 902, fade: 34, dim: 0.6},
 ];
 
 // everything inside fades out softly from frame `to` (so the next beat can arrive); gone after to + dur
@@ -114,7 +114,7 @@ const J2: React.FC<{f: number}> = ({f}) => (
 );
 
 /* ---------- J3 (S44): dark map. The four republics light as ONE red area, then DAU TIEN ---------- */
-const MAP_AT = 660;
+const MAP_AT = 636; // starts while the S43 graphics leave (648-662), so there is no empty gap before the map
 const MAP_OUT = 896;
 type Part = {name: string; clip?: keyof typeof CLIPS};
 // the same four groups as scene G (approximate 1922 shape), all lit together
@@ -125,7 +125,7 @@ const AREA: Part[] = [
 const LIT_AT = 704;
 const MapLayer: React.FC<{f: number}> = ({f}) => {
   if (f < MAP_AT || f >= MAP_OUT + 32) return null;
-  const rise = easeIO(f, MAP_AT, MAP_AT + 40) * (1 - easeIO(f, MAP_OUT, MAP_OUT + 30));
+  const rise = easeIO(f, MAP_AT, MAP_AT + 44) * (1 - easeIO(f, MAP_OUT, MAP_OUT + 30));
   const draw = easeIO(f, LIT_AT, LIT_AT + 44);   // outline draws on
   const fill = ease(f, LIT_AT + 30, LIT_AT + 62); // then the area fills
   const glow = fill * (0.2 + 0.1 * Math.sin(f / 16)); // soft breathing, no sparks
@@ -151,7 +151,7 @@ const MapLayer: React.FC<{f: number}> = ({f}) => {
         ))}
         <text x={160} y={950} fill={CREAM} opacity={0.7 * ease(f, MAP_AT + 34, MAP_AT + 58)} fontFamily="Be Vietnam Pro" fontWeight={500} fontSize={26} letterSpacing={2}>MINH HỌA · BIÊN GIỚI GẦN ĐÚNG</text>
       </svg>
-      <WipeText text="ĐẦU TIÊN" at={790} frame={f} x={110} y={600} w={900} size={190} align="left" color={RED} />
+      <WipeText text="ĐẦU TIÊN" at={790} frame={f} x={70} y={650} w={640} size={150} align="left" color={RED} />
     </div>
   );
 };
@@ -171,16 +171,16 @@ const J4: React.FC<{f: number}> = ({f}) => {
     pts.push(`${xe.toFixed(1)} ${yAt(xe).toFixed(1)}`);
     wave = 'M' + pts.join(' L');
   }
-  const nodeR = 17 * ease(f, 930, 946);
+  const nodeR = 17 * ease(f, 946, 960); // the node waits until the line has left it (no dot before its line)
   return (
     <>
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
         {len > 1 && <line x1={X0} y1={TY} x2={X0 + len} y2={TY} stroke={CREAM} strokeWidth={5} opacity={0.9} />}
-        {len > 1 && nodeR > 2 && <circle cx={X0} cy={TY} r={nodeR} fill={RED} stroke={CREAM} strokeWidth={4} />}
+        {len > 34 && nodeR > 2 && <circle cx={X0} cy={TY} r={nodeR} fill={RED} stroke={CREAM} strokeWidth={4} />}
         {wave && <path d={wave} fill="none" stroke={RED} strokeWidth={7} strokeLinejoin="round" opacity={0.95} />}
       </svg>
       <WipeText text="1922" at={936} frame={f} x={X0 - 30} y={350} w={520} size={190} align="left" />
-      <WipeText text="THẾ KỈ XX" at={1000} frame={f} x={950} y={400} w={700} size={120} align="center" color={RED} />
+      <WipeText text="THẾ KỈ XX" at={1000} frame={f} x={950} y={400} w={700} size={120} align="center" />
     </>
   );
 };
@@ -205,7 +205,7 @@ export const RealJ: React.FC = () => {
       <Cap text="XÂY DỰNG XÃ HỘI MỚI" f={f} at={573} until={658} />
       {/* S44 (map: captions at the top, like scene G) */}
       <Cap text="NHÀ NƯỚC LIÊN BANG XHCN" f={f} at={670} until={757} y={70} size={80} />
-      <Cap text="ĐẦU TIÊN TRÊN THẾ GIỚI" f={f} at={769} until={904} y={70} size={80} color={RED} />
+      <Cap text="ĐẦU TIÊN TRÊN THẾ GIỚI" f={f} at={769} until={904} y={70} size={80} />
       {/* S45 */}
       <Cap text="ẢNH HƯỞNG SÂU RỘNG" f={f} at={916} until={985} />
       <Cap text="LỊCH SỬ HIỆN ĐẠI" f={f} at={997} color={RED} />

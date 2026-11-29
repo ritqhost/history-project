@@ -201,3 +201,7 @@ RULE: do not caption 10 and 11 as '1922 Congress' unless user confirms
 - New `project-bundle/render_examples.mjs` (also `npm run render:examples`). Output: `generated-example/`.
 - Tested from a clean clone on Linux: `npm ci`, `tsc` no errors, script with FRAMES=0-29 rendered A-E and joined them; 126 sample frames (every 45th frame and the last frame of each scene) rendered with 0 failures; contact sheet looked at (small size).
 - NOT tested: full-length render, Windows, macOS, the default Remotion browser download (test used a local Chromium with swangle).
+
+## Round 21 (2026-11-29) - real scene J (S42-S45)
+- `src/scenes/RealJ.tsx` (1101 frames = 36.7 s), 3 baked images (`vogeler_j`, `vogeler49_j`, `map27_j`), `J` in `render_examples.mjs`. `tsc` clean, 58 stills looked at, 6 faults fixed, short test render OK. No full render (owner renders, item 22).
+- Scenes F to I are recorded in `PROGRESS.md` (newer than this file). Details of J, open items and the S44 wording question are in `PROGRESS.md` under Now.
