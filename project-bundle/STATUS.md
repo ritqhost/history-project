@@ -169,3 +169,9 @@ RULE: do not caption 10 and 11 as '1922 Congress' unless user confirms
 - Open: scene D (S16-S19), credits, subtitles, final merge.
 - Note on scene B: the open item of Round 13 (`src/realparts.tsx` not changed) is now partly answered: `IconLabel` uses the new `RiseIcon` (bottom-up reveal), so a re-render of scene B would show icons the new way. The scene B video itself is NOT re-rendered and was NOT checked for caption overlap.
 
+## Round 15 (2026-11-29) - scene A round 3 (owner, Vietnamese): missing mark at XÃ HỘI at 19 s (INSTRUCTIONS 0b item 15)
+- Fault: in `Bracket` (`src/scenes/RealA.tsx`) the tick height used the line length, which stops at the bracket end, so the LAST tick always had height 0: no tick at XÃ HỘI (B3, frame about 590) and none at NÔNG DÂN (B4, frame about 760). Confirmed on stills before the fix.
+- Fix (`RealA.tsx` only): virtual draw length `wv = (len + 24 + lead) * p` so the last tick grows to full height; the line leads the first tick by 16 px; the line is 4 px longer at each end (clean corners). Code commit 510c191.
+- Output: `generated-example/partA_1129_055259.mp4` (984 frames, 32.8 s, 4 chunks joined with `-c copy`). Checked: tsc, ffprobe, jump list equal to the old video, first/last colour, 9 stills and 13 mp4 frames looked at.
+- NOT checked: playback in a real player; voice-over sync; scene B and C videos for dot and overlap faults.
+- Open: scene B check, scene D (S16-S19), credits, subtitles, final merge.
