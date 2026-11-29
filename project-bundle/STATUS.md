@@ -180,3 +180,11 @@ RULE: do not caption 10 and 11 as '1922 Congress' unless user confirms
 - Built `src/scenes/RealD.tsx` (945 frames, 31.5 s): rings -> shield hub -> 4-item checklist -> flat Lenin portrait (#06). Backgrounds: village #77, Bolshoi #76, Kremlin #57 (right-side crop), treaty page #66; all mood only.
 - Video: `generated-example/partD_1129_061043.mp4` (1920x1080, 30 fps, 945 frames). Checked with ffprobe, frame scan, 12 mp4 frames.
 - Open: spokes run into the member circles (fix `len - SAT_R`, re-render frames 237-709); playback and voice-over sync not checked.
+
+
+## Round 17 (2026-11-29) - scene D fault fix
+- Owner: "You will fix D" (INSTRUCTIONS 0b item 18).
+- Fixed in `RealD.tsx`: S17 spoke lines end at the circle edge (`len - SAT_R`); member circle grows after its line arrives; ring drawn only when r > 6.
+- Code pushed first (990528a). Render in 4 chunks, joined. ffprobe 1920x1080, 30 fps, 945 frames, 31.5 s. Video: `generated-example/partD_1129_063520.mp4`.
+- Not checked: real player, voice-over sync, treaty page text.
+- Open: scene E (S20-S24) waits for owner OK; scene B video not re-checked for dot and overlap faults.
