@@ -15,8 +15,8 @@
 //   B5 1917 + Lenin   780-984  (year wire, chain)
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {CREAM, RED, SOFT} from '../lib';
-import {RealScene, Beat, BgShot, WipeText, Icon, ease, easeIO, Draw} from '../kit';
+import {CREAM, RED} from '../lib';
+import {RealScene, Beat, BgShot, WipeText, Icon, ease, easeIO} from '../kit';
 
 export const REAL_A_FRAMES = 984;
 
@@ -65,8 +65,8 @@ const Col: React.FC<{f: number; at: number; cx: number; icon: string; label: str
       </div>
       <WipeText text={label} at={at + 22} frame={f} x={cx - W / 2} y={520} w={W} size={66} align="center" />
       <div style={{position: 'absolute', left: cx - ruleW / 2, top: 604, width: ruleW, height: 5, background: RED}} />
-      <WipeText text={lines[0]} at={at + 46} frame={f} x={cx - W / 2} y={624} w={W} size={44} align="center" color={SOFT} />
-      <WipeText text={lines[1]} at={at + 58} frame={f} x={cx - W / 2} y={674} w={W} size={44} align="center" color={SOFT} />
+      <WipeText text={lines[0]} at={at + 46} frame={f} x={cx - W / 2} y={624} w={W} size={44} align="center" color="rgba(241,230,207,0.92)" />
+      <WipeText text={lines[1]} at={at + 58} frame={f} x={cx - W / 2} y={674} w={W} size={44} align="center" color="rgba(241,230,207,0.92)" />
     </>
   );
 };
@@ -268,7 +268,7 @@ const B5: React.FC<{f: number}> = ({f}) => {
               <circle key={y} cx={1180} cy={y} r={14 * ease(f, 92 + i * 26, 106 + i * 26)} fill={i === 2 ? RED : CREAM} stroke={CREAM} strokeWidth={3} />
             ))}
           </svg>
-          <WipeText text="CÁCH MẠNG THÁNG MƯỜI" at={94} frame={f} x={1230} y={262} w={640} size={50} align="left" color={SOFT} />
+          <WipeText text="CÁCH MẠNG THÁNG MƯỜI" at={94} frame={f} x={1230} y={262} w={640} size={50} align="left" color="rgba(241,230,207,0.92)" />
           <WipeText text="ĐẢNG BÔN-SÊ-VÍCH" at={120} frame={f} x={1230} y={424} w={640} size={62} align="left" />
           <WipeText text="V.I. LÊ-NIN" at={146} frame={f} x={1230} y={640} w={660} size={110} align="left" color={RED} bar />
         </>
