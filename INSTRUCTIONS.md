@@ -58,6 +58,8 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 
 23. **Owner's render machine (owner, 2026-11-29: "my laptop uses 12450HX and 3050Ti, update that to the render script, so I get the fastest render").** Intel i5-12450HX (8 cores, 12 threads) + NVIDIA RTX 3050 Ti. `render_examples.mjs` is tuned for it: `--concurrency=75%` (9 tabs; env `CONCURRENCY`), GPU encoding with NVENC via `--hardware-acceleration=if-possible` and `--video-bitrate=12M` (env `HWACCEL`, `BITRATE`), with an automatic retry on the CPU encoder (`--crf=20`) if the GPU encode fails. Reason for the bitrate: Remotion turns GPU encoding off when `--crf` is set (seen in a test). `--gl` is NOT set: the project uses no WebGL, so the GPU does not speed up drawing frames; the frame drawing (Chrome, CPU) is the main cost. Not measured on the owner's laptop; Claude's machine has no NVIDIA GPU.
 
+24. **Fix section 7 problems 1 and 2 (owner, 2026-11-29: answer "B").** (1) Scene A: `palace_storm` (#11) is replaced where it sits next to a date (B5, 1917) and in the opening flashes, by photos that carry no date claim (`guards` #12, `crowd`). (2) Scene B map (B5, B6): lit areas follow an APPROXIMATE 1922 shape, made with clip paths from lon/lat lines: Ukraine only east of the 1921 Riga line (about 27 degrees E) and without Crimea; Crimea lit with Russia (RSFSR); Belarus east of about 27 degrees E; Kazakhstan, Uzbekistan, Turkmenistan, Kyrgyzstan and Tajikistan lit with Russia; Kaliningrad not lit. The note on the map says "approximate 1922 borders". Dark countries keep modern borders. This is a rough map, not an exact historical one. Videos B and A need a new render by the owner (item 22).
+
 ## 1. What a "scene" is (owner)
 - The numbers S01 ... S52 are **generation units**. They exist only so each piece is easier to write and render.
 - They are **not** real scenes and they are **not** cuts in the final video.
@@ -461,7 +463,7 @@ End of video: 7:18.30. Start times assume A to E = 179.9 s.
 - [S8] Soviet anti-colonial influence (search result, page not read): https://www.britannica.com:443/topic/Western-colonialism/The-United-States-and-the-Soviet-Union
 - [L1] Fundamental Laws 1906 (search result, page not read): https://en.wikipedia.org/wiki/Russian_Constitution_of_1906
 
-## 7. Open problems in A to E (found 2026-11-29, NOT fixed; wait for the owner's OK)
+## 7. Open problems in A to E (found 2026-11-29; items 1 and 2 are fixed in code by item 24, items 3 and 4 stay open)
 1. Scene A uses `palace_storm` (#11) with the year 1917. The photo is from a rehearsal of the 1920 re-enactment: https://pushkin-house.squarespace.com/blog/2018/11/25/the-1920-mass-spectacle-which-blurred-the-lines-between-of-the-october-revolution . Proposed: label it "Ảnh dàn dựng năm 1920" or replace it.
 2. Scene B map uses modern borders. Central Asia is dark although parts were in Soviet Russia; Crimea and western Ukraine do not fit 1922. Proposed: correct the map.
 3. Scene E has code (`RealE.tsx`) but no video in `generated-example/`.

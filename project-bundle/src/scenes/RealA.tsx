@@ -25,7 +25,7 @@ const SHOTS: BgShot[] = [
   {src: 'nicholas', from: 0, dim: 0.3},
   {src: 'bloody_sunday', from: 14, fade: 6, dim: 0.3},
   {src: 'women_1917', from: 28, fade: 6, dim: 0.3},
-  {src: 'palace_storm', from: 42, fade: 6, dim: 0.3},
+  {src: 'crowd', from: 42, fade: 6, dim: 0.3}, // was palace_storm (#11, maybe a 1920 re-enactment): no date claim here (item 24)
   {src: 'lenin_speech', from: 58, fade: 10, dim: 0.82}, // darker: title sits on it
   {src: 'palace_painting', from: 240, dim: 0.4},
   // B3: background follows the column that just arrived
@@ -34,7 +34,7 @@ const SHOTS: BgShot[] = [
   {src: 'women_1917', from: 526, dim: 0.42},
   // B4: catalog poster 1920 "one plows, seven eat" (#61)
   {src: 'poster_seven', from: 621, dim: 0.45, dir: -1},
-  {src: 'palace_storm', from: 780, dim: 0.4},
+  {src: 'guards', from: 780, dim: 0.4}, // was palace_storm next to the year 1917 (item 24)
   {src: 'lenin_portrait', from: 884, fade: 30, dim: 0.3, dir: -1},
 ];
 
