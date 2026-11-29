@@ -1,0 +1,5 @@
+# Remotion project: do not commit installs, renders or logs
+project-bundle/node_modules/
+project-bundle/out/
+project-bundle/render_*.log
+project-bundle/queue_done.log

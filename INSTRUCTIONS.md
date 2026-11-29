@@ -1,7 +1,15 @@
-# INSTRUCTIONS for Claude (read this first, then README.md and project-bundle/STATUS.md)
+# INSTRUCTIONS for Claude (read this first, then PROGRESS.md, README.md and project-bundle/STATUS.md)
 
 This file holds the owner's rules for the video. If a rule here conflicts with an old note in `project-bundle/STATUS.md`, **this file wins**.
 Rules marked (owner) were said by the owner. Rules marked (technical) are lessons from earlier sessions.
+
+## 0. Follow PROGRESS.md (owner)
+- `PROGRESS.md` (repo root) is the live plan. **Read it at the start of every session**, right after this file.
+- Do the task listed under **Now**, in the order listed under **Next**. Do not start another task without the owner's OK.
+- **Update it while you work**, not only at the end: after each finished step write what you did, what you did not check, and what comes next.
+- When the owner changes a rule or a task, change `PROGRESS.md` (and this file if it is a rule) in the same push.
+- If `PROGRESS.md` and `project-bundle/STATUS.md` disagree, `PROGRESS.md` is newer for the current task; this file still wins for rules.
+- Keep entries short, plain English. Every step has a "done" condition.
 
 ## 1. What a "scene" is (owner)
 - The numbers S01 ... S52 are **generation units**. They exist only so each piece is easier to write and render.
@@ -43,4 +51,5 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 - `project-bundle/STATUS.md` progress log and open to-do list.
 - `learn-the-code/` annotated copies of the animation code and the commands used (for the owner to read and learn).
 - `generated-example/` example videos: `first11scene.mp4` from the owner, and the videos Claude generates (for example `part1_smooth_S01-S11.mp4`, Part 1 in the smooth style, 73 s).
+- `PROGRESS.md` live plan: Now, Done, Next, open questions, log. Read it first, update it while you work.
 - `INSTRUCTIONS.md` this file.
