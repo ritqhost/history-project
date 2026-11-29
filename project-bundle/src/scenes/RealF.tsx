@@ -106,7 +106,7 @@ const DIV_X = 960;
 const F2: React.FC<{f: number}> = ({f}) => {
   const dv = easeIO(f, 366, 404);                     // divider wipes down
   const H = dv * 1080;
-  const CX = 480, CTOP = 372, CS = 170;
+  const CX = 480, CTOP = 330, CS = 230;
   const rc = ['rgba(212,21,29,0.22)'];
   const circ = [0, 1, 2].map((k) => ease(f, 410 + k * 14, 444 + k * 14));
   const redP = easeIO(f, 700, 760);
@@ -130,14 +130,14 @@ const F2: React.FC<{f: number}> = ({f}) => {
       </svg>
       {/* left half: crown (the ruler) */}
       <RiseIcon f={f} at={441} left={CX - CS / 2} top={CTOP} size={CS} name="crown" />
-      <Arrow f={f} x1={110} y1={480} x2={388} y2={480} from={585} to={625} />
-      <Arrow f={f} x1={850} y1={480} x2={572} y2={480} from={591} to={631} />
-      <Arrow f={f} x1={190} y1={610} x2={402} y2={530} from={597} to={637} />
-      <Arrow f={f} x1={770} y1={610} x2={558} y2={530} from={603} to={643} />
-      <WipeText text="CHUYÊN CHẾ" at={530} frame={f} x={CX - 400} y={650} w={800} size={64} align="center" />
-      <WipeText text="BẤT BÌNH ĐẲNG · ÁP BỨC" at={668} frame={f} x={CX - 450} y={736} w={900} size={52} align="center" />
+      <Arrow f={f} x1={90} y1={470} x2={372} y2={470} from={585} to={625} />
+      <Arrow f={f} x1={870} y1={470} x2={588} y2={470} from={591} to={631} />
+      <Arrow f={f} x1={180} y1={640} x2={398} y2={566} from={597} to={637} />
+      <Arrow f={f} x1={780} y1={640} x2={562} y2={566} from={603} to={643} />
+      <WipeText text="CHUYÊN CHẾ" at={530} frame={f} x={CX - 400} y={672} w={800} size={64} align="center" />
+      <WipeText text="BẤT BÌNH ĐẲNG · ÁP BỨC" at={668} frame={f} x={CX - 450} y={752} w={900} size={52} align="center" />
       {/* the red line: one flow from the left side to the right side */}
-      {redLen > 1 && <div style={{position: 'absolute', left: 120, top: 819, width: redLen, height: 6, background: RED}} />}
+      {redLen > 1 && <div style={{position: 'absolute', left: 120, top: 840, width: redLen, height: 6, background: RED}} />}
     </Leave>
   );
 };
@@ -163,9 +163,9 @@ const F3: React.FC<{f: number}> = ({f}) => {
 
 /* ---------- F4 (S28): the model of government under the 1922 treaty (articles 2 and 11) ---------- */
 const BOX = [
-  {t: 'ĐẠI HỘI XÔ VIẾT', y: 320, at: 1036},
-  {t: 'BAN CHẤP HÀNH TRUNG ƯƠNG', y: 470, at: 1070},
-  {t: 'HỘI ĐỒNG DÂN ỦY', y: 620, at: 1104},
+  {t: 'ĐẠI HỘI XÔ VIẾT', y: 340, at: 1036},
+  {t: 'BAN CHẤP HÀNH TRUNG ƯƠNG', y: 490, at: 1070},
+  {t: 'HỘI ĐỒNG DÂN ỦY', y: 640, at: 1104},
 ];
 const F4: React.FC<{f: number}> = ({f}) => (
   <>
@@ -178,7 +178,7 @@ const F4: React.FC<{f: number}> = ({f}) => (
         </React.Fragment>
       );
     })}
-    <WipeText text="THEO HIỆP ƯỚC 1922" at={1128} frame={f} x={960 - 400} y={742} w={800} size={44} align="center" />
+    <WipeText text="THEO HIỆP ƯỚC 1922" at={1128} frame={f} x={960 - 400} y={762} w={800} size={44} align="center" />
   </>
 );
 
