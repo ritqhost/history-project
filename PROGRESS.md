@@ -3,7 +3,7 @@
 Claude: read this file at the start of every session (see INSTRUCTIONS.md, section 0).
 Update it while you work, not only at the end. Do not claim work that was not done.
 
-Last update: 2026-11-29 (scene A: less VFX, re-render running)
+Last update: 2026-11-29 (scene A calm version finished and pushed)
 
 ## Now (current task)
 - See "Now: owner request, less VFX in real scene A" below first. Then scene B.
@@ -14,7 +14,7 @@ Last update: 2026-11-29 (scene A: less VFX, re-render running)
 - Owner: "too much VFX in part A, it feels like AI". Rule added: INSTRUCTIONS.md section 0b item 9.
 - Change (code pushed before the render): new `Calm` mode in `src/kit.tsx`, ON by default in `RealScene`. It switches off embers, ambient glows, light sweeps, camera rotation, Ping, Sparks, Glint, text glow and photo bobbing. `RealA.tsx`: removed the ring circles in B2 and B5. Kept: photo dissolves, drift, letter rise, light-leak Transition at the end, white flash at frame 0.
 - Checked: `npx tsc` = no output; 5 stills looked at (frames 90, 300, 450, 700, 860): no embers, no glow, text and photos clean.
-- Re-render: `generated-example/partA_real_scene_S01-S05_calm.mp4` (new name; the first version stays). Done condition: ffprobe 1920x1080, 30 fps, 984 frames; frame scan has no hard cut.
+- Re-render DONE (835 s): `generated-example/partA_real_scene_S01-S05_calm.mp4` (27.1 MB; the first version stays). Checked: ffprobe = 1920x1080, 30 fps, 984 frames, 32.8 s, h264. First frame white (intended flash), last frame red (211,19,27). Frame scan after the flash: only jumps are the closing sweep (frames 975-977); no hard cut inside. 6 frames of the mp4 looked at: no embers, no glow.
 - Not checked: how the motion feels in a real player.
 - Scene B (plan above) uses the same calm mode. Start it after A is accepted.
 
@@ -64,6 +64,7 @@ npx remotion still src/index.ts RealA out/a.png --frame=130 --browser-executable
 - Token: owner gave a GitHub token in chat. Use only for push. Never save it. Owner must delete it after the session.
 
 ## Log (newest first)
+- 2026-11-29 Scene A calm version rendered (835 s), checked, pushed: `partA_real_scene_S01-S05_calm.mp4`. Code pushed before the render (commit c01ed2a9). Rule: INSTRUCTIONS 0b item 9.
 - 2026-11-29 Owner: the repo has enough images; search it. Searched: 13 full-size, 66 thumbnails only. Rule added to INSTRUCTIONS.md (0b item 8). Task B plan written in PROGRESS.md.
 - 2026-11-29 Owner rule: no more project-bundle.zip. Removed the zip rules from INSTRUCTIONS.md (section 3), marked the README line obsolete, cleaned PROGRESS.md and learn-the-code notes.
 - 2026-11-29 Task A finished: RealA.mp4 (984 frames, 32.8 s) rendered in 999 s, pushed, checked with ffprobe, frame scan and 8 video frames. STATUS.md Round 8 written.

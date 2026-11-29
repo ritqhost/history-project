@@ -127,3 +127,10 @@ RULE: do not caption 10 and 11 as '1922 Congress' unless user confirms
 - Render time: 999 s for 984 frames (about 1 s per frame, 1 CPU core).
 - Photo repeat: nicholas, palace_storm and others appear in the quick opening dissolves and again later. Only 13 photos in the repo.
 - Next: real scene B (S06-S11, about 40 s).
+
+## Round 9 (2026-11-29) - less VFX (owner: "too much VFX in part A, it feels like AI")
+- New `Calm` context in `src/kit.tsx`, ON by default in `RealScene` (prop `calm`, `embers` default 0). Off in calm mode: Embers, Ambient glows, Sweep, camera rotation/drift, Ping, Sparks, Glint, text glow, photo bobbing. Old `Scene` (S01-S11 units) is unchanged.
+- `RealA.tsx`: removed the ring circles in B2 and B5.
+- Kept: photo dissolves with slow drift, letter-by-letter text rise, panels, icons draw-on, soft Beat leave, vignette, grain, white flash at frame 0, light-leak Transition at the end.
+- Output: generated-example/partA_real_scene_S01-S05_calm.mp4 (984 frames, 32.8 s, rendered in 835 s).
+- NOT checked: playback in a real player; whether the owner finds this level enough. Open: tune further (for example remove the white flash, or the vignette).
