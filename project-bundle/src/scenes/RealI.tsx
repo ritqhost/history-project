@@ -17,7 +17,7 @@ import React from 'react';
 import {Img, staticFile, useCurrentFrame} from 'remotion';
 import {CREAM, RED} from '../lib';
 import {RealScene, BgShot, WipeText, ease, easeIO} from '../kit';
-import {Cap, Strip, IconLabel} from '../realparts';
+import {Cap, IconLabel} from '../realparts';
 
 export const REAL_I_FRAMES = 1131;
 
@@ -34,6 +34,12 @@ const Leave: React.FC<{f: number; to: number; dur?: number; children: React.Reac
   if (f >= to + dur) return null;
   return <div style={{position: 'absolute', inset: 0, opacity: 1 - easeIO(f, to, to + dur)}}>{children}</div>;
 };
+
+// feathered dark gradient (same ramp as `Strip` in realparts.tsx) that runs to the bottom of the frame, so there is no hard edge at y = 890
+const StripI: React.FC<{f: number; at: number}> = ({f, at}) => (
+  <div style={{position: 'absolute', left: 0, top: 470, width: 1920, height: 610, opacity: ease(f, at, at + 24),
+    background: 'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.62) 36%, rgba(0,0,0,0.66) 100%)'}} />
+);
 
 // a straight line drawn from (x1,y1) towards (x2,y2); the arrow head shows only when the line has arrived
 const Arrow: React.FC<{f: number; x1: number; y1: number; x2: number; y2: number; from: number; to: number; head?: boolean; color?: string; w?: number}> = ({f, x1, y1, x2, y2, from, to, head = true, color = CREAM, w = 4}) => {
@@ -159,7 +165,7 @@ export const RealI: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <RealScene shots={SHOTS} frame={f}>
-      <Strip f={f} at={4} />
+      <StripI f={f} at={4} />
       <I1 f={f} />
       <I2 f={f} />
       <I3 f={f} />
