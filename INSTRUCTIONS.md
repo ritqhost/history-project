@@ -23,7 +23,7 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 8. **Images: search the repo first (owner, 2026-11-29).** The owner says the repo has enough images. Do not ask the owner for more photos. Search the repo first: `project-bundle/public/photo` and `public/img` (13 full-size images, 2000x1160), `project-bundle/catalog` (catalog of 79 images, 12 contact sheets, `KEEP_overview.png`), and git history. Plan every real scene from what the repo holds. Use a photo twice only with a new crop, a new place and a new motion. Say which images are only thumbnails (too small for a full-screen background) and do not stretch them.
 
 9. **Less VFX (owner, 2026-11-29): too much VFX looks like AI.** In real scenes keep VFX rare and quiet: few or no embers, no spark bursts and no ring pings on every arrival, no light sweep every few seconds, no camera rotation. Photo, clean type and soft easing carry the scene. At most one small accent per beat, and only where it helps the story. This applies to real scene A (reduce it now) and to every new real scene (B and later). It replaces the older rule "give each arrival a small VFX beat" (section 4) and "add atmosphere" (section 2).
-   - **Update (owner, 2026-11-29): the owner still likes the style of the first version of scene A** (`generated-example/partA_real_scene_S01-S05.mp4`). Combine that look with the calm version: a middle level. Keep the first look's atmosphere in a quiet form; keep the noisy effects off (sparks, pings, glints, sweeps, camera rotation). The exact elements are being confirmed with the owner (see PROGRESS.md).
+   - **Style target (owner, 2026-11-29): the look of `generated-example/first11scene.mp4`** ("more like a YouTube video"). Combine that look with calm motion. The look: a full-screen real photo that fills the picture and is only lightly dimmed (the photos are already red-graded); ONE short caption (1 to 3 words, Oswald, cream, sometimes red) near the top and centered, with a thin red underline bar the same width as the text; the next caption replaces it; no cards, no icons, no dark panels, no photo frames, no timelines in real scenes. Maps stay dark with red lit countries and the same caption style. The motion is calm: soft photo dissolves, slow sideways drift, letter-by-letter caption rise, no noisy VFX.
 
 ## 1. What a "scene" is (owner)
 - The numbers S01 ... S52 are **generation units**. They exist only so each piece is easier to write and render.
@@ -34,7 +34,7 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 - Part 1 (S01 to S11, 73 s) is proposed as two real scenes: A = S01 to S05 (about 33 s), B = S06 to S11 (about 40 s). Not built yet; confirm with the owner before a long render.
 
 ## 2. Look and feel (owner)
-- Combine **real images** and Remotion. Prefer **real image backgrounds** (YouTube documentary style).
+- Combine **real images** and Remotion. Prefer **real image backgrounds** (YouTube documentary style). Reference look: `generated-example/first11scene.mp4` (see section 0b item 9).
 - One style for the whole video. No PowerPoint look, no mixed styles.
 - Transitions and animation must be seamless, flowy and smooth. Add VFX to every scene so the video feels alive.
 - "Hard" or "bricked" motion is a fault: use soft easing, overlap motion, add atmosphere (see technical rules).

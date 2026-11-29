@@ -3,15 +3,19 @@
 Claude: read this file at the start of every session (see INSTRUCTIONS.md, section 0).
 Update it while you work, not only at the end. Do not claim work that was not done.
 
-Last update: 2026-11-29 (scene A calm version finished and pushed)
+Last update: 2026-11-29 (scene A in first11scene style: code pushed, render running)
 
 ## Now (current task)
 - See "Now: owner request, less VFX in real scene A" below first. Then scene B.
 - Task A (real scene A = S01-S05, 32.8 s): **finished and pushed**. Video: `generated-example/partA_real_scene_S01-S05.mp4`.
 - Next task: **real scene B** = S06 to S11 (about 40 s): Soviet power, civil war, ruined economy, republics map, need for union. Start it in a **new chat** (INSTRUCTIONS: one task per chat). Scene B must start with the light-leak Transition in (scene A ends in full red).
 
-## Now: owner wants a MIDDLE level for scene A (2026-11-29)
-- Owner: "I still like the style of the first scene, combine it with the calm version." Waiting for the owner to choose which atmosphere parts come back (glow, few embers, soft drift, text glow). Then: set levels in `kit.tsx`, render `partA_real_scene_S01-S05_mid.mp4`, check, push. Scene B waits.
+## Now: scene A in the style of first11scene.mp4 (2026-11-29)
+- Owner: "I meant the style of first11scene.mp4, it looks more like a YouTube video." (Not the first render of scene A.) Rule: INSTRUCTIONS.md section 0b item 9 (style target).
+- Change: `src/scenes/RealA.tsx` rewritten. Full-screen real photos (dim 0.28 to 0.36), ONE short caption with a red bar as wide as the text. Removed: cards, icons, dark panels, photo frames, timeline. Photos follow first11scene: palace_painting, nicholas, guards, women_1917, brodsky, palace_storm, lenin_portrait. Calm motion stays (no VFX). Old version of the file: commit c01ed2a9 (git history), copy in /tmp only.
+- Captions are my wording from the S01-S05 script (CHÍNH TRỊ, KINH TẾ, XÃ HỘI, MÂU THUẪN ...). Not checked against the narration.
+- Checked before render: `npx tsc` no output; 8 stills looked at. Fixed: "1917" bar touched the next caption.
+- Render: `generated-example/partA_real_scene_S01-S05_youtube.mp4` (new name). Done condition: ffprobe 1920x1080, 30 fps, 984 frames; no hard cut inside; stills checked.
 
 ## Done earlier today: less VFX in real scene A (calm version)
 - Owner: "too much VFX in part A, it feels like AI". Rule added: INSTRUCTIONS.md section 0b item 9.
