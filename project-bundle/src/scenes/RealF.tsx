@@ -1,5 +1,5 @@
 // REAL SCENE F (YouTube look + narrative layer) = generation units S25 to S28 as ONE continuous scene (1260 frames = 42.0 s).
-// Plan: INSTRUCTIONS.md section 6 (real scene F) and section 0b item 25. Same rules as RealA to RealE (items 9, 12, 13, 15, 20):
+// Plan: INSTRUCTIONS.md section 6 (real scene F) and section 0b item 26. Same rules as RealA to RealE (items 9, 12, 13, 15, 20):
 // full-screen real image, short captions with a red bar, light story graphics on a feathered gradient, calm motion
 // (no sparks, pings, glints, sweeps, embers). Photos are mood only: no caption says what a background photo shows.
 //
@@ -9,7 +9,7 @@
 //   F3 S27 the Soviets: workers, peasants, soldiers           774-1020 | #03 poster 1921, lower crop (marchers)
 //   F4 S28 the government model under the 1922 treaty         1020-1260| #36 treaty articles page (dim 0.75) + diagram
 // STORY LANGUAGE: icon = a principle or a group of people. One thin red line in S26 runs from the left side (Tsar) to the
-// right side (1922 treaty) so the comparison reads as one flow (owner accepted this idea, item 25).
+// right side (1922 treaty) so the comparison reads as one flow (owner accepted this idea, item 26).
 // Layout: caption y 170 | graphics y 330-850 | subtitle zone y >= 860 stays empty.
 // Every graphic uses the absolute frame `f`. A line or bar is drawn only when it is longer than 1 px (no dots);
 // icons reveal bottom to top (RiseIcon).
