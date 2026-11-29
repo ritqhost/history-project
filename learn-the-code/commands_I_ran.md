@@ -64,3 +64,14 @@ setsid nohup ./render.sh RealA > render_RealA.log 2>&1 < /dev/null &
 tail -2 render_RealA.log                         # progress
 ```
 Mistake found by looking at frames, not by tsc: `ease(f, 984, 984)` (a range with zero length) crashes the render. Fixed in `Beat` in `kit.tsx`.
+
+## Round 11 - real scene B (2026-11-29)
+```bash
+cd project-bundle
+python3 bake_catalog.py                    # catalog/*.jpg -> public/photo/*.jpg (red grade, 2000x1160)
+npx tsc                                     # must print nothing
+node get.mjs                                # Chromium -> /tmp/chromium
+npx remotion still src/index.ts RealB out/b_330.png --frame=330 --browser-executable=/tmp/chromium --gl=swangle
+./render.sh RealB                           # 1206 frames, about 17 min on 1 CPU core -> out/RealB.mp4
+python3 ../learn-the-code/tools/check_cuts.py ../generated-example/partA_real_scene_S01-S05_youtube.mp4 out/RealB.mp4
+```

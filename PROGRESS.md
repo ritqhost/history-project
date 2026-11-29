@@ -3,16 +3,17 @@
 Claude: read this file at the start of every session (see INSTRUCTIONS.md, section 0).
 Update it while you work, not only at the end. Do not claim work that was not done.
 
-Last update: 2026-11-29 (new session: owner added full-size images to catalog; scene B started)
+Last update: 2026-11-29 (scene B built, rendered, checked; code and video pushed)
 
 ## Now (current task)
 - **2026-11-29 new chat: owner said "clone and continue, I just added images to project-bundle/catalog/".** Task = real scene B (S06-S11), planned with the new full-size catalog images (INSTRUCTIONS 0b item 10).
   - [done] INSTRUCTIONS + PROGRESS updated. [done] 6 catalog images baked (`bake_catalog.py`): smolny #44, winter_group #41, army_parade #54, army_poster18 #17, poster_labour #70, kremlin #57. [done] `src/scenes/RealB.tsx` + `src/realparts.tsx`, `RealB` registered in `Root.tsx`. [done] `tsc` = no output; 11 stills looked at, B4 background dimmed (0.36 -> 0.52) after the first look.
-  - [running] full render `./render.sh RealB` (1206 frames, 40.2 s). Done condition: ffprobe 1920x1080, 30 fps, 1206 frames; no hard cut inside; frames looked at.
-  - No GitHub token in this chat: code is committed locally (commit e63eb58), NOT pushed. Push at the next chance (INSTRUCTIONS 0b item 4).
+  - [done] full render `./render.sh RealB` (1006 s) -> `generated-example/partB_real_scene_S06-S11_youtube.mp4` (29.0 MB). Checked: ffprobe = 1920x1080, 30 fps, 1206 frames, 40.2 s, h264. First and last frame = red (211,19,27), same red as the end of scene A (join A->B has no colour jump). Frame scan: only jumps are the start and end light-leak (frames 5-8, 1198-1201); median diff 0.24; no hard cut inside. 8 frames of the mp4 and 11 stills looked at.
+  - NOT checked: playback in a real player (motion feel); caption wording and timing against the voice-over; the map borders are modern (marked "BẢN ĐỒ MINH HỌA"); `smolny` is a July 1920 photo (gate sign shows the Comintern congress) used as mood only, no date or claim in the captions; `lenin_speech` and `foreign_parade` are reused from scene A / old plan (new place and caption).
+  - Code pushed before the render (commit 98b8d33). Token: owner gave one in chat; used only for the push, not saved. Owner must delete it.
 - See "Now: owner request, less VFX in real scene A" below first. Then scene B.
 - Task A (real scene A = S01-S05, 32.8 s): **finished and pushed**. Video: `generated-example/partA_real_scene_S01-S05.mp4`.
-- Next task: **real scene B** = S06 to S11 (about 40 s): Soviet power, civil war, ruined economy, republics map, need for union. Start it in a **new chat** (INSTRUCTIONS: one task per chat). Scene B must start with the light-leak Transition in (scene A ends in full red).
+- (older note) Next task was **real scene B** = S06 to S11 (about 40 s): Soviet power, civil war, ruined economy, republics map, need for union. Start it in a **new chat** (INSTRUCTIONS: one task per chat). Scene B must start with the light-leak Transition in (scene A ends in full red).
 
 ## Now: scene A = YouTube look + narrative graphics (2026-11-29)
 - Owner: the YouTube version is "very good", but he also likes the narrative nature of the old version, and there is too much blank space. Combine them, maybe add animations. Rule: INSTRUCTIONS.md section 0b item 9 (narrative layer).
@@ -64,10 +65,11 @@ npx remotion still src/index.ts RealA out/a.png --frame=130 --browser-executable
 (On your own computer with a normal Chrome you can use `npx remotion render RealA out/RealA.mp4` without the Chromium flags.)
 
 ## Next (in order)
-1. New chat. Plan real scene B (list photos, beats, in-scene motion) and write the plan here. Done when: plan is in this file.
-2. Push the code, then build and render B. Done when: `tsc` = 0 errors, stills checked, `ffprobe` = 1920x1080 30 fps, no hard cut inside B.
-3. Join A + B and check the cut between them (`check_cuts.py`). Push the result.
-4. Later: Parts 2 to 6, credits scene S52, subtitles (check reading speed against the new beats), final merge.
+1. [done] Plan real scene B.
+2. [done] Build and render B (see Now).
+3. [done] Cut check A -> B with `check_cuts.py`: A last = (211,19,27), B first = (211,19,27). Not yet joined into one file (no join render made).
+4. Owner looks at `partB_real_scene_S06-S11_youtube.mp4` and says what to change. Then Part 2 (S12 onward) as real scene C, in a NEW chat.
+5. Later: Parts 2 to 6, credits scene S52, subtitles (check reading speed against the new beats), final merge.
 
 ## Open questions and decisions
 - Photos: owner says the repo has enough images (2026-11-29). Fact: 13 full-size images; the other 66 are only thumbnails in the contact sheets. Plan B uses 7 full-size images, no repeats. Open: for Parts 2 to 6, are thumbnails acceptable as small framed photos?
@@ -75,6 +77,7 @@ npx remotion still src/index.ts RealA out/a.png --frame=130 --browser-executable
 - Token: owner gave a GitHub token in chat. Use only for push. Never save it. Owner must delete it after the session.
 
 ## Log (newest first)
+- 2026-11-29 Scene B built from the new catalog images (INSTRUCTIONS 0b item 10): `RealB.tsx`, `realparts.tsx`, `bake_catalog.py`, 6 photos baked. Code pushed (98b8d33) before the render, render 1006 s, checked, video pushed: `partB_real_scene_S06-S11_youtube.mp4`.
 - 2026-11-29 Scene A in first11scene style rendered (691 s), checked, pushed: `partA_real_scene_S01-S05_youtube.mp4`. Code pushed before the render (commit ac12c241).
 - 2026-11-29 Scene A calm version rendered (835 s), checked, pushed: `partA_real_scene_S01-S05_calm.mp4`. Code pushed before the render (commit c01ed2a9). Rule: INSTRUCTIONS 0b item 9.
 - 2026-11-29 Owner: the repo has enough images; search it. Searched: 13 full-size, 66 thumbnails only. Rule added to INSTRUCTIONS.md (0b item 8). Task B plan written in PROGRESS.md.

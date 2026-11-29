@@ -140,3 +140,11 @@ RULE: do not caption 10 and 11 as '1922 Congress' unless user confirms
 - Output: generated-example/partA_real_scene_S01-S05_youtube.mp4 (984 frames, 32.8 s, rendered in 691 s).
 - Cards, `PhotoFrame`, `Icon`, map and timeline code stay in the kit for older scenes; real scenes do not use them now.
 - NOT checked: playback in a real player; caption wording vs narration; red caption on red photo.
+
+## Round 11 (2026-11-29) - real scene B (S06-S11) built from the new catalog images
+- Owner added full-size images to `catalog/` (commit 52ae92e, 78 files). New tool `bake_catalog.py` bakes a catalog file to `public/photo/<name>.jpg` (2000x1160, same red grade and vignette as `bake.py`). Baked: smolny (#44), winter_group (#41), army_parade (#54), army_poster18 (#17, crop of the poster), poster_labour (#70, 789 px wide: upscaled 2.5x, dimmed 0.52, soft), kremlin (#57).
+- `src/scenes/RealB.tsx` (id `RealB`, 1206 frames = 40.2 s) + `src/realparts.tsx` (Cap, Strip, IconLabel; RealA keeps its own copies). Same rules as RealA: Calm mode, one caption with red bar, light narrative graphics on a feathered gradient, no sparks/pings/glints/sweeps.
+- Beats: B1 S06 0-240 (lenin_speech -> smolny; rail NGA -> THẾ GIỚI) | B2 S07 240-417 (winter_group; rail fills, right part breaks) | B3 S08 417-621 (army_poster18 -> army_parade -> foreign_parade; icons TRONG NƯỚC / BÊN NGOÀI) | B4 S09 621-816 (poster_labour; icons TÀN PHÁ / ĐÌNH TRỆ / THIẾU THỐN) | B5 S10 816-1056 (kremlin photo, dark map rises at 846, 4 groups light up) | B6 S11 1056-1206 (curved links to Moscow, end Transition).
+- Output: generated-example/partB_real_scene_S06-S11_youtube.mp4 (29.0 MB, rendered in 1006 s). Checked: ffprobe 1920x1080, 30 fps, 1206 frames; first/last frame (211,19,27); no hard cut inside.
+- Image notes: #73 (girl with bowl, needs owner confirmation) NOT used. #25 (860 px) and #23 (860 px, `foreign_parade`) are small: only mood, no captions with names or places.
+- NOT checked: playback in a real player, caption timing against the voice-over, map borders are modern (labelled illustrative).
