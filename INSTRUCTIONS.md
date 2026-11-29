@@ -470,5 +470,5 @@ End of video: 7:18.30. Start times assume A to E = 179.9 s.
 ## 7. Open problems in A to E (found 2026-11-29; items 1 and 2 are fixed in code by item 24, items 3 and 4 stay open)
 1. Scene A uses `palace_storm` (#11) with the year 1917. The photo is from a rehearsal of the 1920 re-enactment: https://pushkin-house.squarespace.com/blog/2018/11/25/the-1920-mass-spectacle-which-blurred-the-lines-between-of-the-october-revolution . Proposed: label it "Ảnh dàn dựng năm 1920" or replace it.
 2. Scene B map uses modern borders. Central Asia is dark although parts were in Soviet Russia; Crimea and western Ukraine do not fit 1922. Proposed: correct the map.
-3. Scene E has code (`RealE.tsx`) but no video in `generated-example/`.
+3. [closed 2026-11-29] Scene E video exists: `generated-example/partE_1129_141343.mp4`.
 4. The source of the portrait #13 is not verified.
