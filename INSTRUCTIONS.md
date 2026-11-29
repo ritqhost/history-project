@@ -23,6 +23,10 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 - Keep a clear record in `project-bundle/STATUS.md`: what changed, what is done, what is open.
 - Explanations for the owner follow the style in the owner's Claude preferences (short, simple English, steps with a "done" condition, a short 80/20 summary at the end).
 
+- **Put everything that is done on GitHub (owner).** After each finished task, add all the results to the GitHub repo: code and docs, `STATUS.md`, `project-bundle.zip` rules, and every generated video. Put videos in `generated-example/` (do not overwrite the owner's files there; use a new, clear file name). Do not leave finished work only in the chat.
+- Pushing needs a GitHub token from the owner (fine-grained, only this repo, Contents = Read and write, short expiry). Use it only for the push, never save it in a file or in the git config, and remind the owner to delete it afterwards. If there is no token, say so clearly, commit locally, and give the owner the zip.
+- GitHub rejects any single file over 100 MB. Keep each video under 100 MB (join fewer scenes or re-encode). If the remote has new commits, fetch and merge first; never overwrite the owner's changes.
+
 ## 4. Technical rules (technical)
 - Layout 1920 x 1080 at 30 fps. Title zone y 40 to 150. Content y 160 to 840. **Subtitle zone y >= 860 stays empty.**
 - Build only with `Scene`, `Head`, `PhotoFrame`, `WipeText`, `Icon`, `Ping`, `Sparks`, `Glint` from `project-bundle/src/kit.tsx`. Do not use the old `Generic.tsx` slam style.
@@ -38,5 +42,5 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 - `project-bundle/` the Remotion project (source, public assets, scripts, subtitles).
 - `project-bundle/STATUS.md` progress log and open to-do list.
 - `learn-the-code/` annotated copies of the animation code and the commands used (for the owner to read and learn).
-- `generated-example/` example video from the owner.
+- `generated-example/` example videos: `first11scene.mp4` from the owner, and the videos Claude generates (for example `part1_smooth_S01-S11.mp4`, Part 1 in the smooth style, 73 s).
 - `INSTRUCTIONS.md` this file.
