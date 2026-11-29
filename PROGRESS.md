@@ -3,9 +3,12 @@
 Claude: read this file at the start of every session (see INSTRUCTIONS.md, section 0).
 Update it while you work, not only at the end. Do not claim work that was not done.
 
-Last update: 2026-11-29 (scene G built, stills checked, one fault fixed and pushed)
+Last update: 2026-11-29 (scene G video checked; scene H started)
 
 ## Now (current task)
+- **2026-11-29 owner: "H" = build real scene H = S33 to S37 (37.3 s = 1119 frames). INSTRUCTIONS 0b item 28.** Composition `RealH`, file `src/scenes/RealH.tsx`.
+  - Scene G video `partG_1129_153056.mp4` (owner render) checked [done]: 972 frames, 1920x1080, 30 fps, h264; first and last frame (211,19,27); ffmpeg scene scan = 0 hard cuts; 9 frames looked at (3, 5, 10, 14, 18, 22, 25, 29, 31.5 s): no overlap, no stray dot, map note shows only with the map. NOT checked: player, voice-over sync, every frame.
+  - Plan for H steps: (1) rule written first [done]; (2) bake images (#54 new crop, #78, #56 new crop, #76 new crop, #34 and #66 flat); (3) `pin` icon in `kit.tsx`; (4) `RealH.tsx`, register in `Root.tsx`, add `H` to `render_examples.mjs`; (5) `npx tsc`; (6) push code; (7) stills; (8) fix, push, tell the owner the render command.
 - **2026-11-29 (new chat) owner: "clone and continue build G". Real scene G = S29 to S32 (32.4 s = 972 frames). INSTRUCTIONS 0b item 27.** Composition `RealG`, file `src/scenes/RealG.tsx`. The code was already pushed in `daa26a5` (earlier session) but PROGRESS had no entry and the stills were not checked.
   - Done: (1) `npm install`, `npx tsc` = no output [done]; (2) 29 stills looked at (frames 0, 12, 30, 100, 175, 190, 250, 295, 313, 350, 378, 384, 440, 487, 540, 573, 579, 600, 640, 679, 700, 750, 821, 860, 900, 930, 950, 964, 971): no caption overlap, no stray dot, last frame red (same red as the other scenes) [done]; (3) **fault found and fixed:** the map note "MINH HOA - BIEN GIOI GAN DUNG" showed over the women photo at frames 679 to 700, before the map was visible (item 13). Now it fades in at MAP_AT + 34 to + 58. `npx tsc` = no output; pushed as `c8cb794`; stills 679 and 700 looked at again: note gone [done].
   - Design: S29 portrait #06 on the right, three bars TU NGUYEN / BINH DANG / DOAN KET build a base from the bottom, label LIEN BANG XO VIET on top; S30 one timeline draws on (1917 | 1919-1922 | 30.12.1922 | 31.1.1924); S31 node 1917 turns red on women photo #08; S32 dark map, outlines draw on, lit order NGA, UKRAINA, BE-LA-RUT, NGOAI KAVKAZ.
