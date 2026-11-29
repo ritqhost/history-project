@@ -13,15 +13,14 @@ export type CardsSpec = {
 };
 
 // Cards scene in the shared style: Scene (bg + grain + band transition) + Head (title + red bar).
-export const CardsScene: React.FC<{spec: CardsSpec}> = ({spec}) => {
-  const frame = useCurrentFrame();
+export const CardsContent: React.FC<{spec: CardsSpec; frame: number}> = ({spec, frame}) => {
   const n = spec.cards.length;
   const CW = spec.cardW ?? 520, GAP = 50, CH = 480, LEFT = (1920 - (n * CW + (n - 1) * GAP)) / 2, TOP = 215;
   const lineP = spec.badge ? ease(frame, spec.badge.at - 10, spec.badge.at + 14) : 0;
   const badgeP = spec.badge ? ease(frame, spec.badge.at, spec.badge.at + 14) : 0;
 
   return (
-    <Scene bg={spec.bg ?? 'circle'} frame={frame}>
+    <>
       <Head text={spec.title} frame={frame} at={6} size={72} />
 
       {spec.cards.map((c, i) => {
@@ -60,6 +59,15 @@ export const CardsScene: React.FC<{spec: CardsSpec}> = ({spec}) => {
           </div>
         </>
       )}
+    </>
+  );
+};
+
+export const CardsScene: React.FC<{spec: CardsSpec}> = ({spec}) => {
+  const frame = useCurrentFrame();
+  return (
+    <Scene bg={spec.bg ?? 'circle'} frame={frame}>
+      <CardsContent spec={spec} frame={frame} />
     </Scene>
   );
 };

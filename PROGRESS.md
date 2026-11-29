@@ -11,7 +11,14 @@ Last update: 2026-11-29
   - Real scene B = S06 to S11 (about 40 s): Soviet power, civil war, ruined economy, republics map, need for union.
   - Look: continuous real-photo background, soft dissolves between photos, VFX all the time.
   - Transition only at the start and end of each real scene.
-- Status: not started (task C is finished).
+- Status: in progress. Plan below is step 1 (done). Code is step 2.
+- Plan for real scene A (984 frames = 32.8 s, id `RealA`, file `src/scenes/RealA.tsx`):
+  - Background: one layer of real photos (`public/photo`) with soft dissolves (24 frames) and a slow sideways drift (translation only, no zoom), dimmed so text is readable.
+  - Beats (absolute frames): title 0-240 (S01) | timeline 240-390 (S02) | cards 390-621 (S03, same cards the owner liked) | hard life 621-780 (S04) | 1917 and Lenin 780-984 (S05).
+  - Each beat's elements fade and slide out softly while the next beat arrives. No full-screen cover between beats.
+  - Light-leak Transition only at the end of the scene. White flash at frame 0 (start of the video).
+  - Photos: bg = nicholas, bloody_sunday, women_1917, palace_storm (quick dissolves), lenin_speech (title), palace_painting (S02), guards (S03), brodsky (S04), palace_storm (S05). Frames in front: the 3 S03 cards and the Lenin portrait.
+  - New kit parts: `PhotoBg`, `Beat`, `RealScene` in `kit.tsx`; `CardsContent` split out of `CardsScene` (same look).
 
 ## Done
 - [x] 2026-11-29 Cloned the repo. Read INSTRUCTIONS.md, README.md, STATUS.md, STORYBOARD.md.
@@ -38,4 +45,6 @@ Last update: 2026-11-29
 - Token: owner gave a GitHub token in chat. Use only for push. Never save it. Owner must delete it after the session.
 
 ## Log (newest first)
+- 2026-11-29 Owner rules added to INSTRUCTIONS.md section 0b: (1) write every owner prompt into INSTRUCTIONS.md at once, (2) push every generated file at once, all folders, (3) push every change and progress at once. Pushed code, notes and docs while RealA renders.
+- 2026-11-29 RealA code written (`src/scenes/RealA.tsx`, `kit.tsx` PhotoBg/Beat/RealScene, `CardsContent`). 9 stills checked and fixed: ghost text at beat changes, red text hard to read, V.I./LE-NIN touching, Beat crash with zero-length range. Full render started (about 12 min).
 - 2026-11-29 Task C finished. Setup works on this machine (1 CPU core, Node 22). PROGRESS.md added.

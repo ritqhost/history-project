@@ -50,3 +50,17 @@ zip -rq project-bundle.zip project-bundle README.md -x "project-bundle/node_modu
 - `pkill -f "remotion render"` killed my own shell, because my command text contained that phrase. Kill by PID.
 - Do not edit `src/` while a render queue is running: each scene re-reads the code when it starts, so you get a mix of old and new.
 - My first render of the new effects was 3x slower than the old look (1 CPU core, software graphics).
+
+## Real scene A (2026-11-29)
+```bash
+cd project-bundle
+npm install --no-audit --no-fund                 # 10 s
+npx tsc                                          # must print nothing (0 errors)
+node get.mjs                                     # Chromium -> /tmp/chromium
+# look at single frames first (6 s each):
+npx remotion still src/index.ts RealA out/stills/A_130.png --frame=130 --browser-executable=/tmp/chromium --gl=swangle
+# full render, detached so it survives the end of the tool call (about 12 min for 984 frames):
+setsid nohup ./render.sh RealA > render_RealA.log 2>&1 < /dev/null &
+tail -2 render_RealA.log                         # progress
+```
+Mistake found by looking at frames, not by tsc: `ease(f, 984, 984)` (a range with zero length) crashes the render. Fixed in `Beat` in `kit.tsx`.

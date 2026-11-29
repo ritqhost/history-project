@@ -59,8 +59,7 @@ export const Ambient: React.FC<{frame: number}> = ({frame}) => (
   </>
 );
 
-export const Sweep: React.FC<{frame: number}> = ({frame}) => {
-  const starts = [34, 150, 266, 382];
+export const Sweep: React.FC<{frame: number; starts?: number[]}> = ({frame, starts = [34, 150, 266, 382]}) => {
   const s = starts.find((x) => frame >= x && frame < x + 40);
   if (s === undefined) return null;
   const t = ease(frame, s, s + 40, SMOOTH);
@@ -289,3 +288,64 @@ export const Icon: React.FC<{name: string; p: number; size?: number; color?: str
     ))}
   </svg>
 );
+
+/* ------------------------------ Real scenes (30-45 s) ------------------------------ */
+// A real scene = ONE continuous picture. Real photos dissolve into each other behind the content (no cuts),
+// content comes and goes inside Beat blocks, and the light-leak Transition is used only at the scene start/end.
+
+export type BgShot = {src: string; from: number; fade?: number; dim?: number; dir?: 1 | -1};
+
+// Real-photo background: shot i fades in over `fade` frames ending at `from`; the previous shot is dropped once covered.
+// Motion = slow sideways drift only (translation, NO zoom). Dim layer keeps text readable.
+export const PhotoBg: React.FC<{frame: number; shots: BgShot[]; fade?: number}> = ({frame, shots, fade = 24}) => (
+  <>
+    {shots.map((s, i) => {
+      const next = shots[i + 1];
+      const fd = s.fade ?? fade;
+      if (frame < s.from - fd || (next && frame > next.from)) return null;
+      const op = i === 0 ? 1 : ease(frame, s.from - fd, s.from, SMOOTH);
+      const t = frame - (s.from - fd);
+      const dir = s.dir ?? 1;
+      return (
+        <div key={i} style={{position: 'absolute', inset: 0, opacity: op}}>
+          <Img src={staticFile(`photo/${s.src}.jpg`)} style={{position: 'absolute', left: -40, top: -40, width: 2000, height: 1160, translate: `${dir * (t * 0.1 - 18)}px ${Math.sin(t / 90) * 8}px`}} />
+          <div style={{position: 'absolute', inset: 0, background: `rgba(0,0,0,${s.dim ?? 0.5})`}} />
+        </div>
+      );
+    })}
+  </>
+);
+
+// A block of content that lives from `from` to `to`. After `to` it fades and slides away softly (`leave` frames)
+// while the next beat is already arriving. children(localFrame) gets the frame counted from `from`.
+export const Beat: React.FC<{f: number; from: number; to: number; leave?: number; children: (lf: number) => React.ReactNode}> = ({f, from, to, leave = 16, children}) => {
+  if (f < from || f >= to + leave) return null;
+  const p = leave > 0 ? ease(f, to, to + leave, SMOOTH) : 0;
+  return (
+    <div style={{position: 'absolute', inset: 0, opacity: 1 - p, translate: `${-p * 70}px ${-p * 18}px`}}>
+      {children(f - from)}
+    </div>
+  );
+};
+
+// Real-scene wrapper: photo background + ambient light + embers + camera drift + sweep + vignette + grain.
+// inn/out = light-leak transition at the start/end (use only at the edges of a REAL scene). flash = white flash at frame 0.
+export const RealScene: React.FC<{shots: BgShot[]; frame: number; children: React.ReactNode; inn?: boolean; out?: boolean; flash?: boolean; embers?: number}> = ({shots, frame, children, inn = true, out = true, flash = false, embers = 26}) => {
+  const {durationInFrames} = useVideoConfig();
+  const starts = Array.from({length: Math.ceil(durationInFrames / 116)}, (_, i) => 34 + i * 116);
+  return (
+    <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+      <PhotoBg frame={frame} shots={shots} />
+      <Ambient frame={frame} />
+      <Embers frame={frame} n={embers} />
+      <AbsoluteFill style={{translate: `${Math.sin(frame / 38) * 6}px ${Math.cos(frame / 46) * 4}px`, rotate: `${Math.sin(frame / 70) * 0.22}deg`}}>
+        {children}
+      </AbsoluteFill>
+      <Sweep frame={frame} starts={starts} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)'}} />
+      <Grain frame={frame} opacity={0.14} />
+      {flash && <AbsoluteFill style={{background: '#fff', opacity: interpolate(frame, [0, 6], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />}
+      <Transition frame={frame} dur={durationInFrames} inn={inn} out={out} />
+    </AbsoluteFill>
+  );
+};

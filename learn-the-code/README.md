@@ -15,7 +15,8 @@ Read the copies here, change the real ones there.
 | 5 | `src/scenes/P1.tsx` (the `S04` function at the bottom) | A complete small scene in about 15 lines |
 | 6 | `src/scenes/CardsScene.tsx` | A scene driven by data (`specs.ts`), not by hand-written layout |
 | 7 | `src/scenes/MapScene.tsx`, `S01Title.tsx` | Bigger scenes: map with lit countries, title montage |
-| 8 | `commands_I_ran.md`, `tools/` | How to build, render, and check the video |
+| 8 | `src/scenes/RealA.tsx` + `kit.tsx` (bottom: `PhotoBg`, `Beat`, `RealScene`) | A **real scene** (33 s): one photo background that dissolves, content blocks that arrive and leave, transition only at the end |
+| 9 | `commands_I_ran.md`, `tools/` | How to build, render, and check the video |
 
 ## 1. The one idea behind everything: a frame is a number
 
