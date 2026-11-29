@@ -40,6 +40,12 @@ CFG={
  'village_g':     ('uF1cgGqt5huIo1p3ZYolu94_z9xlxg5BE8cJSc5bWdFsQaqO2kwMqANhNCDA6P25r8TcVr-71HrFQxMErL2_UkU2mpP1RQs78JWEHnN8nHryt00fU4fKDaJWBPyAAbbCtH7cPN5ZTd1M8lkNzUqBSbjQD25-k38j91SkcuVRd56FqQ5KJn2f8zr4a7qkbH0w',0.5,0.5,0.5), # #77 church and village, NEW crop (left part), scene G S29 background (mood only)
  'kremlin_g':     ('MwuHEss5ZEQjcBIw5n9xW9a4okWX1ZS3V_jxCQAPLwYJsLHmKBzpcOgOTH0jz0quBVa3PcXnB0U5vEVy5RMi3xJPSS9FbRWOALgl77_iIVptDxnHTbKk5WLssl5RdzDvOji1WM_W-EutEeFXj2V3xfCtkiadkWutHj0lY5nVi8dF7FF4ITBy8IJvderuw638',0.5,0.5,0.5), # #57 left crop (river and left towers), scene G S30 background
  'women_g':       ('public/img/women_1917.png',0.5,0.0,0.5), # #08 women march, Petrograd 1917 (Commons), NEW crop (top part), scene G S31 background; no caption names what it shows
+ # --- scene H (S33-S37) ---
+ 'drill_h':       ('Kalinin_Trotsky_Polish–Soviet_War',0.5,0.5,0.5), # #54 troop review 1920 (1280x1052), NEW crop (left part), scene H S33 background (mood only, no names)
+ 'haystacks_h':   ('vVHV8VcwpLzp3foMT-WuCTJDRlPxVbBa',0.5,0.5,0.5), # #78 Prokudin-Gorsky (800x685, upscaled 2.5x, dim 0.65), scene H S34 background (mood only)
+ 'moscow_h':      ('Moscow_Kremlin_in_1920s',0.5,0.5,0.5), # #56 postcard, NEW crop (towers and cathedrals), scene H S35 background (mood only)
+ 'bolshoi_h':     ('sPv1uiMWkD1Phx6crFeNZBfn1Y62_nHmRS3UT8LxVbwKbwaiOFlp-oamoBMQZKC9whac87UZJPEQDuYdptuYw6-rk3YvAKUHdZPC-pSzPxFZFsuK431WDlCz7DK8jV7tP4f6AdpmlDPD1q3btD8ttuJ3JeV6Cc7HcQkLKN_8K_mNIM_9CgTLHJHTlWM2XXrZ',0.5,0.5,0.5), # #76 Bolshoi, NEW crop (left part, quadriga), scene H S36 background; date and licence NOT verified, no claim that it was taken that day
+ 'bolshoi_h2':    ('sPv1uiMWkD1Phx6crFeNZBfn1Y62_nHmRS3UT8LxVbwKbwaiOFlp-oamoBMQZKC9whac87UZJPEQDuYdptuYw6-rk3YvAKUHdZPC-pSzPxFZFsuK431WDlCz7DK8jV7tP4f6AdpmlDPD1q3btD8ttuJ3JeV6Cc7HcQkLKN_8K_mNIM_9CgTLHJHTlWM2XXrZ',0.5,0.5,0.5), # #76 Bolshoi, second NEW crop (right part, street), scene H S37 background (mood only)
 }
 # flat poster cut-outs (scene C, S15): out name: (catalog file stem)
 POSTERS={
@@ -47,9 +53,11 @@ POSTERS={
  'post75': 'qlxKssbZhUUmqnUgFYzaQlOdVhY2VlhD2Oh8cP2w9jnuG6yZrb1GfZshANeoz27uPww9s-BVip_gkNf9fmhhkg-FQdkFNjwEfH1ctwFbYf2GUXfZBo8Nv1arf5Ikvf7zKkPRjWB9zpMitXeQWfvU1fQgbUmn26ZYw5nPfguhe80nyuuGjhDomz7UI_k8frVX', # #75 860x1003
  'post55': 'Long_live_the_labor_Red_Army_1920', # #55 529x696 (small: upscaled at most 1.2x when shown)
 }
+POSTERS['doc_cover_h']='Cover_of_the_1922_Declaration_and_Treaty_on_the_Formation_of_the_USSR' # #34 leather cover, scene H S37 flat cut-out
+POSTERS['doc_page_h']='Sovyet_Sosyalist_Cumhuriyetler_Birliği_Kuruluş_Bildirgesi_ve_Antlaşması_djvu' # #66 page 1, scene H S37 flat cut-out
 POSTERS['post65']='Soviet_Poster_1' # #65 960x1417 Arabic-script poster, scene E S23 flat cut-out
 IMG_FLAT={'lenin_1920':'public/img/lenin_portrait.png'} # #06 Lenin 1920 (Commons, public domain), scene D S19 flat cut-out
-CROPS={'kremlin_d':(0.35,0.12,1.0,0.70),'kremlin_g':(0.0,0.10,0.62,0.78),'village_g':(0.0,0.40,0.62,0.80)} # #57: right part (bell tower, cathedrals), scene D S18
+CROPS={'kremlin_d':(0.35,0.12,1.0,0.70),'kremlin_g':(0.0,0.10,0.62,0.78),'village_g':(0.0,0.40,0.62,0.80),'drill_h':(0.0,0.10,0.75,1.0),'moscow_h':(0.38,0.04,0.98,0.80),'bolshoi_h':(0.04,0.18,0.76,0.80),'bolshoi_h2':(0.50,0.10,1.0,0.72)} # #57: right part (bell tower, cathedrals), scene D S18
 # flat crop of a document (scene E, S24): out name: (catalog stem, (x0,y0,x1,y1) in source pixels, output width)
 DOC_CROPS={'treaty_top':('Declaration_and_Treaty_on_the_Creation_of_the_USSR-1922-page3',(70,95,700,180),1400)} # #37 top block: articles 22-26 (26 = free exit from the Union)
 yy,xx=np.mgrid[0:H,0:W]

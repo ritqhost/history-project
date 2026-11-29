@@ -296,6 +296,7 @@ export const ICONS: Record<string, string[]> = {
   scales: ['M18 36 H102 M18 36 L6 74 H30 Z M102 36 L90 74 H114 Z', 'M60 12 V104', 'M30 106 H90'],
   link: ['M38 30 a30 30 0 1 0 0.01 0', 'M82 30 a30 30 0 1 0 0.01 0'],
   door: ['M18 108 V12 H66 V108 Z', 'M38 60 H112 M94 42 L112 60 L94 78'],
+  pin: ['M60 112 C30 74 24 58 24 42 a36 36 0 1 1 72 0 C96 58 90 74 60 112 Z', 'M60 30 a12 12 0 1 0 0.01 0'], // map pin (scene H, S36)
   helmet: ['M20 86 Q20 28 60 28 Q100 28 100 78 L114 92 H20 Z', 'M60 28 V12', 'M44 62 H76'], // soldier helmet with peak (scene F, S27)
 };
 
