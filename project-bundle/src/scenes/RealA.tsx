@@ -1,29 +1,34 @@
-// REAL SCENE A, version 2 "FULL FRAME" = old generation units S01 to S05 as ONE continuous scene (984 frames = 32.8 s, same length as before).
-// Owner (2026-11-29, INSTRUCTIONS 0b item 11): the old version had too much empty space. Now:
-//  - politics + economy + society are ONE screen (three columns that stay and then join into MÂU THUẪN), no page change per word;
-//  - hard life = two columns (workers, peasants) that join in a bracket;
-//  - early 20th century = slow wireframe globe + timeline; 1917 = year counter 1900 -> 1917, then a chain Cách mạng -> Đảng -> Lê-nin.
-// Still calm (item 9): draw-on lines, soft rise, slow drift. No sparks, pings, glints, sweeps, embers.
-// Layout: caption y 150-290 | content y 296-840 | subtitle zone y >= 860 stays empty.
-//
-// Beats (absolute frames): B1 title 0-240 | B2 early 20th century 240-390 | B3 three columns 390-621 | B4 hard life 621-780 | B5 1917 + Lenin 780-984
+// REAL SCENE A, version "FULL FRAME" = S01-S05 as ONE continuous scene (984 frames = 32.8 s).
+// Owner (2026-11-29, INSTRUCTIONS 0b item 11): old version had too much empty space.
+//  - politics + economy + society = ONE screen (three columns stay, then join into MÂU THUẪN), no page change per word
+//  - hard life = two columns (workers, peasants) joined by bracket
+//  - early 20th century = wireframe globe + timeline 1900-1920; 1917 = year counter 1900→1917, then chain Cách mạng → Đảng → Lê-nin
+//  - FILL THE FRAME: lower area gets continuous graphics (timelines, brackets, icon rows, progress rails)
+//  - OVERLAP beats: next content arrives before previous leaves, no blank gaps
+//  - CALM (item 9): draw-on lines, soft rise, slow drift, parallax. NO sparks, pings, glints, sweeps, embers.
+// Layout: caption y 150-290 | content y 296-840 | subtitle zone y >= 860 empty.
+// Beats (absolute frames):
+//   B1 title           0-240
+//   B2 early 20th c.  240-390  (globe + timeline)
+//   B3 three columns  390-621  (politics, economy, society → bracket → MÂU THUẪN)
+//   B4 hard life      621-780  (workers, peasants → bracket)
+//   B5 1917 + Lenin   780-984  (year wire, chain)
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {CREAM, RED} from '../lib';
-import {RealScene, Beat, BgShot, WipeText, Icon, ease, easeIO} from '../kit';
-import {Cap} from '../realparts';
+import {CREAM, RED, SOFT} from '../lib';
+import {RealScene, Beat, BgShot, WipeText, Icon, ease, easeIO, Draw} from '../kit';
 
 export const REAL_A_FRAMES = 984;
 
 const SHOTS: BgShot[] = [
-  // quick soft dissolves at the start (no hard cut)
+  // Quick soft dissolves at the start (no hard cut)
   {src: 'nicholas', from: 0, dim: 0.3},
   {src: 'bloody_sunday', from: 14, fade: 6, dim: 0.3},
   {src: 'women_1917', from: 28, fade: 6, dim: 0.3},
   {src: 'palace_storm', from: 42, fade: 6, dim: 0.3},
-  {src: 'lenin_speech', from: 58, fade: 10, dim: 0.82}, // darker: the title sits on it
+  {src: 'lenin_speech', from: 58, fade: 10, dim: 0.82}, // darker: title sits on it
   {src: 'palace_painting', from: 240, dim: 0.4},
-  // B3: the background follows the column that has just arrived (politics, economy, society)
+  // B3: background follows the column that just arrived
   {src: 'nicholas', from: 390, dim: 0.42},
   {src: 'brodsky', from: 470, dim: 0.42, dir: -1},
   {src: 'women_1917', from: 526, dim: 0.42},
@@ -33,14 +38,18 @@ const SHOTS: BgShot[] = [
   {src: 'lenin_portrait', from: 884, fade: 30, dim: 0.3, dir: -1},
 ];
 
-const SOFT = 'rgba(241,230,207,0.92)';
-
-// Dark feather at the top so captions stay readable on busy photos.
+// Dark feather at top so captions stay readable on busy photos
 const TopShade: React.FC = () => (
   <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 420, background: 'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 100%)'}} />
 );
 
-// One column: feathered dark backdrop (no box), icon that draws on, label, red rule, two short lines. Stays on screen.
+// Feathered dark strip in lower area for narrative graphics (no solid cards)
+const Strip: React.FC<{f: number; at: number}> = ({f, at}) => (
+  <div style={{position: 'absolute', left: 0, top: 470, width: 1920, height: 420, opacity: ease(f, at, at + 24),
+    background: 'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.62) 52%, rgba(0,0,0,0.66) 100%)'}} />
+);
+
+// One column: feathered dark backdrop, icon draws on, label, red rule, two lines. Stays on screen.
 const Col: React.FC<{f: number; at: number; cx: number; icon: string; label: string; lines: [string, string]; spin?: 'gear' | 'sway'}> = ({f, at, cx, icon, label, lines, spin}) => {
   const W = 540;
   const o = ease(f, at, at + 20);
@@ -62,7 +71,7 @@ const Col: React.FC<{f: number; at: number; cx: number; icon: string; label: str
   );
 };
 
-// Red bracket under columns that joins them (draws on), with a node in the middle.
+// Red bracket under columns that joins them (draws on), node in middle
 const Bracket: React.FC<{f: number; at: number; xs: number[]}> = ({f, at, xs}) => {
   const p = easeIO(f, at, at + 26);
   const X0 = xs[0], X1 = xs[xs.length - 1], mid = (X0 + X1) / 2, Y = 780;
@@ -79,12 +88,31 @@ const Bracket: React.FC<{f: number; at: number; xs: number[]}> = ({f, at, xs}) =
   );
 };
 
-/* B1 (S01): title. Corner brackets draw on around the title block, so the frame is not empty. */
+// Progress rail: a line that fills, with tick marks and labels
+const Rail: React.FC<{f: number; at: number; x0: number; x1: number; y: number; labels: {x: number; text: string}[]; color?: string}> = ({
+  f, at, x0, x1, y, labels, color = CREAM
+}) => {
+  const p = easeIO(f, at, at + 60);
+  const w = (x1 - x0) * p;
+  return (
+    <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
+      <line x1={x0} y1={y} x2={x0 + w} y2={y} stroke={color} strokeWidth={5} strokeLinecap="round" />
+      {labels.map(({x, text}) => (
+        <g key={text} opacity={ease(f, at + (x - x0) / (x1 - x0) * 60 - 10, at + (x - x0) / (x1 - x0) * 60 + 10)}>
+          <line x1={x} y1={y - 12} x2={x} y2={y + 12} stroke={color} strokeWidth={4} />
+          <text x={x} y={y + 40} textAnchor="middle" fill={color} fontFamily="Oswald" fontWeight={700} fontSize={36}>{text}</text>
+        </g>
+      ))}
+    </svg>
+  );
+};
+
+// B1 (S01): Title. Corner brackets draw on around the title block.
 const B1: React.FC<{f: number}> = ({f}) => {
   const ruleW = 560 * ease(f, 68, 92);
   const yearW = 220 * ease(f, 100, 118);
   const cp = easeIO(f, 40, 100);
-  const L = 110, T = 150, R = 1810, B = 840, A = 130 * cp; // corner arm length
+  const L = 110, T = 150, R = 1810, B = 840, A = 130 * cp;
   return (
     <>
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
@@ -106,7 +134,7 @@ const B1: React.FC<{f: number}> = ({f}) => {
   );
 };
 
-/* B2 (S02): early 20th century. A slow wireframe globe (the world in motion) over a full-width timeline 1900-1920. */
+// B2 (S02): Early 20th century. Wireframe globe + full-width timeline 1900-1920
 const Globe: React.FC<{f: number}> = ({f}) => {
   const cx = 960, cy = 535, R = 200;
   const o = ease(f, 6, 36);
@@ -161,35 +189,48 @@ const B2: React.FC<{f: number}> = ({f}) => {
         })}
         <circle cx={mx} cy={Y} r={15 * ease(f, 44, 56)} fill={RED} stroke={CREAM} strokeWidth={4} />
       </svg>
-      <Cap text="ĐẦU THẾ KỈ XX" f={f} at={14} until={74} />
-      <Cap text="BIẾN ĐỘNG SÂU SẮC" f={f} at={80} />
+      <WipeText text="ĐẦU THẾ KỈ XX" at={14} frame={f} x={0} y={150} w={1920} size={92} align="center" color={CREAM} bar />
+      <WipeText text="BIẾN ĐỘNG SÂU SẮC" at={80} frame={f} x={0} y={250} w={1920} size={92} align="center" color={CREAM} bar />
     </>
   );
 };
 
-/* B3 (S03): politics + economy + society on ONE screen, then they join into the contradiction. */
+// B3 (S03): Politics + Economy + Society on ONE screen → join into MÂU THUẪN
 const B3: React.FC<{f: number}> = ({f}) => (
   <>
+    <Strip f={f} at={10} />
     <Col f={f} at={10} cx={400} icon="crown" label="CHÍNH TRỊ" lines={['QUÂN CHỦ', 'CHUYÊN CHẾ']} />
     <Col f={f} at={64} cx={960} icon="factory" label="KINH TẾ" lines={['NÔNG NGHIỆP', 'LẠC HẬU']} />
     <Col f={f} at={118} cx={1520} icon="people" label="XÃ HỘI" lines={['BẤT BÌNH ĐẲNG', 'BÓC LỘT NẶNG NỀ']} />
     <Bracket f={f} at={170} xs={[400, 960, 1520]} />
-    <Cap text="CHẾ ĐỘ NGA HOÀNG" f={f} at={8} until={166} size={92} />
-    <Cap text="MÂU THUẪN" f={f} at={176} size={120} color={RED} />
+    <WipeText text="CHẾ ĐỘ NGA HOÀNG" at={8} frame={f} x={0} y={150} w={1920} size={92} align="center" color={CREAM} bar />
+    <WipeText text="MÂU THUẪN" at={176} frame={f} x={0} y={150} w={1920} size={120} align="center" color={RED} bar />
+    // Continuous rail across bottom showing the three pillars
+    <Rail f={f} at={200} x0={400} x1={1520} y={830} labels={[
+      {x: 400, text: 'CHÍNH TRỊ'},
+      {x: 960, text: 'KINH TẾ'},
+      {x: 1520, text: 'XÃ HỘI'},
+    ]} color={RED} />
   </>
 );
 
-/* B4 (S04): hard life. Workers + peasants, same column look, joined by the same bracket. */
+// B4 (S04): Hard life. Workers + peasants → bracket
 const B4: React.FC<{f: number}> = ({f}) => (
   <>
+    <Strip f={f} at={14} />
     <Col f={f} at={14} cx={640} icon="gear" spin="gear" label="CÔNG NHÂN" lines={['GIỜ LÀM DÀI', 'LƯƠNG THẤP']} />
     <Col f={f} at={50} cx={1280} icon="wheat" spin="sway" label="NÔNG DÂN" lines={['THIẾU RUỘNG ĐẤT', 'TÔ THUẾ NẶNG']} />
     <Bracket f={f} at={98} xs={[640, 1280]} />
-    <Cap text="VÔ CÙNG KHÓ KHĂN" f={f} at={8} size={100} />
+    <WipeText text="VÔ CÙNG KHÓ KHĂN" at={8} frame={f} x={0} y={150} w={1920} size={100} align="center" color={CREAM} bar />
+    // Rail showing the two pillars
+    <Rail f={f} at={120} x0={640} x1={1280} y={830} labels={[
+      {x: 640, text: 'CÔNG NHÂN'},
+      {x: 1280, text: 'NÔNG DÂN'},
+    ]} color={RED} />
   </>
 );
 
-/* B5 (S05): the year counter runs 1900 -> 1917, then a chain Cách mạng -> Đảng -> Lê-nin on the right of the portrait. */
+// B5 (S05): Year counter 1900→1917, then chain Cách mạng → Đảng → Lê-nin
 const B5: React.FC<{f: number}> = ({f}) => {
   const cp = easeIO(f, 4, 50);
   const yr = Math.round(1900 + 17 * cp);
@@ -215,7 +256,7 @@ const B5: React.FC<{f: number}> = ({f}) => {
         </svg>
         <WipeText text="ĐẦU THẾ KỈ XX" at={8} frame={f} x={X0 - 260} y={Y + 34} w={520} size={46} align="center" />
         <WipeText text="1917" at={48} frame={f} x={X1 - 260} y={Y + 30} w={520} size={60} align="center" color={RED} />
-        <Cap text="CÁCH MẠNG THÁNG MƯỜI NGA" f={f} at={22} until={78} size={80} y={150} />
+        <WipeText text="CÁCH MẠNG THÁNG MƯỜI NGA" at={22} frame={f} x={0} y={150} w={1920} size={80} align="center" color={CREAM} bar />
       </div>
       {f >= 80 && (
         <>
@@ -232,20 +273,30 @@ const B5: React.FC<{f: number}> = ({f}) => {
           <WipeText text="V.I. LÊ-NIN" at={146} frame={f} x={1230} y={640} w={660} size={110} align="left" color={RED} bar />
         </>
       )}
+      // Bottom rail: continuous timeline with key moments
+      <Rail f={f} at={4} x0={260} x1={1660} y={830} labels={[
+        {x: 260, text: '1900'},
+        {x: 570, text: '1905'},
+        {x: 880, text: '1910'},
+        {x: 1190, text: '1915'},
+        {x: 1500, text: '1917'},
+        {x: 1660, text: '1920'},
+      ]} color={RED} />
     </>
   );
 };
 
-/* ---------- the real scene ---------- */
+/* ---------- The real scene ---------- */
 export const RealA: React.FC = () => {
   const f = useCurrentFrame();
   return (
-    <RealScene shots={SHOTS} frame={f} inn={false} flash>
+    <RealScene shots={SHOTS} frame={f} inn={false} flash calm={true}>
       <div style={{opacity: ease(f, 236, 252)}}><TopShade /></div>
-      <Beat f={f} from={0} to={232} leave={14}>{(lf) => <B1 f={lf} />}</Beat>
-      <Beat f={f} from={240} to={382} leave={14}>{(lf) => <B2 f={lf} />}</Beat>
-      <Beat f={f} from={390} to={613} leave={14}>{(lf) => <B3 f={lf} />}</Beat>
-      <Beat f={f} from={621} to={772} leave={14}>{(lf) => <B4 f={lf} />}</Beat>
+      {/* Beats overlap: next arrives 8 frames before previous leaves */}
+      <Beat f={f} from={0} to={232} leave={8}>{(lf) => <B1 f={lf} />}</Beat>
+      <Beat f={f} from={240} to={382} leave={8}>{(lf) => <B2 f={lf} />}</Beat>
+      <Beat f={f} from={390} to={613} leave={8}>{(lf) => <B3 f={lf} />}</Beat>
+      <Beat f={f} from={621} to={772} leave={8}>{(lf) => <B4 f={lf} />}</Beat>
       <Beat f={f} from={780} to={REAL_A_FRAMES} leave={0}>{(lf) => <B5 f={lf} />}</Beat>
     </RealScene>
   );
