@@ -156,9 +156,16 @@ RULE: do not caption 10 and 11 as '1922 Congress' unless user confirms
 - Checked: `npx tsc` no output; stills at frames 420, 600, 810 looked at.
 - NOT checked: playback in a real player; all other caption changes; scene B frames; voice-over sync. Output: `generated-example/partA_real_scene_S01-S05_full_v2.mp4` (984 frames, 32.8 s, 25.2 MB, rendered in 5 chunks and joined with `-c copy`). Checked: ffprobe, frame scan (differs from the old video only in frames 402-776), first/last colour, 3 mp4 frames. Details in PROGRESS.md.
 
-## Round 13 (2026-11-29) - real scene C = S12 to S15 (INSTRUCTIONS 0b item 14)
+## Round 13 (2026-11-29) - scene A round 2 (owner, Vietnamese): overlap at 11 s, dots before icons, icon effect bottom-up
+- Faults: (a) B2 second caption stacked under the first and crossed its red bar and the globe; (b) dots before graphics: zero-length round-cap lines (Bracket bar and stem, B1 corners, B5 chain line), Bracket ticks shown before the line reached them, B5 year node and chain nodes shown before their line; (c) icons and the globe ring used a dash draw-on that starts at a point.
+- Fix in `src/scenes/RealA.tsx` only: B2 caption 2 replaces caption 1 (`until={70}`, same y); `Col` shows the icon at `p = 1` inside a clip (`clipPath inset`) that opens from the bottom, with a small rise and fade (the gear rotation is on an inner div so the clip edge stays level); Globe svg is clipped from the bottom the same way; lines use butt caps and are drawn only when longer than 1 px; Bracket ticks appear when the line reaches them; B5 chain line is faster (frames 90-140) and nodes appear when the line reaches them.
+- Output: `generated-example/partA_1129_045003.mp4` (984 frames, 32.8 s, 6 chunks joined with `-c copy`). Checked: ffprobe, frame scan, first/last colour, 36 mp4 frames in 3 contact sheets. Details and NOT-checked list in PROGRESS.md.
+- Open: `src/realparts.tsx` (scene B) is not changed; check scene B for the same dot and overlap faults.
+
+## Round 14 (2026-11-29) - real scene C = S12 to S15 (INSTRUCTIONS 0b item 14)
 - New: `src/scenes/RealC.tsx` (990 frames = 33.0 s, composition `RealC`): C1 nodes converge into a shield (`hall`), C2 three aims (`guards`), C3 two icons (`crowd`), C4 three flat posters #63, #75, #55 over a new crop of #70. Shared: `RiseIcon` and `lw` option in `src/realparts.tsx`, `shield` icon in `src/kit.tsx`, poster baking in `bake_catalog.py`.
 - Video: `generated-example/partC_1129_051241.mp4` (render in 4 chunks, joined with ffmpeg concat). Checked: ffprobe 1920x1080, 30 fps, 990 frames, 33.0 s; first and last frame (211,19,27); no hard cut inside; 5 frames looked at.
 - NOT checked: playback in a real player; voice-over sync; Russian poster text; date and place of `hall`, `guards`, `crowd` (mood only).
 - Open: scene D (S16-S19), credits, subtitles, final merge.
+- Note on scene B: the open item of Round 13 (`src/realparts.tsx` not changed) is now partly answered: `IconLabel` uses the new `RiseIcon` (bottom-up reveal), so a re-render of scene B would show icons the new way. The scene B video itself is NOT re-rendered and was NOT checked for caption overlap.
 
