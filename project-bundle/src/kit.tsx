@@ -289,7 +289,7 @@ export const ICONS: Record<string, string[]> = {
   bowl: ['M12 52 H108 Q108 100 60 106 Q12 100 12 52 Z', 'M40 112 H80'],
   clash: ['M6 60 H46 M34 46 L46 60 L34 74', 'M114 60 H74 M86 46 L74 60 L86 74', 'M60 50 L60 38 M60 70 L60 82 M52 52 L44 44 M68 52 L76 44 M52 68 L44 76 M68 68 L76 76'],
   inward: inward(),
-  shield: ['M60 8 L104 24 V58 Q104 92 60 112 Q16 92 16 58 V24 Z', 'M60 36 L67 52 L84 53 L71 64 L75 80 L60 71 L45 80 L49 64 L36 53 L53 52 Z'],
+  shield: ['M60 8 L104 24 V58 Q104 92 60 112 Q16 92 16 58 V24 Z'], // emblem inside = EMBLEMS.shield
   // scene E icons (120 x 120 box). A circle = 'M cx cy-r a r r 0 1 0 0.01 0'.
   book: ['M60 30 Q38 16 10 24 V92 Q38 84 60 100 Q82 84 110 92 V24 Q82 16 60 30 Z', 'M60 30 V100'],
   heart: ['M60 106 C14 72 10 34 36 26 C50 22 58 32 60 40 C62 32 70 22 84 26 C110 34 106 72 60 106 Z'],
@@ -298,13 +298,29 @@ export const ICONS: Record<string, string[]> = {
   door: ['M18 108 V12 H66 V108 Z', 'M38 60 H112 M94 42 L112 60 L94 78'],
 };
 
-export const Icon: React.FC<{name: string; p: number; size?: number; color?: string; fill?: string}> = ({name, p, size = 150, color = CREAM, fill = RED}) => (
-  <svg width={size} height={size} viewBox="0 0 120 120" fill="none" overflow="visible">
-    {ICONS[name].map((d, i) => (
-      <Draw key={i} d={d} p={p} color={color} width={5} fill={i === 0 ? fill : undefined} />
-    ))}
-  </svg>
-);
+// image drawn inside an icon, in the 120 x 120 icon box (owner's hammer and sickle, INSTRUCTIONS 0b item 20)
+const EMBLEMS: Record<string, {src: string; x: number; y: number; w: number; h: number}> = {
+  shield: {src: 'img/hammer_sickle.webp', x: 32, y: 26, w: 56, h: 57.1},
+};
+
+export const Icon: React.FC<{name: string; p: number; size?: number; color?: string; fill?: string}> = ({name, p, size = 150, color = CREAM, fill = RED}) => {
+  const e = EMBLEMS[name];
+  const u = size / 120;
+  const svg = (
+    <svg width={size} height={size} viewBox="0 0 120 120" fill="none" overflow="visible">
+      {ICONS[name].map((d, i) => (
+        <Draw key={i} d={d} p={p} color={color} width={5} fill={i === 0 ? fill : undefined} />
+      ))}
+    </svg>
+  );
+  if (!e) return svg;
+  return (
+    <div style={{position: 'relative', width: size, height: size}}>
+      <div style={{position: 'absolute', inset: 0}}>{svg}</div>
+      <Img src={staticFile(e.src)} style={{position: 'absolute', left: e.x * u, top: e.y * u, width: e.w * u, height: e.h * u, opacity: ease(p, 0.6, 1, (t) => t)}} />
+    </div>
+  );
+};
 
 /* ------------------------------ Real scenes (30-45 s) ------------------------------ */
 // A real scene = ONE continuous picture. Real photos dissolve into each other behind the content (no cuts),

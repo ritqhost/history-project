@@ -193,3 +193,6 @@ RULE: do not caption 10 and 11 as '1922 Congress' unless user confirms
 - INSTRUCTIONS.md: item 19, section 6 (scene cards S25-S52, new times, subtitle frames), section 7 (open A-E problems).
 - Type check `npx tsc --noEmit`: exit 0 (before the doc edits). No code change, no render. Pushed after owner OK.
 - Option B: scenes.json durations and cues.json (S25-S51) updated from the plan. cues.json still has no entries for S12-S24. Draft files in subtitles/ not rebuilt.
+
+## Round 19 (2026-11-29) - shield icon emblem
+- Hammer-and-sickle webp inside the shield icon (INSTRUCTIONS item 20). tsc OK, 4 stills checked. No video render, not pushed.

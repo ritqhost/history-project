@@ -3,3 +3,7 @@ project-bundle/node_modules/
 project-bundle/out/
 project-bundle/render_*.log
 project-bundle/queue_done.log
+
+# joined full video made by render_examples.mjs (can be over 100 MB)
+generated-example/full_*.mp4
+generated-example/list_*.txt
