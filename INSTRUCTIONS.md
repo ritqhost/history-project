@@ -40,6 +40,8 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 
 14. **Real scene C = S12 to S15 (owner, 2026-11-29: "yes PART 2").** After scene B, the owner confirms: build real scene C from generation units S12 to S15 (Part 2 of the script: reasons for the union, 33.0 s = 990 frames). Same rules as A and B (item 9: YouTube look, calm, narrative graphics on a feathered gradient, no sparks, pings, glints, sweeps or embers). S16 to S18 go to a later scene D with S19. Start of scene C = light-leak Transition in (scene B ends in full red). Posters (S15) are shown as flat, red-graded cut-outs that slide in; no frames with borders.
 
+15. **Scene A fault, round 3 (owner, 2026-11-29, in Vietnamese): the third branch mark is missing at 19 s.** At 19 s of scene A (beat B3, frame about 570) the red dot appears and 3 branches grow up from the bracket (CHÍNH TRỊ, KINH TẾ, XÃ HỘI). One mark is missing at XÃ HỘI. Rule: every column in a `Bracket` must get its own tick mark, **including the last one**. A tick may not depend on a line length that the line never reaches. After any change to `Bracket`, look at a still of the full bracket (all ticks, then the red node) in B3 and in B4, and check the end frame of each bracket, not only the middle of the draw-on.
+
 ## 1. What a "scene" is (owner)
 - The numbers S01 ... S52 are **generation units**. They exist only so each piece is easier to write and render.
 - They are **not** real scenes and they are **not** cuts in the final video.

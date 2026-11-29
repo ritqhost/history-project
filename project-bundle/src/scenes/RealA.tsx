@@ -79,15 +79,21 @@ const Bracket: React.FC<{f: number; at: number; xs: number[]}> = ({f, at, xs}) =
   const p = easeIO(f, at, at + 26);
   const X0 = xs[0], X1 = xs[xs.length - 1], mid = (X0 + X1) / 2, Y = 780;
   const len = X1 - X0;
-  const w = len * p;
+  // wv runs 24 px past the line end, so the LAST tick also grows to full height (round 3, INSTRUCTIONS item 15).
+  // Before: tick height used w (max = len), so the tick at X1 got t = 0 and never showed.
+  // lead: the line runs 16 px before the first tick shows, so no tiny block looks like a dot at the start (item 13).
+  const lead = 16;
+  const wv = (len + 24 + lead) * p;
+  const w = Math.min(len, wv);
   const node = ease(f, at + 22, at + 36);
   return (
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
       {xs.map((x) => {
-        const t = Math.min(1, Math.max(0, (w - (x - X0)) / 24));
-        return t > 0.15 ? <line key={x} x1={x} y1={Y - 26 * t} x2={x} y2={Y} stroke={RED} strokeWidth={8} strokeLinecap="butt" /> : null;
+        const t = Math.min(1, Math.max(0, (wv - lead - (x - X0)) / 24));
+        return w > 1 && t > 0.15 ? <line key={x} x1={x} y1={Y - 26 * t} x2={x} y2={Y} stroke={RED} strokeWidth={8} strokeLinecap="butt" /> : null;
       })}
-      {w > 1 && <line x1={X0} y1={Y} x2={X0 + w} y2={Y} stroke={RED} strokeWidth={8} strokeLinecap="butt" />}
+      {/* line is 4 px longer at each end (half a tick width): clean corners, no notch */}
+      {w > 1 && <line x1={X0 - 4} y1={Y} x2={X0 + w + 4 * (w / len)} y2={Y} stroke={RED} strokeWidth={8} strokeLinecap="butt" />}
       {node > 0.05 && <line x1={mid} y1={Y} x2={mid} y2={Y + 30 * node} stroke={RED} strokeWidth={8} strokeLinecap="butt" />}
       {node > 0.3 && <circle cx={mid} cy={Y + 34} r={13 * node} fill={RED} stroke={CREAM} strokeWidth={3} />}
     </svg>
