@@ -36,6 +36,8 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
    - Videos that are already in the repo keep their names (do not rename them). If a big video is split (section 3), the parts keep the same time: `partA_1129_041530_part01.mp4`, `partA_1129_041530_part02.mp4`, ...
    - This rule replaces the older example names in section 5 for new videos.
 
+13. **Scene A faults, round 2 (owner, 2026-11-29, in Vietnamese):** (a) at 11 s two captions overlap (text on text): fix it, and check every caption change in every real scene for the same fault; (b) in the parts that have icons, **small dots appear before the graphic**: no dot, tick or cap may show before its graphic starts; (c) the icon effect must **run from the bottom up** (a reveal that rises from the bottom of the icon), **not start from dots** (not a stroke draw-on that starts at a point). Rules: never draw a zero-length line with a round cap (it shows as a dot): do not render a line or path until its length is above 1 px; never show a node or circle before its line starts; icons reveal bottom to top with a clip, a small rise and a fade, not with a dash draw-on.
+
 ## 1. What a "scene" is (owner)
 - The numbers S01 ... S52 are **generation units**. They exist only so each piece is easier to write and render.
 - They are **not** real scenes and they are **not** cuts in the final video.
