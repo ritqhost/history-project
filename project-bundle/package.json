@@ -34,7 +34,8 @@
     "build": "remotion bundle",
     "render:examples": "node render_examples.mjs",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "final": "node make_final.mjs"
   },
   "allowScripts": {
     "esbuild": false

@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Make the subtitle cues for the final video (INSTRUCTIONS 0b item 32).
+
+Output (all in project-bundle/):
+  subtitle_cues.json            list of {"start": frame, "end": frame, "text": "line1\\nline2"}  (absolute frames, 30 fps)
+  subtitles/subtitles_FINAL.srt
+  subtitles/subtitles_FINAL.ass
+
+Sources:
+  - Scenes A to E (S02 to S24): scenes.json (unit length) + cues.json (cue text).
+    Timing = same rule as make_subs.py: the cues of a unit share the window
+    [unit start + 0.35 s, unit end - 0.25 s], in proportion to their characters.
+    Units without text in cues.json are split at a comma near the middle if longer than 80 characters.
+  - Scenes F to L (S25 to S51): the exact frame cues in INSTRUCTIONS.md section 6
+    (frames are counted from the start of the real scene).
+  - S01 (title) and S52 (credits) have no subtitles.
+
+Run:  python3 gen_cues.py
+"""
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FPS = 30
+
+# Real scene lengths in frames (same numbers as REAL_<X>_FRAMES in src/scenes/Real<X>.tsx).
+SCENE_FRAMES = {
+    'A': 984, 'B': 1206, 'C': 990, 'D': 945, 'E': 1272, 'F': 1260,
+    'G': 972, 'H': 1119, 'I': 1131, 'J': 1101, 'K': 1071, 'L': 1098,
+}
+ORDER = list(SCENE_FRAMES)
+SCENE_START = {}
+_t = 0
+for _L in ORDER:
+    SCENE_START[_L] = _t
+    _t += SCENE_FRAMES[_L]
+TOTAL_FRAMES = _t
+
+STOPW = {'của', 'và', 'là', 'các', 'những', 'một', 'trong', 'với', 'để', 'chưa', 'đã', 'được', 'có', 'về', 'cho',
+         'tại', 'bị', 'sự', 'việc', 'như', 'thuộc', 'khi', 'nhưng', 'mà', 'nội', 'thắng', 'đặc', 'tình', 'nước',
+         'tiếp', 'thế'}
+
+
+def wrap2(c, maxw=42):
+    """Break one cue into two balanced lines when it is long (same idea as make_subs.py)."""
+    if len(c) <= maxw:
+        return c
+    w = c.split(' ')
+    best = None
+    for i in range(2, len(w) - 1):
+        a = ' '.join(w[:i])
+        b = ' '.join(w[i:])
+        if w[i - 1].lower().strip(',.') in STOPW:
+            continue
+        sc = abs(len(a) - len(b))
+        if best is None or sc < best[0]:
+            best = (sc, a, b)
+    if best is None:
+        return c
+    return best[1] + '\n' + best[2]
+
+
+def cue_text(raw):
+    """' / ' in the plan is a manual line break."""
+    if ' / ' in raw:
+        return raw.replace(' / ', '\n')
+    return wrap2(raw)
+
+
+def split_long(txt):
+    """Same split as make_subs.py for a unit without cues and with more than 80 characters."""
+    if len(txt) <= 80:
+        return [txt]
+    mid = len(txt) // 2
+    best = None
+    for i, ch in enumerate(txt):
+        if ch == ',' and abs(i - mid) < len(txt) * 0.25:
+            if best is None or abs(i - mid) < abs(best - mid):
+                best = i
+    if best is None:
+        best = txt.rfind(' ', 0, mid)
+        while best > 10 and txt[:best].split(' ')[-1].lower().strip(',.') in STOPW:
+            best = txt.rfind(' ', 0, best)
+    return [txt[:best + 1].strip(), txt[best + 1:].strip()]
+
+
+def cues_a_to_e():
+    scenes = json.load(open(os.path.join(HERE, 'scenes.json'), encoding='utf-8'))
+    cues = json.load(open(os.path.join(HERE, 'cues.json'), encoding='utf-8'))
+    out = []
+    t0 = 8.0  # S01 (title) is 8.0 s
+    limit = SCENE_START['F'] / FPS
+    for s in scenes:
+        if t0 >= limit - 1e-6:
+            break
+        parts = cues.get(s['id']) or split_long(s['text'])
+        a = t0 + 0.35
+        b = t0 + s['dur'] - 0.25
+        total = sum(len(p.replace(' / ', ' ')) for p in parts)
+        cur = a
+        for p in parts:
+            d = (b - a) * len(p.replace(' / ', ' ')) / total
+            out.append({'start': round(cur * FPS), 'end': round((cur + d) * FPS), 'text': cue_text(p), 'unit': s['id']})
+            cur += d
+        t0 += s['dur']
+    return out
+
+
+def cues_f_to_l():
+    md = open(os.path.join(HERE, '..', 'INSTRUCTIONS.md'), encoding='utf-8').read()
+    start = md.index('## 6. Plan for real scenes F to L')
+    end = md.index('### Sources for the fact cards')
+    sec = md[start:end]
+    out = []
+    letter = None
+    unit = None
+    for line in sec.splitlines():
+        m = re.match(r'### Real scene ([A-L]) =', line)
+        if m:
+            letter = m.group(1)
+            continue
+        m = re.match(r'#### (S\d+) \|', line)
+        if m:
+            unit = m.group(1)
+            continue
+        m = re.match(r'\s+- (\d+)-(\d+): (.+)$', line)
+        if m and letter and unit:
+            f0, f1, txt = int(m.group(1)), int(m.group(2)), m.group(3).strip()
+            base = SCENE_START[letter]
+            out.append({'start': base + f0, 'end': base + f1, 'text': cue_text(txt), 'unit': unit})
+    return out
+
+
+def srt_time(f):
+    ms = round(f * 1000 / FPS)
+    h, ms = divmod(ms, 3600000)
+    m, ms = divmod(ms, 60000)
+    s, ms = divmod(ms, 1000)
+    return f'{h:02d}:{m:02d}:{s:02d},{ms:03d}'
+
+
+def ass_time(f):
+    cs = round(f * 100 / FPS)
+    h, cs = divmod(cs, 360000)
+    m, cs = divmod(cs, 6000)
+    s, cs = divmod(cs, 100)
+    return f'{h}:{m:02d}:{s:02d}.{cs:02d}'
+
+
+ASS_HEADER = (
+    '[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\nWrapStyle: 2\n\n'
+    '[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,'
+    'Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n'
+    'Style: Default,Be Vietnam Pro,58,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,1,2,120,120,64,1\n\n'
+    '[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n'
+)
+
+
+def main():
+    cues = cues_a_to_e() + cues_f_to_l()
+    cues.sort(key=lambda c: c['start'])
+    problems = []
+    for i, c in enumerate(cues):
+        if c['end'] <= c['start']:
+            problems.append(f"cue {i} ({c['unit']}) has no length: {c['start']}-{c['end']}")
+        if i and c['start'] < cues[i - 1]['end'] - 1:
+            problems.append(f"cue {i} ({c['unit']}) starts at {c['start']} before the cue before it ends at {cues[i - 1]['end']}")
+        if c['end'] > TOTAL_FRAMES:
+            problems.append(f"cue {i} ({c['unit']}) ends after the video ({TOTAL_FRAMES})")
+    for p in problems:
+        print('PROBLEM:', p)
+
+    json.dump([{k: c[k] for k in ('start', 'end', 'text')} for c in cues],
+              open(os.path.join(HERE, 'subtitle_cues.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    os.makedirs(os.path.join(HERE, 'subtitles'), exist_ok=True)
+    with open(os.path.join(HERE, 'subtitles', 'subtitles_FINAL.srt'), 'w', encoding='utf-8') as f:
+        for n, c in enumerate(cues, 1):
+            f.write(f"{n}\n{srt_time(c['start'])} --> {srt_time(c['end'])}\n{c['text']}\n\n")
+    with open(os.path.join(HERE, 'subtitles', 'subtitles_FINAL.ass'), 'w', encoding='utf-8') as f:
+        f.write(ASS_HEADER)
+        for c in cues:
+            f.write(f"Dialogue: 0,{ass_time(c['start'])},{ass_time(c['end'])},Default,,0,0,0,,{c['text'].replace(chr(10), chr(92) + 'N')}\n")
+
+    # reading speed report (characters per second, without line breaks)
+    worst = []
+    for c in cues:
+        chars = len(c['text'].replace('\n', ' '))
+        sec = (c['end'] - c['start']) / FPS
+        worst.append((chars / sec, c['start'], c['text'].replace('\n', ' ')))
+    worst.sort(reverse=True)
+    print(f'cues: {len(cues)} | video: {TOTAL_FRAMES} frames = {TOTAL_FRAMES / FPS:.1f} s | last cue ends at {cues[-1]["end"]}')
+    print('fastest cues (chars/s):')
+    for cps, st, txt in worst[:5]:
+        print(f'  {cps:4.1f}  frame {st}  {txt[:50]}')
+    return 1 if problems else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
