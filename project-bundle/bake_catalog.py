@@ -6,6 +6,12 @@ W,H=2000,1160
 norm=lambda s: re.sub(r'[\W_]+','',unicodedata.normalize('NFC',s)).lower()
 CAT='catalog'
 FILES={norm(os.path.splitext(f)[0]):f for f in os.listdir(CAT) if f.lower().endswith(('.jpg','.jpeg','.png','.webp'))}
+def find(stem):
+    k=norm(stem)
+    if k in FILES: return FILES[k]
+    c=[v for kk,v in FILES.items() if kk.startswith(k)]
+    assert len(c)==1,(stem,len(c))
+    return c[0]
 # out name: (catalog file stem, focus_x, focus_y, tint)   (catalog number in comment)
 CFG={
  'smolny':        ('Front_view_of_Smolny,_decorated_for_the_IInd_Congress_of_the_IIIrd_International,_Petrograd_(July_1920)_(14334093671)',0.5,0.45,0.5), # #44
@@ -20,6 +26,11 @@ CFG={
  'bolshoi':       ('sPv1uiMWkD1Phx6crFeNZBfn1Y62_nHmRS3UT8LxVbwKbwaiOFlp-oamoBMQZKC9whac87UZJPEQDuYdptuYw6-rk3YvAKUHdZPC-pSzPxFZFsuK431WDlCz7DK8jV7tP4f6AdpmlDPD1q3btD8ttuJ3JeV6Cc7HcQkLKN_8K_mNIM_9CgTLHJHTlWM2XXrZ',0.5,0.45,0.5), # #76 scene D S17 background (mood only, no caption names it)
  'kremlin_d':     ('MwuHEss5ZEQjcBIw5n9xW9a4okWX1ZS3V_jxCQAPLwYJsLHmKBzpcOgOTH0jz0quBVa3PcXnB0U5vEVy5RMi3xJPSS9FbRWOALgl77_iIVptDxnHTbKk5WLssl5RdzDvOji1WM_W-EutEeFXj2V3xfCtkiadkWutHj0lY5nVi8dF7FF4ITBy8IJvderuw638',0.5,0.05,0.5), # #57 new crop (top, skyline) scene D S18 background
  'treaty':        ('Sovyet_Sosyalist_Cumhuriyetler_Birliği_Kuruluş_Bildirgesi_ve_Antlaşması_djvu',0.5,0.10,0.5), # #66 treaty page 1, scene D S19 background (dim 0.7, no claim)
+ 'brodsky_e':     ('public/img/brodsky.png',0.5,0.30,0.5), # #05 painting (Brodsky), scene E S20 full-screen background (new crop; it is a painting, no caption calls it a photo)
+ 'poster_may':    ('1-е_мая_(плакат,_1921)',0.5,0.10,0.5), # #03 poster 1 May 1921, scene E S21 background (top part: flag and marchers)
+ 'prok_girls':    ('75r_zYiTbC_3AgaNVPGbSf5c',0.5,0.60,0.5), # #27 Prokudin-Gorsky 1909-1915, scene E S22 background (mood only, no claim)
+ 'smolny_gate':   ('Front_door_of_Smolny_Institute',0.5,0.50,0.5), # #43 July 1920, scene E S23 background (mood only, no claim)
+ 'moscow_card':   ('Moscow_Kremlin_in_1920s',0.5,0.50,0.5), # #56 postcard 1136x816 (upscaled 1.76x, dimmed), scene E S24 background (mood only)
 }
 # flat poster cut-outs (scene C, S15): out name: (catalog file stem)
 POSTERS={
@@ -27,14 +38,18 @@ POSTERS={
  'post75': 'qlxKssbZhUUmqnUgFYzaQlOdVhY2VlhD2Oh8cP2w9jnuG6yZrb1GfZshANeoz27uPww9s-BVip_gkNf9fmhhkg-FQdkFNjwEfH1ctwFbYf2GUXfZBo8Nv1arf5Ikvf7zKkPRjWB9zpMitXeQWfvU1fQgbUmn26ZYw5nPfguhe80nyuuGjhDomz7UI_k8frVX', # #75 860x1003
  'post55': 'Long_live_the_labor_Red_Army_1920', # #55 529x696 (small: upscaled at most 1.2x when shown)
 }
+POSTERS['post65']='Soviet_Poster_1' # #65 960x1417 Arabic-script poster, scene E S23 flat cut-out
 IMG_FLAT={'lenin_1920':'public/img/lenin_portrait.png'} # #06 Lenin 1920 (Commons, public domain), scene D S19 flat cut-out
 CROPS={'kremlin_d':(0.35,0.12,1.0,0.70)} # #57: right part (bell tower, cathedrals), scene D S18
+# flat crop of a document (scene E, S24): out name: (catalog stem, (x0,y0,x1,y1) in source pixels, output width)
+DOC_CROPS={'treaty_top':('Declaration_and_Treaty_on_the_Creation_of_the_USSR-1922-page3',(70,95,700,180),1400)} # #37 top block: articles 22-26 (26 = free exit from the Union)
 yy,xx=np.mgrid[0:H,0:W]
 r=np.sqrt(((xx-W/2)/(W/2))**2+((yy-H*0.45)/(H/2))**2)/1.35
 t=np.clip((r-0.45)/0.55,0,1); vig=1-0.78*(t*t*(3-2*t))
 def bake(name,stem,fx,fy,tint):
-    f=FILES[norm(stem)]
-    im=Image.open(os.path.join(CAT,f)).convert('RGB')
+    f=stem if stem.startswith('public/') else find(stem)
+    src=f if stem.startswith('public/') else os.path.join(CAT,f)
+    im=Image.open(src).convert('RGB')
     if name in CROPS:
         b=CROPS[name]; im=im.crop((int(b[0]*im.width),int(b[1]*im.height),int(b[2]*im.width),int(b[3]*im.height)))
     s=max(W/im.width,H/im.height); nw,nh=int(im.width*s+1),int(im.height*s+1)
@@ -46,12 +61,12 @@ def bake(name,stem,fx,fy,tint):
     red=np.array([212,21,29],np.float32)/255
     out=np.stack([a*(1-tint+tint*red[i]) for i in range(3)],-1)*vig[...,None]
     Image.fromarray((out*255).clip(0,255).astype('uint8')).save(f'public/photo/{name}.jpg',quality=93)
-    print('baked',name,'<-',f[:50],f'({Image.open(os.path.join(CAT,f)).size[0]}px wide)')
+    print('baked',name,'<-',f[:50],f'({Image.open(src).size[0]}px wide)')
 def bake_free(name,stem,H2=1000,tint=0.5):
     if stem.startswith('public/'):
         f=stem; im=Image.open(stem).convert('RGB')
     else:
-        f=FILES[norm(stem)]; im=Image.open(os.path.join(CAT,f)).convert('RGB')
+        f=find(stem); im=Image.open(os.path.join(CAT,f)).convert('RGB')
     osz=im.size; w2=int(round(im.width*H2/im.height)); im=im.resize((w2,H2),Image.LANCZOS)
     g=ImageOps.autocontrast(im.convert('L'),cutoff=1)
     g=ImageEnhance.Contrast(g).enhance(1.15); g=ImageEnhance.Brightness(g).enhance(0.95)
@@ -60,6 +75,15 @@ def bake_free(name,stem,H2=1000,tint=0.5):
     out=np.stack([a*(1-tint+tint*red[i]) for i in range(3)],-1)
     Image.fromarray((out*255).clip(0,255).astype('uint8')).save(f'public/photo/{name}.jpg',quality=93)
     print('baked flat',name,'<-',f[:40],f'({osz}) -> {w2}x{H2}')
+def bake_doc(name,stem,box,W2,tint=0.5):
+    f=find(stem); im=Image.open(os.path.join(CAT,f)).convert('RGB').crop(box)
+    h2=int(round(im.height*W2/im.width)); im=im.resize((W2,h2),Image.LANCZOS)
+    g=ImageOps.autocontrast(im.convert('L'),cutoff=1); g=ImageEnhance.Contrast(g).enhance(1.1)
+    a=np.asarray(g).astype(np.float32)/255
+    red=np.array([212,21,29],np.float32)/255
+    out=np.stack([a*(1-tint+tint*red[i]) for i in range(3)],-1)
+    Image.fromarray((out*255).clip(0,255).astype('uint8')).save(f'public/photo/{name}.jpg',quality=93)
+    print('baked doc',name,'<-',f[:40],box,f'-> {W2}x{h2}')
 if __name__=='__main__':
     import sys
     only=sys.argv[1:]
@@ -67,3 +91,5 @@ if __name__=='__main__':
         if not only or n in only: bake(n,stem,fx,fy,tint)
     for n,stem in {**POSTERS,**IMG_FLAT}.items():
         if not only or n in only: bake_free(n,stem)
+    for n,(stem,box,W2) in DOC_CROPS.items():
+        if not only or n in only: bake_doc(n,stem,box,W2)

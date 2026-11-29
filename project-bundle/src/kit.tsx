@@ -290,6 +290,12 @@ export const ICONS: Record<string, string[]> = {
   clash: ['M6 60 H46 M34 46 L46 60 L34 74', 'M114 60 H74 M86 46 L74 60 L86 74', 'M60 50 L60 38 M60 70 L60 82 M52 52 L44 44 M68 52 L76 44 M52 68 L44 76 M68 68 L76 76'],
   inward: inward(),
   shield: ['M60 8 L104 24 V58 Q104 92 60 112 Q16 92 16 58 V24 Z', 'M60 36 L67 52 L84 53 L71 64 L75 80 L60 71 L45 80 L49 64 L36 53 L53 52 Z'],
+  // scene E icons (120 x 120 box). A circle = 'M cx cy-r a r r 0 1 0 0.01 0'.
+  book: ['M60 30 Q38 16 10 24 V92 Q38 84 60 100 Q82 84 110 92 V24 Q82 16 60 30 Z', 'M60 30 V100'],
+  heart: ['M60 106 C14 72 10 34 36 26 C50 22 58 32 60 40 C62 32 70 22 84 26 C110 34 106 72 60 106 Z'],
+  scales: ['M18 36 H102 M18 36 L6 74 H30 Z M102 36 L90 74 H114 Z', 'M60 12 V104', 'M30 106 H90'],
+  link: ['M38 30 a30 30 0 1 0 0.01 0', 'M82 30 a30 30 0 1 0 0.01 0'],
+  door: ['M18 108 V12 H66 V108 Z', 'M38 60 H112 M94 42 L112 60 L94 78'],
 };
 
 export const Icon: React.FC<{name: string; p: number; size?: number; color?: string; fill?: string}> = ({name, p, size = 150, color = CREAM, fill = RED}) => (
