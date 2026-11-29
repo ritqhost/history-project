@@ -3,9 +3,10 @@
 Claude: read this file at the start of every session (see INSTRUCTIONS.md, section 0).
 Update it while you work, not only at the end. Do not claim work that was not done.
 
-Last update: 2026-11-29 (scene A: YouTube look + narrative graphics, code pushed, render running)
+Last update: 2026-11-29 (new session: owner added full-size images to catalog; scene B started)
 
 ## Now (current task)
+- **2026-11-29 new chat: owner said "clone and continue, I just added images to project-bundle/catalog/".** Task = real scene B (S06-S11), now planned with the new full-size catalog images (INSTRUCTIONS 0b item 10). Steps: (1) INSTRUCTIONS + PROGRESS updated [done]; (2) bake chosen catalog images to `public/photo/`; (3) write `src/scenes/RealB.tsx`, register `RealB` in `Root.tsx`; (4) `tsc` + stills; (5) commit code, render, check, commit video. No GitHub token in this chat: commits stay local until the owner gives a token.
 - See "Now: owner request, less VFX in real scene A" below first. Then scene B.
 - Task A (real scene A = S01-S05, 32.8 s): **finished and pushed**. Video: `generated-example/partA_real_scene_S01-S05.mp4`.
 - Next task: **real scene B** = S06 to S11 (about 40 s): Soviet power, civil war, ruined economy, republics map, need for union. Start it in a **new chat** (INSTRUCTIONS: one task per chat). Scene B must start with the light-leak Transition in (scene A ends in full red).
