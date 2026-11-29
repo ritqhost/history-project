@@ -60,6 +60,8 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 
 24. **Fix section 7 problems 1 and 2 (owner, 2026-11-29: answer "B").** (1) Scene A: `palace_storm` (#11) is replaced where it sits next to a date (B5, 1917) and in the opening flashes, by photos that carry no date claim (`guards` #12, `crowd`). (2) Scene B map (B5, B6): lit areas follow an APPROXIMATE 1922 shape, made with clip paths from lon/lat lines: Ukraine only east of the 1921 Riga line (about 27 degrees E) and without Crimea; Crimea lit with Russia (RSFSR); Belarus east of about 27 degrees E; Kazakhstan, Uzbekistan, Turkmenistan, Kyrgyzstan and Tajikistan lit with Russia; Kaliningrad not lit. The note on the map says "approximate 1922 borders". Dark countries keep modern borders. This is a rough map, not an exact historical one. Videos B and A need a new render by the owner (item 22).
 
+25. **Keep only the newest video per scene (owner, 2026-11-29: "delete every old videos, only keep the newest one so the repo doesn't require long to download").** In `generated-example/` keep ONE video per real scene (the newest `part<LETTER>_<MMDD>_<HHMMSS>.mp4`) plus the owner's reference `first11scene.mp4`. When a new video of a scene is pushed, delete the older video of that scene in the same commit. This replaces the rule "each push gets a new name, no old video is overwritten" in item 12 only as far as old files are removed. Old files stay in git history; use `git clone --depth 1` for a fast download.
+
 ## 1. What a "scene" is (owner)
 - The numbers S01 ... S52 are **generation units**. They exist only so each piece is easier to write and render.
 - They are **not** real scenes and they are **not** cuts in the final video.
