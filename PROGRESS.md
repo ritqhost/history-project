@@ -45,6 +45,7 @@ Last update: 2026-11-29
 - Token: owner gave a GitHub token in chat. Use only for push. Never save it. Owner must delete it after the session.
 
 ## Log (newest first)
+- 2026-11-29 Owner rule added (INSTRUCTIONS 0b, item 5): push the code BEFORE running it, so the owner can run and test it; then run; then push the finished product. RealA code was already on GitHub (commit 00225e7) while the render runs.
 - 2026-11-29 Owner rules added to INSTRUCTIONS.md section 0b: (1) write every owner prompt into INSTRUCTIONS.md at once, (2) push every generated file at once, all folders, (3) push every change and progress at once. Pushed code, notes and docs while RealA renders.
 - 2026-11-29 RealA code written (`src/scenes/RealA.tsx`, `kit.tsx` PhotoBg/Beat/RealScene, `CardsContent`). 9 stills checked and fixed: ghost text at beat changes, red text hard to read, V.I./LE-NIN touching, Beat crash with zero-length range. Full render started (about 12 min).
 - 2026-11-29 Task C finished. Setup works on this machine (1 CPU core, Node 22). PROGRESS.md added.
