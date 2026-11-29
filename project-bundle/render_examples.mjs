@@ -2,6 +2,7 @@
 //   node render_examples.mjs            -> all scenes A-E + one joined video
 //   node render_examples.mjs C D E      -> only these scenes (+ joined video of them)
 // Test options (environment): FRAMES=0-29  OUTDIR=some/folder  BROWSER=/path/to/chrome  GL=swangle
+// Speed options (environment): CONCURRENCY=75% (default)  HWACCEL=if-possible (default) or disable  BITRATE=12M
 import {spawnSync} from 'node:child_process';
 import {mkdirSync, writeFileSync, rmSync, statSync, existsSync} from 'node:fs';
 import {dirname, resolve, join} from 'node:path';
@@ -34,23 +35,45 @@ if (!existsSync(join(here, 'node_modules', '.bin', 'remotion'))) {
 }
 
 const q = (s) => `"${s}"`;
-const run = (args) => {
+const run = (args, soft = false) => {
   const r = spawnSync(['npx', 'remotion', ...args].join(' '), {cwd: here, stdio: 'inherit', shell: true});
-  if (r.status !== 0) {
+  if (r.status !== 0 && !soft) {
     console.error('FAILED. See the error above.');
     process.exit(r.status || 1);
   }
+  return r.status;
 };
+
+// Speed settings for the owner's laptop: Intel i5-12450HX (8 cores, 12 threads) + RTX 3050 Ti.
+// - CONCURRENCY: browser tabs that draw frames in parallel. 75% of the 12 threads = 9 tabs
+//   (the encoder and the OS need some CPU too). Change it: CONCURRENCY=12 or CONCURRENCY=6.
+// - HWACCEL: encode with the GPU (NVENC on the RTX 3050 Ti, Remotion 4.0.484 or newer).
+//   "if-possible" uses the GPU when it can and falls back to the CPU encoder. HWACCEL=disable turns it off
+//   (then the quality mode --crf=20 is used). The GPU path needs a bitrate instead of crf: BITRATE=12M (default).
+// - GL is not set: this project uses no WebGL (only SVG, CSS and photos), so the GPU does not
+//   speed up the drawing of frames. Leave it off unless a render shows a GPU error.
+const CONCURRENCY = process.env.CONCURRENCY || '75%';
+const HWACCEL = process.env.HWACCEL || 'if-possible';
+const BITRATE = process.env.BITRATE || '12M'; // used with the GPU encoder only (the CPU path uses --crf=20)
 
 const files = [];
 for (const L of parts) {
   const file = join(out, `part${L}_${stamp}.mp4`);
-  const args = ['render', 'src/index.ts', `Real${L}`, q(file), '--crf=20', '--jpeg-quality=92'];
+  const args = ['render', 'src/index.ts', `Real${L}`, q(file), '--jpeg-quality=92', `--concurrency=${CONCURRENCY}`];
   if (process.env.FRAMES) args.push(`--frames=${process.env.FRAMES}`);
   if (process.env.BROWSER) args.push(`--browser-executable=${q(process.env.BROWSER)}`);
   if (process.env.GL) args.push(`--gl=${process.env.GL}`);
   console.log(`\n=== Real${L} ===`);
-  run(args);
+  if (HWACCEL !== 'disable') {
+    // Remotion switches GPU encoding off when --crf is set, so the GPU path uses a fixed bitrate.
+    const st = run([...args, `--video-bitrate=${BITRATE}`, `--hardware-acceleration=${HWACCEL}`], true);
+    if (st !== 0) {
+      console.log(`\nGPU encoding failed (see above). Trying again with the CPU encoder...\n`);
+      run([...args, '--crf=20']);
+    }
+  } else {
+    run([...args, '--crf=20']);
+  }
   files.push(file);
 }
 
