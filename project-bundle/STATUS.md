@@ -196,3 +196,8 @@ RULE: do not caption 10 and 11 as '1922 Congress' unless user confirms
 
 ## Round 19 (2026-11-29) - shield icon emblem
 - Hammer-and-sickle webp inside the shield icon (INSTRUCTIONS item 20). tsc OK, 4 stills checked. No video render, not pushed.
+
+## Round 20 (2026-11-29) - one-command render, owner runs renders (item 21)
+- New `project-bundle/render_examples.mjs` (also `npm run render:examples`). Output: `generated-example/`.
+- Tested from a clean clone on Linux: `npm ci`, `tsc` no errors, script with FRAMES=0-29 rendered A-E and joined them; 126 sample frames (every 45th frame and the last frame of each scene) rendered with 0 failures; contact sheet looked at (small size).
+- NOT tested: full-length render, Windows, macOS, the default Remotion browser download (test used a local Chromium with swangle).
