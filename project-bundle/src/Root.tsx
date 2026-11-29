@@ -9,6 +9,7 @@ import {S02, S04, S05, S06, S07, S08} from './scenes/P1';
 import {RealA, REAL_A_FRAMES} from './scenes/RealA';
 import {RealB, REAL_B_FRAMES} from './scenes/RealB';
 import {RealC, REAL_C_FRAMES} from './scenes/RealC';
+import {RealD, REAL_D_FRAMES} from './scenes/RealD';
 
 const CUSTOM: {id: string; sec: number; C: React.FC}[] = [
   {id: 'S02', sec: 5.0, C: S02},
@@ -29,6 +30,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="RealA" component={RealA} width={W} height={H} fps={FPS} durationInFrames={REAL_A_FRAMES} />
     <Composition id="RealB" component={RealB} width={W} height={H} fps={FPS} durationInFrames={REAL_B_FRAMES} />
     <Composition id="RealC" component={RealC} width={W} height={H} fps={FPS} durationInFrames={REAL_C_FRAMES} />
+    <Composition id="RealD" component={RealD} width={W} height={H} fps={FPS} durationInFrames={REAL_D_FRAMES} />
   </Folder>
   <Folder name="Scenes">
     <Composition id="S01" component={S01Title} width={W} height={H} fps={FPS} durationInFrames={240} />
