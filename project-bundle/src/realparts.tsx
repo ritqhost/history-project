@@ -16,15 +16,22 @@ export const Strip: React.FC<{f: number; at: number}> = ({f, at}) => (
     background: 'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.62) 52%, rgba(0,0,0,0.66) 100%)'}} />
 );
 
-export const IconLabel: React.FC<{f: number; at: number; cx: number; top?: number; name: string; label: string; dim?: number; size?: number}> = ({f, at, cx, top = 556, name, label, dim = 1, size = 200}) => {
-  const p = easeIO(f, at, at + 36);
-  const o = ease(f, at, at + 16);
+// Icon reveal from the bottom up (INSTRUCTIONS 0b item 13): same method as RealA `Col` (clip + small rise + fade, full icon, no dash draw-on, no dots).
+export const RiseIcon: React.FC<{f: number; at: number; left: number; top: number; size: number; name: string; dim?: number}> = ({f, at, left, top, size, name, dim = 1}) => {
+  if (f < at) return null;
+  const o = ease(f, at, at + 20);
+  const p = easeIO(f, at + 4, at + 44);
   return (
-    <>
-      <div style={{position: 'absolute', left: cx - size / 2, top, opacity: o * dim, translate: `0px ${Math.sin((f - at) / 34) * 3}px`}}>
-        <Icon name={name} p={p} size={size} />
-      </div>
-      <WipeText text={label} at={at + 22} frame={f} x={cx - 260} y={top + size + 2} w={520} size={52} align="center" color={CREAM} />
-    </>
+    <div style={{position: 'absolute', left, top, width: size, height: size, opacity: o * dim,
+      translate: `0px ${Math.sin((f - at) / 34) * 3 + (1 - p) * 26}px`, clipPath: `inset(${(1 - p) * (size + 40) - 20}px -20px -20px -20px)`}}>
+      <Icon name={name} p={1} size={size} />
+    </div>
   );
 };
+
+export const IconLabel: React.FC<{f: number; at: number; cx: number; top?: number; name: string; label: string; dim?: number; size?: number; lw?: number}> = ({f, at, cx, top = 556, name, label, dim = 1, size = 200, lw = 520}) => (
+  <>
+    <RiseIcon f={f} at={at} left={cx - size / 2} top={top} size={size} name={name} dim={dim} />
+    <WipeText text={label} at={at + 22} frame={f} x={cx - lw / 2} y={top + size + 2} w={lw} size={52} align="center" color={CREAM} />
+  </>
+);

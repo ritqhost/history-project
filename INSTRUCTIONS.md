@@ -38,6 +38,8 @@ Rules marked (owner) were said by the owner. Rules marked (technical) are lesson
 
 13. **Scene A faults, round 2 (owner, 2026-11-29, in Vietnamese):** (a) at 11 s two captions overlap (text on text): fix it, and check every caption change in every real scene for the same fault; (b) in the parts that have icons, **small dots appear before the graphic**: no dot, tick or cap may show before its graphic starts; (c) the icon effect must **run from the bottom up** (a reveal that rises from the bottom of the icon), **not start from dots** (not a stroke draw-on that starts at a point). Rules: never draw a zero-length line with a round cap (it shows as a dot): do not render a line or path until its length is above 1 px; never show a node or circle before its line starts; icons reveal bottom to top with a clip, a small rise and a fade, not with a dash draw-on.
 
+14. **Real scene C = S12 to S15 (owner, 2026-11-29: "yes PART 2").** After scene B, the owner confirms: build real scene C from generation units S12 to S15 (Part 2 of the script: reasons for the union, 33.0 s = 990 frames). Same rules as A and B (item 9: YouTube look, calm, narrative graphics on a feathered gradient, no sparks, pings, glints, sweeps or embers). S16 to S18 go to a later scene D with S19. Start of scene C = light-leak Transition in (scene B ends in full red). Posters (S15) are shown as flat, red-graded cut-outs that slide in; no frames with borders.
+
 ## 1. What a "scene" is (owner)
 - The numbers S01 ... S52 are **generation units**. They exist only so each piece is easier to write and render.
 - They are **not** real scenes and they are **not** cuts in the final video.

@@ -289,6 +289,7 @@ export const ICONS: Record<string, string[]> = {
   bowl: ['M12 52 H108 Q108 100 60 106 Q12 100 12 52 Z', 'M40 112 H80'],
   clash: ['M6 60 H46 M34 46 L46 60 L34 74', 'M114 60 H74 M86 46 L74 60 L86 74', 'M60 50 L60 38 M60 70 L60 82 M52 52 L44 44 M68 52 L76 44 M52 68 L44 76 M68 68 L76 76'],
   inward: inward(),
+  shield: ['M60 8 L104 24 V58 Q104 92 60 112 Q16 92 16 58 V24 Z', 'M60 36 L67 52 L84 53 L71 64 L75 80 L60 71 L45 80 L49 64 L36 53 L53 52 Z'],
 };
 
 export const Icon: React.FC<{name: string; p: number; size?: number; color?: string; fill?: string}> = ({name, p, size = 150, color = CREAM, fill = RED}) => (
