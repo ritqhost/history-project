@@ -36,7 +36,6 @@ const ROWS_Y = [510, 610, 710, 805];
 const ROW_TEXT = ['BẢO VỆ CHÍNH QUYỀN', 'KHÔI PHỤC KINH TẾ', 'TĂNG CƯỜNG ĐOÀN KẾT', 'XÂY DỰNG CHỦ NGHĨA XÃ HỘI'];
 const ROW_AT = [598, 643, 688, 730];     // frame when each tick starts (follows the voice-over list)
 const SAT_R = 38;
-const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
 /* ---------- D1 + D2 + D3 graphics: rings -> hub -> list ---------- */
 const Flow: React.FC<{f: number}> = ({f}) => {
@@ -52,20 +51,21 @@ const Flow: React.FC<{f: number}> = ({f}) => {
           const r = R * grow * (1 - pp);
           const cx = rg.x + (HUB.x - rg.x) * pp;
           const cy = RY + (HUB.y - RY) * pp;
-          return r > 1 ? <circle key={i} cx={cx} cy={cy} r={r} fill="rgba(212,21,29,0.16)" stroke={CREAM} strokeWidth={5} /> : null;
+          return r > 6 ? <circle key={i} cx={cx} cy={cy} r={r} fill="rgba(212,21,29,0.16)" stroke={CREAM} strokeWidth={5} /> : null;
         })}
         {/* spokes from the shield to the four members (S17) */}
         {SATS.map((s, k) => {
           const dx = s.x - HUB.x, dy = s.y - HUB.y, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len;
           const p = easeIO(f, 236 + k * 12, 290 + k * 12);
           const sx = HUB.x + ux * 115, sy = HUB.y + uy * 115;
-          const ex = sx + (s.x - sx) * p, ey = sy + (s.y - sy) * p;
-          return (len - 115) * p > 1 ? <line key={k} x1={sx} y1={sy} x2={ex} y2={ey} stroke={CREAM} strokeWidth={4} opacity={hubOp} /> : null;
+          const tx = s.x - ux * SAT_R, ty = s.y - uy * SAT_R;           // line ends at the circle edge, not at its centre
+          const ex = sx + (tx - sx) * p, ey = sy + (ty - sy) * p;
+          return (len - 115 - SAT_R) * p > 1 ? <line key={k} x1={sx} y1={sy} x2={ex} y2={ey} stroke={CREAM} strokeWidth={4} opacity={hubOp} /> : null;
         })}
         {/* members = empty boxes; they travel to the list column and get their tick (S17 -> S18) */}
         <g opacity={listOp}>
           {SATS.map((s, k) => {
-            const reach = clamp((easeIO(f, 236 + k * 12, 290 + k * 12) - 0.9) / 0.1);   // shows only after its spoke arrives
+            const reach = ease(f, 290 + k * 12, 304 + k * 12);   // grows only after its spoke line has fully arrived
             const r = SAT_R * reach;
             if (r < 1) return null;
             const q = easeIO(f, 488 + k * 8, 538 + k * 8);
