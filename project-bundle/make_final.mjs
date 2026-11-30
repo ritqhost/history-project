@@ -28,6 +28,12 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'];
 // Item 36: A is 849 (intro plays faster, was 984) and L is 858 (credits removed, was 1098). The owner must re-render A and L.
 const FRAMES = {A: 849, B: 1171, C: 990, D: 945, E: 1272, F: 1260, G: 972, H: 1119, I: 1131, J: 1101, K: 1071, L: 858};
 const TOTAL = LETTERS.reduce((s, L) => s + FRAMES[L], 0);
+// Check the length of the plan BEFORE anything is rendered (a render takes a long time). Speed is 1 (item 37), so the video = the joined scenes.
+if (TOTAL / FPS >= 419) {
+  console.error(`\nSTOP: the planned scenes add up to ${TOTAL} frames = ${Math.floor(TOTAL / FPS / 60)}:${String(Math.floor((TOTAL / FPS) % 60)).padStart(2, '0')}. The final video must be under 6:59.\n` +
+    '  Nothing was rendered. The scene lengths in FRAMES (and in gen_cues.py) must be cut first (INSTRUCTIONS item 38).');
+  process.exit(1);
+}
 const MAXMB = Number(process.env.MAXMB || 90);
 const LIMIT = process.env.LIMIT ? Number(process.env.LIMIT) : 0;
 const NOPUSH = !!process.env.NOPUSH || !!LIMIT;
@@ -112,6 +118,23 @@ if (missing.length) {
     if (r.status !== 0) die(`Render of scene ${L} failed. Fix it, then run this script again.`);
   }
   vids = newest();
+}
+// A scene video with the wrong number of frames is old (the scene was cut or changed after it was rendered): render it again, once.
+{
+  const stale = LETTERS.filter((L) => {
+    const v = vids[L];
+    const i = v && probe(v.file);
+    return i && i.frames !== FRAMES[L];
+  });
+  if (stale.length) {
+    console.log(`Old video (wrong frame count) for: ${stale.join(' ')}. Rendering them again, one by one.`);
+    if (LIMIT) die(`LIMIT test needs up-to-date scene videos. Old: ${stale.join(' ')}`);
+    for (const L of stale) {
+      const r = spawnSync('node', ['render_examples.mjs', L], {cwd: here, stdio: 'inherit', shell: true});
+      if (r.status !== 0) die(`Render of scene ${L} failed. Fix it, then run this script again.`);
+    }
+    vids = newest();
+  }
 }
 for (const L of LETTERS) {
   const v = vids[L];
