@@ -10,10 +10,9 @@
 //   C4 S15 mutual help restores production and life         717-990 | poster_labour_c (#70, new crop) + 3 flat posters (#63, #75, #55)
 // Layout: caption y 170 (C4: y 70) | story graphics y 520-840 | subtitle zone y >= 860 stays empty.
 import React from 'react';
-import {Img, staticFile, useCurrentFrame, Easing} from 'remotion';
+import {Img, staticFile, useCurrentFrame} from 'remotion';
 import {CREAM, RED} from '../lib';
 import {RealScene, Beat, BgShot, WipeText, Icon, ease, easeIO} from '../kit';
-import {spr} from '../life';
 import {Cap, Strip, IconLabel} from '../realparts';
 
 export const REAL_C_FRAMES = 990;
@@ -25,55 +24,54 @@ const SHOTS: BgShot[] = [
   {src: 'poster_labour_c', from: 717, fade: 30, dim: 0.62},
 ];
 
-/* ---------- C1 (S12): early 1920s. Four separate nodes are PULLED together by the need for a union; they merge and the shield grows from the merge point. ----------
-   Item 35 (owner, 2026-11-30): the old version slid the nodes one by one (each ended at a different frame, so they were out of sync)
-   and only translated them. Now the motion has a reason and secondary motion, and it is used ONLY here:
-   1. wind-up (78-92): the line goes taut, the nodes swell and are pulled 4% AWAY from the centre (anticipation)
-   2. pull (92-124): all four nodes start and arrive on the SAME frame, they accelerate (ease-in) and stretch along the motion (squash and stretch)
-   3. impact (124): one merged node squashes flat and rebounds (spring overshoot = follow-through)
-   4. the shield grows out of that node: scale from 0.2 with overshoot, tilt swings past zero, then it rests (no idle wiggle) */
+/* ---------- C1 (S12): early 1920s. A line with four nodes. Then the nodes are pulled into a black hole and the shield appears out of it. ----------
+   Item 35 (owner, 2026-11-30): plain pull-in, NO wind-up, NO stretch, NO wobble, NO overshoot.
+   All four nodes start and end on the SAME frame (T1 to T2), speed up, curl around the centre and shrink to nothing.
+   Switch: C1_MODE = 'fade' gives only a soft fade-out of the line and nodes, then the shield fades in. */
+const C1_MODE: 'hole' | 'fade' = 'hole';
 const C1: React.FC<{f: number}> = ({f}) => {
   const Y = 640, CX = 960;
   const START = [400, 700, 1220, 1520];
-  const T0 = 78, T1 = 92, T2 = 124;                      // wind-up start, pull start, impact (same for all nodes)
+  const T1 = 92, T2 = 124;                               // pull start, pull end (same for every node)
   const draw = easeIO(f, 14, 66);                       // the line draws on from the first node to the last
   const lineEnd = START[0] + (START[3] - START[0]) * draw;
-  const inE = Easing.in(Easing.cubic);
-  const pullE = ease(f, T1, T2, inE);
-  const k = f < T1 ? 1 + 0.04 * ease(f, T0, T1) : 1.04 * (1 - pullE);   // distance factor: 1 -> 1.04 (wind-up) -> 0 (impact)
-  const speed = Math.max(0, (ease(f, T1, T2, inE) - ease(f - 1, T1, T2, inE)) * (T2 - T1) / 3);   // 0..1, highest just before impact
-  const xs = START.map((x) => CX + (x - CX) * k);
-  const swell = 1 + 0.18 * ease(f, T0, T1) * (1 - ease(f, T1, T1 + 6));      // nodes swell while the line is taut
-  const hit = f - T2;
-  const sp = spr(hit, 0.5, 0.15);                         // merged node: 0 -> overshoot -> 1
-  const fade = 1 - ease(f, T2 + 12, T2 + 30);             // line and nodes are hidden behind the growing shield
-  const x0 = Math.min(...xs), x1 = Math.min(Math.max(...xs), lineEnd);
-  const taut = 5 - 1.6 * ease(f, T0, T1) * (1 - ease(f, T1, T1 + 10));       // the line thins under tension, then relaxes
-  // shield: grows out of the merge point
-  const sh = f - T2;
-  const ss = spr(sh, 0.42, 0.12);
-  const shScale = 0.2 + 0.8 * ss;
-  const shTilt = -12 * (1 - ss);
+  const e = ease(f, T1, T2, (t) => t * t * t);          // accelerating pull, 0 -> 1
+  const hole = C1_MODE === 'hole';
+  const lineFade = hole ? 1 - ease(f, T1, T1 + 14) : 1 - ease(f, 100, 124);
+  const nodeFade = hole ? 1 : 1 - ease(f, 100, 124);
+  const pos = (x: number) => {
+    if (!hole) return {x, y: Y};
+    const d = x - CX, rho = Math.abs(d) * (1 - e), side = d < 0 ? Math.PI : 0;
+    const ang = side + e * Math.PI * 1.1;   // all curl the same way, like water in a drain
+    return {x: CX + rho * Math.cos(ang), y: Y + rho * Math.sin(ang) * 0.55};
+  };
+  const x0 = Math.min(...START), x1 = Math.min(Math.max(...START), lineEnd);
+  const holeR = hole ? 46 * ease(f, T1 - 8, T2) * (1 - ease(f, T2, T2 + 16)) : 0;   // dark centre grows while it pulls, then closes
+  const shP = ease(f, T2 - 4, T2 + 20);                   // shield fades in out of the centre (no overshoot)
   return (
     <>
       <Strip f={f} at={4} />
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-        {f < T2 && x1 - x0 > 1 && <line x1={x0} y1={Y} x2={x1} y2={Y} stroke={CREAM} strokeWidth={taut} opacity={fade} />}
-        {f < T2 && xs.map((x, i) => {
-          const reach = (START[i] - START[0]) / (START[3] - START[0]);      // a node shows only after the line has reached it
-          const r = 16 * swell * Math.max(0, Math.min(1, (draw * 1.08 - reach) / 0.08)); // draw*1.08: the LAST node (reach = 1) now shows too (before it never did: r = 0, only 3 dots, item 15 type bug)
-          return r > 1 ? <ellipse key={i} cx={x} cy={Y} rx={r * (1 + 0.9 * speed)} ry={r * (1 - 0.22 * speed)} fill={RED} stroke={CREAM} strokeWidth={3.5} /> : null;
+        {holeR > 1 && <>
+          <circle cx={CX} cy={Y} r={holeR * 1.9} fill="url(#c1hole)" />
+          <circle cx={CX} cy={Y} r={holeR} fill="#000" stroke={CREAM} strokeWidth={2.5} strokeOpacity={0.55} />
+        </>}
+        <defs><radialGradient id="c1hole"><stop offset="0.45" stopColor="#000" stopOpacity={0.85} /><stop offset="1" stopColor="#000" stopOpacity={0} /></radialGradient></defs>
+        {lineFade > 0.01 && x1 - x0 > 1 && (hole && f >= T1
+          ? null
+          : <line x1={x0} y1={Y} x2={x1} y2={Y} stroke={CREAM} strokeWidth={5} opacity={lineFade} />)}
+        {hole && f >= T1 && lineFade > 0.01 && <line x1={x0 + (CX - x0) * e} y1={Y} x2={x1 + (CX - x1) * e} y2={Y} stroke={CREAM} strokeWidth={5} opacity={lineFade} />}
+        {START.map((x, i) => {
+          const reach = (x - START[0]) / (START[3] - START[0]);      // a node shows only after the line has reached it
+          const grow = Math.max(0, Math.min(1, (draw * 1.08 - reach) / 0.08));   // draw*1.08: the LAST node shows too (before, r was always 0)
+          const r = 16 * grow * (hole ? 1 - e * e : 1);
+          const p = pos(x);
+          return r > 0.8 && nodeFade > 0.01 ? <circle key={i} cx={p.x} cy={p.y} r={r} fill={RED} stroke={CREAM} strokeWidth={3.5} opacity={nodeFade} /> : null;
         })}
-        {f >= T2 && fade > 0.01 && (() => {
-          const r = 16 + 8 * sp;
-          const squash = 1 - sp;                                              // 1 at impact: flat and wide, then overshoots the other way
-          return <ellipse cx={CX} cy={Y} rx={r * (1 + 0.7 * squash)} ry={r * (1 - 0.45 * squash)} fill={RED} stroke={CREAM} strokeWidth={3.5} opacity={fade} />;
-        })()}
       </svg>
       <WipeText text="1920" at={22} until={72} frame={f} x={START[0] - 260} y={Y + 40} w={520} size={60} align="center" />
-      {f >= T2 && (
-        <div style={{position: 'absolute', left: CX - 120, top: Y - 120, width: 240, height: 240, opacity: ease(f, T2, T2 + 8),
-          scale: shScale, rotate: `${shTilt}deg`, transformOrigin: '50% 50%'}}>
+      {f >= T2 - 4 && (
+        <div style={{position: 'absolute', left: CX - 120, top: Y - 120, width: 240, height: 240, opacity: shP, scale: 0.85 + 0.15 * shP}}>
           <Icon name="shield" p={1} size={240} />
         </div>
       )}
