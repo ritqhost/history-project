@@ -5,6 +5,7 @@
 import React, {createContext, useContext} from 'react';
 import {AbsoluteFill, Img, staticFile, interpolate, Easing, useVideoConfig} from 'remotion';
 import {CREAM, RED, Grain, rand} from './lib';
+import {spr, letterLife} from './life';
 
 // CALM mode (owner rule, INSTRUCTIONS 0b item 9): real scenes keep VFX rare and quiet. RealScene turns this on.
 // In calm mode Ping, Sparks, Glint, the text glow and the photo bobbing are switched off.
@@ -237,8 +238,9 @@ export const WipeText: React.FC<{
         background: `radial-gradient(ellipse at 50% 50%, ${color === RED ? 'rgba(212,21,29,0.30)' : 'rgba(212,21,29,0.26)'} 0%, rgba(212,21,29,0) 68%)`}} />
       <div style={{position: 'relative', display: 'inline-block', fontFamily: font, fontWeight: 700, fontSize: size, lineHeight: 1.1, letterSpacing: 5, color, whiteSpace: 'nowrap'}}>
         {chars.map((c, i) => {
-          const p = ease(frame, at + i * stagger, at + i * stagger + 22);
-          return <span key={i} style={{display: 'inline-block', whiteSpace: 'pre', opacity: Math.min(1, p * 1.6), translate: `0px ${(1 - p) * size * 0.55}px`}}>{c}</span>;
+          // soul (item 35): each letter jumps past its place, tilts and settles, then waves 2 px
+          const L = letterLife(frame, at + i * stagger, i, size);
+          return <span key={i} style={{display: 'inline-block', whiteSpace: 'pre', opacity: L.o, scale: L.scale, rotate: L.rotate, translate: L.translate}}>{c}</span>;
         })}
       </div>
       {bar && (
@@ -343,7 +345,10 @@ export const PhotoBg: React.FC<{frame: number; shots: BgShot[]; fade?: number}> 
       const dir = s.dir ?? 1;
       return (
         <div key={i} style={{position: 'absolute', inset: 0, opacity: op}}>
-          <Img src={staticFile(`photo/${s.src}.jpg`)} style={{position: 'absolute', left: -40, top: -40, width: 2000, height: 1160, translate: `${dir * (t * 0.1 - 18)}px ${Math.sin(t / 90) * 8}px`}} />
+          <Img src={staticFile(`photo/${s.src}.jpg`)} style={{position: 'absolute', left: -40, top: -40, width: 2000, height: 1160, translate: `${dir * (t * 0.1 - 18)}px ${Math.sin(t / 90) * 8}px`,
+            // soul (item 35): the photo lands with a small punch (1.045 -> 1.0 with overshoot), then pushes in slowly and tilts a little.
+            // The image is 80 px wider and taller than the frame, so a scale >= 0.99 and a tilt <= 0.5 deg never show an edge.
+            scale: (1.045 - 0.045 * spr(t, 0.32, 0.1)) + Math.min(0.07, t * 0.0003), rotate: `${Math.sin(t / 110) * 0.35 * dir}deg`}} />
           <div style={{position: 'absolute', inset: 0, background: `rgba(0,0,0,${s.dim ?? 0.5})`}} />
         </div>
       );
@@ -357,7 +362,8 @@ export const Beat: React.FC<{f: number; from: number; to: number; leave?: number
   if (f < from || f >= to + leave) return null;
   const p = leave > 0 ? ease(f, to, to + leave, SMOOTH) : 0;
   return (
-    <div style={{position: 'absolute', inset: 0, opacity: 1 - p, translate: `${-p * 70}px ${-p * 18}px`}}>
+    // soul (item 35): a small step back first (anticipation), then it leaves with a slight tilt
+    <div style={{position: 'absolute', inset: 0, opacity: 1 - p, translate: `${interpolate(p, [0, 0.18, 1], [0, 14, -90])}px ${-p * 18}px`, rotate: `${-p * 1.6}deg`, scale: 1 - p * 0.03}}>
       {children(f - from)}
     </div>
   );
