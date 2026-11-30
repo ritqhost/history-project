@@ -1,5 +1,7 @@
-// "Soul" helpers (owner, 2026-11-30, INSTRUCTIONS 0b item 35): secondary motion.
-// A thing never only moves. It anticipates, overshoots, tilts, settles, then keeps a tiny idle sway.
+// OPT-IN toolkit (owner, 2026-11-30, INSTRUCTIONS 0b item 35). NOT used anywhere by default.
+// The owner said "too wiggly, the old version is good, add it only when needed" (example: final part01 at 26 s,
+// the timeline nodes slide together and the shield grows from that one point). Use these only where the motion
+// shows what the narrator says. Never on every letter, icon, photo or beat.
 // All functions are pure (frame in, number out), so they render the same in Studio and in a render.
 
 // Damped spring 0 -> 1 with overshoot. t = frames since start. zeta = damping, w = speed.
@@ -11,7 +13,7 @@ export const spr = (t: number, w = 0.5, zeta = 0.13): number =>
 // final place, then idle breathing. tilt = start angle in degrees. rise = start offset in px.
 export type Life = {scale: number; rotate: string; translate: string};
 export const life = (f: number, at: number, o: {tilt?: number; rise?: number; from?: number; w?: number; zeta?: number; idle?: number} = {}): Life => {
-  const {tilt = -9, rise = 26, from = 0.55, w = 0.5, zeta = 0.13, idle = 1} = o;
+  const {tilt = -9, rise = 26, from = 0.55, w = 0.5, zeta = 0.13, idle = 0} = o;
   const t = f - at;
   const s = spr(t, w, zeta);
   const done = Math.min(1, Math.max(0, (t - 30) / 20)); // idle fades in after the spring has settled

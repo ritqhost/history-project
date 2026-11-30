@@ -17,7 +17,6 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {CREAM, RED} from '../lib';
 import {RealScene, Beat, BgShot, WipeText, Icon, ease, easeIO} from '../kit';
-import {life, spr} from '../life';
 
 export const REAL_A_FRAMES = 984;
 
@@ -57,13 +56,12 @@ const Col: React.FC<{f: number; at: number; cx: number; icon: string; label: str
   const p = easeIO(f, at + 4, at + 44);
   const rot = spin === 'gear' ? (f - at) * 0.45 : spin === 'sway' ? Math.sin((f - at) / 40) * 4 : 0;
   const ruleW = 240 * ease(f, at + 40, at + 64);
-  const L = life(f, at, {tilt: -10, rise: 30}); // soul (item 35)
   return (
     <>
       <div style={{position: 'absolute', left: cx - 340, top: 262, width: 680, height: 530, opacity: o,
         background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.52) 46%, rgba(0,0,0,0) 74%)'}} />
       <div style={{position: 'absolute', left: cx - 95, top: 318, width: 190, height: 190, opacity: o,
-        translate: L.translate, rotate: L.rotate, scale: L.scale, transformOrigin: '50% 80%', clipPath: `inset(${(1 - p) * 230 - 20}px -20px -20px -20px)`}}>
+        translate: `0px ${Math.sin((f - at) / 34) * 3 + (1 - p) * 26}px`, clipPath: `inset(${(1 - p) * 230 - 20}px -20px -20px -20px)`}}>
         <div style={{width: 190, height: 190, rotate: `${rot}deg`}}>
           <Icon name={icon} p={1} size={190} />
         </div>
@@ -97,7 +95,7 @@ const Bracket: React.FC<{f: number; at: number; xs: number[]}> = ({f, at, xs}) =
       {/* line is 4 px longer at each end (half a tick width): clean corners, no notch */}
       {w > 1 && <line x1={X0 - 4} y1={Y} x2={X0 + w + 4 * (w / len)} y2={Y} stroke={RED} strokeWidth={8} strokeLinecap="butt" />}
       {node > 0.05 && <line x1={mid} y1={Y} x2={mid} y2={Y + 30 * node} stroke={RED} strokeWidth={8} strokeLinecap="butt" />}
-      {node > 0.3 && <circle cx={mid} cy={Y + 34} r={13 * Math.max(0, spr(f - (at + 22), 0.5, 0.14))} fill={RED} stroke={CREAM} strokeWidth={3} />}
+      {node > 0.3 && <circle cx={mid} cy={Y + 34} r={13 * node} fill={RED} stroke={CREAM} strokeWidth={3} />}
     </svg>
   );
 };

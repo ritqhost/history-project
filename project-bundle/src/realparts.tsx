@@ -3,7 +3,6 @@
 import React from 'react';
 import {CREAM} from './lib';
 import {WipeText, Icon, ease, easeIO} from './kit';
-import {life} from './life';
 
 export const Cap: React.FC<{text: string; f: number; at: number; until?: number; y?: number; size?: number; color?: string; left?: number}> = ({text, f, at, until, y = 170, size = 96, color = CREAM, left}) => {
   const n = Array.from(text).length;
@@ -24,10 +23,9 @@ export const RiseIcon: React.FC<{f: number; at: number; left: number; top: numbe
   if (f < at) return null;
   const o = ease(f, at, at + 20);
   const p = easeIO(f, at + 4, at + 44);
-  const L = life(f, at, {tilt: -10, rise: 30}); // soul (item 35): jump, tilt, overshoot, idle sway; bottom-up clip stays (item 13)
   return (
     <div style={{position: 'absolute', left, top, width: size, height: size, opacity: o * dim,
-      translate: L.translate, rotate: L.rotate, scale: L.scale, transformOrigin: '50% 80%', clipPath: `inset(${(1 - p) * (size + 40) - 20}px -20px -20px -20px)`}}>
+      translate: `0px ${Math.sin((f - at) / 34) * 3 + (1 - p) * 26}px`, clipPath: `inset(${(1 - p) * (size + 40) - 20}px -20px -20px -20px)`}}>
       <Icon name={name} p={1} size={size} />
     </div>
   );
