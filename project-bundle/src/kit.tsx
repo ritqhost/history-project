@@ -365,8 +365,9 @@ export const Beat: React.FC<{f: number; from: number; to: number; leave?: number
 
 // Real-scene wrapper: photo background + ambient light + embers + camera drift + sweep + vignette + grain.
 // inn/out = light-leak transition at the start/end (use only at the edges of a REAL scene). flash = white flash at frame 0.
-export const RealScene: React.FC<{shots: BgShot[]; frame: number; children: React.ReactNode; inn?: boolean; out?: boolean; flash?: boolean; embers?: number; calm?: boolean}> = ({shots, frame, children, inn = true, out = true, flash = false, embers = 0, calm = true}) => {
-  const {durationInFrames} = useVideoConfig();
+export const RealScene: React.FC<{shots: BgShot[]; frame: number; children: React.ReactNode; inn?: boolean; out?: boolean; flash?: boolean; embers?: number; calm?: boolean; total?: number}> = ({shots, frame, children, inn = true, out = true, flash = false, embers = 0, calm = true, total}) => {
+  const cfg = useVideoConfig();
+  const durationInFrames = total ?? cfg.durationInFrames; // total = length in CONTENT frames when the scene plays time-warped (RealA, item 36)
   const starts = Array.from({length: Math.ceil(durationInFrames / 116)}, (_, i) => 34 + i * 116);
   return (
     <Calm.Provider value={calm}>

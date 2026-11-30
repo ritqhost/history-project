@@ -18,7 +18,14 @@ import {useCurrentFrame} from 'remotion';
 import {CREAM, RED} from '../lib';
 import {RealScene, Beat, BgShot, WipeText, Icon, ease, easeIO} from '../kit';
 
-export const REAL_A_FRAMES = 984;
+// Item 36 (owner, 2026-11-30: video must be under 7:00, "speed up the intro"): the intro (content frames 0-239, title, no subtitle)
+// now plays in A_INTRO frames (time runs 240 / A_INTRO times faster there). From content frame 240 on, everything is unchanged.
+// The scene is 135 frames shorter. `A_CONTENT` is the old length (984): all beats below still use content frames.
+const A_CONTENT = 984;
+export const A_INTRO = 105;
+export const A_SKIP = 240 - A_INTRO;
+export const REAL_A_FRAMES = A_CONTENT - A_SKIP; // 849
+const warp = (raw: number) => (raw < A_INTRO ? raw * (240 / A_INTRO) : raw + A_SKIP);
 
 const SHOTS: BgShot[] = [
   // Quick soft dissolves at the start (no hard cut)
@@ -262,16 +269,16 @@ const B5: React.FC<{f: number}> = ({f}) => {
 
 /* ---------- The real scene ---------- */
 export const RealA: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = warp(useCurrentFrame());
   return (
-    <RealScene shots={SHOTS} frame={f} inn={false} flash calm={true}>
+    <RealScene shots={SHOTS} frame={f} inn={false} flash calm={true} total={A_CONTENT}>
       <div style={{opacity: ease(f, 236, 252)}}><TopShade /></div>
       {/* Beats overlap: next arrives 8 frames before previous leaves */}
       <Beat f={f} from={0} to={232} leave={8}>{(lf) => <B1 f={lf} />}</Beat>
       <Beat f={f} from={240} to={382} leave={8}>{(lf) => <B2 f={lf} />}</Beat>
       <Beat f={f} from={390} to={613} leave={8}>{(lf) => <B3 f={lf} />}</Beat>
       <Beat f={f} from={621} to={772} leave={8}>{(lf) => <B4 f={lf} />}</Beat>
-      <Beat f={f} from={780} to={REAL_A_FRAMES} leave={0}>{(lf) => <B5 f={lf} />}</Beat>
+      <Beat f={f} from={780} to={A_CONTENT} leave={0}>{(lf) => <B5 f={lf} />}</Beat>
     </RealScene>
   );
 };

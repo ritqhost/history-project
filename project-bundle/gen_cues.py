@@ -27,9 +27,16 @@ FPS = 30
 
 # Real scene lengths in frames (same numbers as REAL_<X>_FRAMES in src/scenes/Real<X>.tsx).
 SCENE_FRAMES = {
-    'A': 984, 'B': 1206, 'C': 990, 'D': 945, 'E': 1272, 'F': 1260,
-    'G': 972, 'H': 1119, 'I': 1131, 'J': 1101, 'K': 1071, 'L': 1098,
+    'A': 849, 'B': 1206, 'C': 990, 'D': 945, 'E': 1272, 'F': 1260,
+    'G': 972, 'H': 1119, 'I': 1131, 'J': 1101, 'K': 1071, 'L': 858,
 }
+# Item 36 (owner, 2026-11-30: final video under 7:00, preferably under 6:59):
+#  - scene A intro plays in 105 instead of 240 frames (A_SKIP = 135 frames less; the intro has no subtitle)
+#  - scene L has no credits (S52, 240 frames less; S52 had no subtitle)
+#  - make_final.mjs plays the joined video SPEED times faster (setpts + fps 30). All cue frames are divided by SPEED here,
+#    so the burned subtitles stay in step. Written to final_plan.json, which make_final.mjs reads.
+A_SKIP = 135
+SPEED = 1.03
 ORDER = list(SCENE_FRAMES)
 SCENE_START = {}
 _t = 0
@@ -96,7 +103,7 @@ def cues_a_to_e():
     scenes = json.load(open(os.path.join(HERE, 'scenes.json'), encoding='utf-8'))
     cues = json.load(open(os.path.join(HERE, 'cues.json'), encoding='utf-8'))
     out = []
-    t0 = 8.0  # S01 (title) is 8.0 s
+    t0 = 8.0 - A_SKIP / FPS  # S01 (title) was 8.0 s; the intro now plays in 3.5 s
     limit = SCENE_START['F'] / FPS
     for s in scenes:
         if t0 >= limit - 1e-6:
@@ -179,6 +186,14 @@ def main():
     for p in problems:
         print('PROBLEM:', p)
 
+    # item 36: the final video is played SPEED times faster, so every cue frame is divided by SPEED
+    for c in cues:
+        c['start'] = round(c['start'] / SPEED)
+        c['end'] = max(c['start'] + 1, round(c['end'] / SPEED))
+    frames_out = round(TOTAL_FRAMES / SPEED)
+    json.dump({'speed': SPEED, 'frames_in': TOTAL_FRAMES, 'frames_out': frames_out},
+              open(os.path.join(HERE, 'final_plan.json'), 'w'), indent=1)
+
     json.dump([{k: c[k] for k in ('start', 'end', 'text')} for c in cues],
               open(os.path.join(HERE, 'subtitle_cues.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     os.makedirs(os.path.join(HERE, 'subtitles'), exist_ok=True)
@@ -197,7 +212,10 @@ def main():
         sec = (c['end'] - c['start']) / FPS
         worst.append((chars / sec, c['start'], c['text'].replace('\n', ' ')))
     worst.sort(reverse=True)
-    print(f'cues: {len(cues)} | video: {TOTAL_FRAMES} frames = {TOTAL_FRAMES / FPS:.1f} s | last cue ends at {cues[-1]["end"]}')
+    print(f'cues: {len(cues)} | joined scenes: {TOTAL_FRAMES} frames | speed x{SPEED} | FINAL video: {frames_out} frames = {frames_out / FPS:.1f} s = {int(frames_out / FPS // 60)}:{frames_out / FPS % 60:04.1f} | last cue ends at {cues[-1]["end"]}')
+    if frames_out / FPS >= 6 * 60 + 59:
+        print('PROBLEM: final video is NOT under 6:59')
+        problems.append('too long')
     print('fastest cues (chars/s):')
     for cps, st, txt in worst[:5]:
         print(f'  {cps:4.1f}  frame {st}  {txt[:50]}')

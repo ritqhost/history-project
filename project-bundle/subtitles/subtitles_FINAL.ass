@@ -10,120 +10,120 @@ Style: Default,Be Vietnam Pro,58,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,
 
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
-Dialogue: 0,0:00:08.33,0:00:12.73,Default,,0,0,0,,Đầu thế kỉ XX, tình hình thế giới\Ncó nhiều biến động sâu sắc.
-Dialogue: 0,0:00:13.33,0:00:16.60,Default,,0,0,0,,Nước Nga, dưới sự cai trị\Ncủa chế độ Nga hoàng,
-Dialogue: 0,0:00:16.60,0:00:20.47,Default,,0,0,0,,tồn tại nhiều mâu thuẫn về\Nchính trị, kinh tế và xã hội.
-Dialogue: 0,0:00:21.07,0:00:25.73,Default,,0,0,0,,Đời sống nhân dân vô cùng khó khăn,\Nđặc biệt là công nhân và nông dân.
-Dialogue: 0,0:00:26.33,0:00:28.93,Default,,0,0,0,,Năm 1917,\NCách mạng tháng Mười Nga thắng lợi
-Dialogue: 0,0:00:28.93,0:00:32.53,Default,,0,0,0,,dưới sự lãnh đạo của Đảng Bôn-sê-vích\Nđứng đầu là V.I. Lê-nin.
-Dialogue: 0,0:00:33.13,0:00:35.43,Default,,0,0,0,,Chính quyền Xô viết được thành lập,
-Dialogue: 0,0:00:35.43,0:00:40.53,Default,,0,0,0,,mở ra một thời kì mới trong lịch sử\Nnước Nga và phong trào cách mạng thế giới.
-Dialogue: 0,0:00:41.13,0:00:43.23,Default,,0,0,0,,Tuy nhiên, thắng lợi của cách mạng
-Dialogue: 0,0:00:43.23,0:00:46.43,Default,,0,0,0,,chưa đồng nghĩa với việc\Nnhững khó khăn đã chấm dứt.
-Dialogue: 0,0:00:47.07,0:00:49.10,Default,,0,0,0,,Nước Nga tiếp tục phải đối mặt
-Dialogue: 0,0:00:49.10,0:00:53.23,Default,,0,0,0,,với cuộc nội chiến và sự\Ncan thiệp của các thế lực bên ngoài.
-Dialogue: 0,0:00:53.83,0:00:56.80,Default,,0,0,0,,Nền kinh tế bị chiến tranh\Ntàn phá nghiêm trọng,
-Dialogue: 0,0:00:56.80,0:00:59.73,Default,,0,0,0,,sản xuất đình trệ,\Nđời sống nhân dân thiếu thốn.
-Dialogue: 0,0:01:00.33,0:01:04.50,Default,,0,0,0,,Trong bối cảnh đó, tại nhiều vùng lãnh thổ\Nthuộc đế quốc Nga cũ,
-Dialogue: 0,0:01:04.50,0:01:07.73,Default,,0,0,0,,các nước cộng hòa Xô viết\Nlần lượt được thành lập.
-Dialogue: 0,0:01:08.33,0:01:12.73,Default,,0,0,0,,Nhu cầu liên kết giữa các nước\Ncộng hòa ngày càng trở nên cấp thiết.
-Dialogue: 0,0:01:13.33,0:01:16.10,Default,,0,0,0,,Đến đầu những năm 1920,\Nviệc thành lập một nhà
-Dialogue: 0,0:01:16.10,0:01:19.60,Default,,0,0,0,,nước liên bang thống nhất\Nđã trở thành yêu cầu khách quan.
-Dialogue: 0,0:01:19.90,0:01:25.63,Default,,0,0,0,,Trước hết, các nước cộng hòa Xô viết có chung mục\Ntiêu bảo vệ thành quả của Cách mạng tháng Mười,
-Dialogue: 0,0:01:25.63,0:01:30.43,Default,,0,0,0,,chống lại sự chống phá của các thế lực\Nthù địch và củng cố chính quyền cách mạng.
-Dialogue: 0,0:01:30.87,0:01:33.03,Default,,0,0,0,,Thứ hai, sau nhiều năm chiến tranh,
-Dialogue: 0,0:01:33.03,0:01:36.63,Default,,0,0,0,,nền kinh tế của các nước cộng\Nhòa đều bị tổn thất nặng nề.
-Dialogue: 0,0:01:37.23,0:01:42.43,Default,,0,0,0,,Việc hợp tác và hỗ trợ lẫn nhau là điều\Nkiện quan trọng để khôi phục sản xuất,
-Dialogue: 0,0:01:42.43,0:01:45.73,Default,,0,0,0,,phát triển kinh tế và cải\Nthiện đời sống nhân dân.
-Dialogue: 0,0:01:46.33,0:01:50.70,Default,,0,0,0,,Thứ ba, các nước cộng hòa có mối\Nquan hệ gắn bó về lịch sử,
-Dialogue: 0,0:01:50.70,0:01:52.23,Default,,0,0,0,,kinh tế và chính trị.
-Dialogue: 0,0:01:52.83,0:01:57.83,Default,,0,0,0,,Tuy nhiên, để phát huy sức mạnh chung,\Ncần có một cơ cấu nhà nước thống nhất,
-Dialogue: 0,0:01:57.83,0:02:01.33,Default,,0,0,0,,bảo đảm sự phối hợp chặt chẽ\Ngiữa các nước thành viên.
-Dialogue: 0,0:02:01.93,0:02:07.07,Default,,0,0,0,,Như vậy, sự ra đời của Liên bang Xô viết\Nxuất phát từ yêu cầu bảo vệ chính quyền,
-Dialogue: 0,0:02:07.07,0:02:11.33,Default,,0,0,0,,khôi phục kinh tế, tăng cường đoàn\Nkết và xây dựng chủ nghĩa xã hội.
-Dialogue: 0,0:02:11.93,0:02:14.63,Default,,0,0,0,,Trong quá trình hình\Nthành Liên bang Xô viết,
-Dialogue: 0,0:02:14.63,0:02:17.23,Default,,0,0,0,,V.I. Lê-nin giữ vai trò\Nđặc biệt quan trọng.
-Dialogue: 0,0:02:17.83,0:02:21.77,Default,,0,0,0,,Ông không chỉ là người lãnh\Nđạo Cách mạng tháng Mười mà còn
-Dialogue: 0,0:02:21.77,0:02:26.93,Default,,0,0,0,,có những đóng góp to lớn về tư tưởng\Nvà đường lối xây dựng nhà nước liên bang.
-Dialogue: 0,0:02:27.53,0:02:31.97,Default,,0,0,0,,Lê-nin chủ trương thành lập một liên\Nbang dựa trên nguyên tắc tự nguyện,
-Dialogue: 0,0:02:31.97,0:02:34.33,Default,,0,0,0,,bình đẳng và đoàn kết giữa các dân tộc.
-Dialogue: 0,0:02:34.93,0:02:40.43,Default,,0,0,0,,Theo ông, việc thống nhất các nước cộng hòa\Nkhông được thực hiện bằng sự áp đặt hay cưỡng ép,
-Dialogue: 0,0:02:40.43,0:02:44.33,Default,,0,0,0,,mà phải xuất phát từ nguyện vọng\Nvà lợi ích chung của các dân tộc.
-Dialogue: 0,0:02:44.93,0:02:48.87,Default,,0,0,0,,Đặc biệt, Lê-nin nhấn mạnh quyền\Nbình đẳng giữa các dân tộc,
-Dialogue: 0,0:02:48.87,0:02:54.03,Default,,0,0,0,,phản đối tư tưởng dân tộc lớn, dân tộc\Nhẹp hòi và mọi hình thức áp bức dân tộc.
-Dialogue: 0,0:02:54.63,0:02:59.63,Default,,0,0,0,,Mỗi nước cộng hòa có quyền tự quyết,\Nkể cả quyền tự do rút khỏi liên bang.
-Dialogue: 0,0:03:00.23,0:03:02.90,Default,,0,0,0,,Tư tưởng ấy thể hiện một quan điểm tiến bộ
-Dialogue: 0,0:03:02.90,0:03:05.27,Default,,0,0,0,,trong việc giải quyết vấn đề dân tộc,
-Dialogue: 0,0:03:05.27,0:03:07.93,Default,,0,0,0,,hướng tới xây dựng một nhà nước thống nhất
-Dialogue: 0,0:03:07.93,0:03:11.63,Default,,0,0,0,,nhưng vẫn tôn trọng quyền bình\Nđẳng của các nước cộng hòa.
-Dialogue: 0,0:03:12.23,0:03:14.60,Default,,0,0,0,,Đây cũng là điểm khác biệt đáng chú ý
-Dialogue: 0,0:03:14.60,0:03:17.43,Default,,0,0,0,,khi so sánh với chế độ\NNga hoàng trước đây –
-Dialogue: 0,0:03:17.43,0:03:19.40,Default,,0,0,0,,một chế độ quân chủ chuyên chế,
-Dialogue: 0,0:03:19.40,0:03:22.03,Default,,0,0,0,,trong đó quyền lực tập trung vào hoàng đế
-Dialogue: 0,0:03:22.03,0:03:25.43,Default,,0,0,0,,và tồn tại sự bất bình đẳng,\Náp bức giữa các dân tộc.
-Dialogue: 0,0:03:26.03,0:03:29.03,Default,,0,0,0,,Bên cạnh đó, nhà nước Xô\Nviết đề cao vai trò
-Dialogue: 0,0:03:29.03,0:03:33.63,Default,,0,0,0,,của công nhân, nông dân và binh\Nlính thông qua hệ thống các Xô viết.
-Dialogue: 0,0:03:34.23,0:03:37.33,Default,,0,0,0,,Đây là mô hình tổ chức\Nchính quyền được xây dựng
-Dialogue: 0,0:03:37.33,0:03:41.63,Default,,0,0,0,,trên cơ sở những quan điểm chính\Ntrị mới sau Cách mạng tháng Mười.
-Dialogue: 0,0:03:42.23,0:03:44.63,Default,,0,0,0,,Có thể khẳng định, tư tưởng của Lê-nin
-Dialogue: 0,0:03:44.63,0:03:47.73,Default,,0,0,0,,về một liên bang tự nguyện,\Nbình đẳng và đoàn kết
-Dialogue: 0,0:03:47.73,0:03:51.73,Default,,0,0,0,,đã đặt nền tảng quan trọng cho\Nsự ra đời của Liên bang Xô viết.
-Dialogue: 0,0:03:52.33,0:03:54.70,Default,,0,0,0,,Quá trình thành lập Liên bang Xô viết
-Dialogue: 0,0:03:54.70,0:03:57.53,Default,,0,0,0,,được đánh dấu bằng\Nnhững sự kiện quan trọng.
-Dialogue: 0,0:03:58.13,0:04:01.20,Default,,0,0,0,,Sau thắng lợi của Cách\Nmạng tháng Mười năm 1917,
-Dialogue: 0,0:04:01.20,0:04:03.93,Default,,0,0,0,,chính quyền Xô viết\Nđược thành lập tại Nga.
-Dialogue: 0,0:04:04.53,0:04:09.27,Default,,0,0,0,,Trong những năm tiếp theo, cùng với sự\Nphát triển của phong trào cách mạng,
-Dialogue: 0,0:04:09.27,0:04:14.03,Default,,0,0,0,,các nước cộng hòa Xô viết lần lượt ra\Nđời tại những vùng lãnh thổ khác nhau.
-Dialogue: 0,0:04:14.63,0:04:17.37,Default,,0,0,0,,Trong giai đoạn từ năm 1919 đến năm 1922,
-Dialogue: 0,0:04:17.37,0:04:20.40,Default,,0,0,0,,các nước cộng hòa Xô\Nviết từng bước tăng cường
-Dialogue: 0,0:04:20.40,0:04:23.13,Default,,0,0,0,,hợp tác về quân sự, kinh tế và chính trị.
-Dialogue: 0,0:04:23.73,0:04:27.30,Default,,0,0,0,,Mối quan hệ liên kết ngày\Ncàng chặt chẽ đã tạo tiền đề
-Dialogue: 0,0:04:27.30,0:04:30.83,Default,,0,0,0,,cho việc thành lập một nhà\Nnước liên bang thống nhất.
-Dialogue: 0,0:04:31.43,0:04:34.63,Default,,0,0,0,,Đến năm 1922, vấn đề thống\Nnhất các nước cộng hòa
-Dialogue: 0,0:04:34.63,0:04:36.73,Default,,0,0,0,,được đặt ra một cách chính thức.
-Dialogue: 0,0:04:37.33,0:04:40.00,Default,,0,0,0,,Ngày 30 tháng 12 năm 1922, tại Mát-xcơ-va,
-Dialogue: 0,0:04:40.00,0:04:43.63,Default,,0,0,0,,Đại hội Xô viết toàn Liên bang\Nlần thứ nhất được tổ chức.
-Dialogue: 0,0:04:44.23,0:04:48.40,Default,,0,0,0,,Đại hội đã thông qua Tuyên ngôn\Nthành lập và Hiệp ước thành lập
-Dialogue: 0,0:04:48.40,0:04:51.33,Default,,0,0,0,,Liên bang Cộng hòa Xã\Nhội chủ nghĩa Xô viết.
-Dialogue: 0,0:04:51.93,0:04:54.67,Default,,0,0,0,,Ban đầu, Liên bang gồm bốn nước cộng hòa:
-Dialogue: 0,0:04:54.67,0:04:57.70,Default,,0,0,0,,Một là, Cộng hòa Xã hội\Nchủ nghĩa Xô viết Nga.
-Dialogue: 0,0:04:57.70,0:05:01.03,Default,,0,0,0,,Hai là, Cộng hòa Xã hội\Nchủ nghĩa Xô viết Ukraina.
-Dialogue: 0,0:05:01.63,0:05:04.80,Default,,0,0,0,,Ba là, Cộng hòa Xã hội\Nchủ nghĩa Xô viết Belarus.
-Dialogue: 0,0:05:04.80,0:05:09.03,Default,,0,0,0,,Bốn là, Cộng hòa Xã hội chủ nghĩa\NXô viết Liên bang Ngoại Kavkaz.
-Dialogue: 0,0:05:09.63,0:05:13.93,Default,,0,0,0,,Sự kiện ngày 30 tháng 12 năm 1922\Nđánh dấu sự ra đời chính thức
-Dialogue: 0,0:05:13.93,0:05:17.20,Default,,0,0,0,,của Liên bang Cộng hòa\NXã hội chủ nghĩa Xô viết,
-Dialogue: 0,0:05:17.20,0:05:19.03,Default,,0,0,0,,thường được gọi là Liên Xô.
-Dialogue: 0,0:05:19.63,0:05:21.53,Default,,0,0,0,,Đến ngày 31 tháng 1 năm 1924,
-Dialogue: 0,0:05:21.53,0:05:24.57,Default,,0,0,0,,Hiến pháp đầu tiên của\NLiên Xô được thông qua,
-Dialogue: 0,0:05:24.57,0:05:29.03,Default,,0,0,0,,tiếp tục hoàn thiện cơ sở pháp lý\Nvà tổ chức của nhà nước liên bang.
-Dialogue: 0,0:05:29.63,0:05:33.67,Default,,0,0,0,,Sự ra đời của Liên bang Xô viết\Nmang ý nghĩa lịch sử to lớn,
-Dialogue: 0,0:05:33.67,0:05:36.77,Default,,0,0,0,,không chỉ đối với các\Nnước cộng hòa thành viên
-Dialogue: 0,0:05:36.77,0:05:39.03,Default,,0,0,0,,mà còn đối với tình hình thế giới.
-Dialogue: 0,0:05:39.63,0:05:43.40,Default,,0,0,0,,Trước hết, đây là kết quả của\Nquá trình đoàn kết và hợp tác
-Dialogue: 0,0:05:43.40,0:05:45.40,Default,,0,0,0,,giữa các nước cộng hòa Xô viết,
-Dialogue: 0,0:05:45.40,0:05:48.40,Default,,0,0,0,,tạo điều kiện để cùng\Nnhau củng cố chính quyền,
-Dialogue: 0,0:05:48.40,0:05:51.03,Default,,0,0,0,,khôi phục kinh tế và xây dựng xã hội mới.
-Dialogue: 0,0:05:51.63,0:05:54.93,Default,,0,0,0,,Thứ hai, sự thành lập\NLiên Xô đánh dấu sự ra đời
-Dialogue: 0,0:05:54.93,0:05:59.23,Default,,0,0,0,,của nhà nước liên bang xã hội\Nchủ nghĩa đầu tiên trên thế giới.
-Dialogue: 0,0:05:59.83,0:06:02.53,Default,,0,0,0,,Đây là một sự kiện có ảnh hưởng sâu rộng
-Dialogue: 0,0:06:02.53,0:06:05.73,Default,,0,0,0,,đến tiến trình phát triển\Ncủa lịch sử hiện đại.
-Dialogue: 0,0:06:06.33,0:06:09.27,Default,,0,0,0,,Thứ ba, sự ra đời của\NLiên Xô đã cổ vũ mạnh mẽ
-Dialogue: 0,0:06:09.27,0:06:13.27,Default,,0,0,0,,phong trào cách mạng và phong\Ntrào đấu tranh giải phóng dân tộc
-Dialogue: 0,0:06:13.27,0:06:16.00,Default,,0,0,0,,tại nhiều quốc gia,\Nđặc biệt là các dân tộc
-Dialogue: 0,0:06:16.00,0:06:19.63,Default,,0,0,0,,đang đấu tranh chống chủ nghĩa\Nthực dân và giành độc lập.
-Dialogue: 0,0:06:20.23,0:06:23.47,Default,,0,0,0,,Từ đó, Liên Xô trở thành\Nmột nhân tố quan trọng
-Dialogue: 0,0:06:23.47,0:06:26.43,Default,,0,0,0,,trong đời sống chính\Ntrị quốc tế thế kỉ XX.
-Dialogue: 0,0:06:27.03,0:06:30.67,Default,,0,0,0,,Sự ra đời của Liên bang Cộng\Nhòa Xã hội chủ nghĩa Xô viết
-Dialogue: 0,0:06:30.67,0:06:32.27,Default,,0,0,0,,ngày 30 tháng 12 năm 1922
-Dialogue: 0,0:06:32.27,0:06:35.20,Default,,0,0,0,,là kết quả của những\Nđiều kiện lịch sử cụ thể,
-Dialogue: 0,0:06:35.20,0:06:37.60,Default,,0,0,0,,xuất phát từ nhu cầu đoàn kết, hợp tác
-Dialogue: 0,0:06:37.60,0:06:41.43,Default,,0,0,0,,và bảo vệ thành quả cách mạng\Ncủa các nước cộng hòa Xô viết.
-Dialogue: 0,0:06:42.03,0:06:44.97,Default,,0,0,0,,Đặc biệt, tư tưởng của\NLê-nin về sự tự nguyện,
-Dialogue: 0,0:06:44.97,0:06:47.40,Default,,0,0,0,,bình đẳng và đoàn kết giữa các dân tộc
-Dialogue: 0,0:06:47.40,0:06:52.03,Default,,0,0,0,,đã góp phần quan trọng định hướng quá\Ntrình thành lập nhà nước liên bang.
-Dialogue: 0,0:06:52.63,0:06:55.50,Default,,0,0,0,,Sự kiện này không chỉ\Nđánh dấu một bước ngoặt
-Dialogue: 0,0:06:55.50,0:06:58.80,Default,,0,0,0,,trong lịch sử nước Nga và\Ncác nước cộng hòa Xô viết,
-Dialogue: 0,0:06:58.80,0:07:01.23,Default,,0,0,0,,mà còn tạo nên những ảnh hưởng sâu sắc
-Dialogue: 0,0:07:01.23,0:07:03.83,Default,,0,0,0,,đối với lịch sử thế giới trong thế kỉ XX.
-Dialogue: 0,0:07:04.43,0:07:06.23,Default,,0,0,0,,Liên bang Xô viết ra đời –
-Dialogue: 0,0:07:06.23,0:07:10.03,Default,,0,0,0,,một dấu mốc quan trọng trong\Nlịch sử thế giới hiện đại.
+Dialogue: 0,0:00:03.77,0:00:08.03,Default,,0,0,0,,Đầu thế kỉ XX, tình hình thế giới\Ncó nhiều biến động sâu sắc.
+Dialogue: 0,0:00:08.60,0:00:11.73,Default,,0,0,0,,Nước Nga, dưới sự cai trị\Ncủa chế độ Nga hoàng,
+Dialogue: 0,0:00:11.73,0:00:15.47,Default,,0,0,0,,tồn tại nhiều mâu thuẫn về\Nchính trị, kinh tế và xã hội.
+Dialogue: 0,0:00:16.07,0:00:20.63,Default,,0,0,0,,Đời sống nhân dân vô cùng khó khăn,\Nđặc biệt là công nhân và nông dân.
+Dialogue: 0,0:00:21.23,0:00:23.73,Default,,0,0,0,,Năm 1917,\NCách mạng tháng Mười Nga thắng lợi
+Dialogue: 0,0:00:23.73,0:00:27.23,Default,,0,0,0,,dưới sự lãnh đạo của Đảng Bôn-sê-vích\Nđứng đầu là V.I. Lê-nin.
+Dialogue: 0,0:00:27.83,0:00:30.03,Default,,0,0,0,,Chính quyền Xô viết được thành lập,
+Dialogue: 0,0:00:30.03,0:00:35.00,Default,,0,0,0,,mở ra một thời kì mới trong lịch sử\Nnước Nga và phong trào cách mạng thế giới.
+Dialogue: 0,0:00:35.60,0:00:37.60,Default,,0,0,0,,Tuy nhiên, thắng lợi của cách mạng
+Dialogue: 0,0:00:37.60,0:00:40.70,Default,,0,0,0,,chưa đồng nghĩa với việc\Nnhững khó khăn đã chấm dứt.
+Dialogue: 0,0:00:41.30,0:00:43.30,Default,,0,0,0,,Nước Nga tiếp tục phải đối mặt
+Dialogue: 0,0:00:43.30,0:00:47.30,Default,,0,0,0,,với cuộc nội chiến và sự\Ncan thiệp của các thế lực bên ngoài.
+Dialogue: 0,0:00:47.90,0:00:50.77,Default,,0,0,0,,Nền kinh tế bị chiến tranh\Ntàn phá nghiêm trọng,
+Dialogue: 0,0:00:50.77,0:00:53.67,Default,,0,0,0,,sản xuất đình trệ,\Nđời sống nhân dân thiếu thốn.
+Dialogue: 0,0:00:54.20,0:00:58.27,Default,,0,0,0,,Trong bối cảnh đó, tại nhiều vùng lãnh thổ\Nthuộc đế quốc Nga cũ,
+Dialogue: 0,0:00:58.27,0:01:01.40,Default,,0,0,0,,các nước cộng hòa Xô viết\Nlần lượt được thành lập.
+Dialogue: 0,0:01:01.97,0:01:06.27,Default,,0,0,0,,Nhu cầu liên kết giữa các nước\Ncộng hòa ngày càng trở nên cấp thiết.
+Dialogue: 0,0:01:06.87,0:01:09.50,Default,,0,0,0,,Đến đầu những năm 1920,\Nviệc thành lập một nhà
+Dialogue: 0,0:01:09.50,0:01:12.90,Default,,0,0,0,,nước liên bang thống nhất\Nđã trở thành yêu cầu khách quan.
+Dialogue: 0,0:01:13.20,0:01:18.77,Default,,0,0,0,,Trước hết, các nước cộng hòa Xô viết có chung mục\Ntiêu bảo vệ thành quả của Cách mạng tháng Mười,
+Dialogue: 0,0:01:18.77,0:01:23.43,Default,,0,0,0,,chống lại sự chống phá của các thế lực\Nthù địch và củng cố chính quyền cách mạng.
+Dialogue: 0,0:01:23.83,0:01:25.97,Default,,0,0,0,,Thứ hai, sau nhiều năm chiến tranh,
+Dialogue: 0,0:01:25.97,0:01:29.43,Default,,0,0,0,,nền kinh tế của các nước cộng\Nhòa đều bị tổn thất nặng nề.
+Dialogue: 0,0:01:30.03,0:01:35.07,Default,,0,0,0,,Việc hợp tác và hỗ trợ lẫn nhau là điều\Nkiện quan trọng để khôi phục sản xuất,
+Dialogue: 0,0:01:35.07,0:01:38.30,Default,,0,0,0,,phát triển kinh tế và cải\Nthiện đời sống nhân dân.
+Dialogue: 0,0:01:38.87,0:01:43.10,Default,,0,0,0,,Thứ ba, các nước cộng hòa có mối\Nquan hệ gắn bó về lịch sử,
+Dialogue: 0,0:01:43.10,0:01:44.60,Default,,0,0,0,,kinh tế và chính trị.
+Dialogue: 0,0:01:45.17,0:01:50.03,Default,,0,0,0,,Tuy nhiên, để phát huy sức mạnh chung,\Ncần có một cơ cấu nhà nước thống nhất,
+Dialogue: 0,0:01:50.03,0:01:53.43,Default,,0,0,0,,bảo đảm sự phối hợp chặt chẽ\Ngiữa các nước thành viên.
+Dialogue: 0,0:01:54.00,0:01:59.00,Default,,0,0,0,,Như vậy, sự ra đời của Liên bang Xô viết\Nxuất phát từ yêu cầu bảo vệ chính quyền,
+Dialogue: 0,0:01:59.00,0:02:03.13,Default,,0,0,0,,khôi phục kinh tế, tăng cường đoàn\Nkết và xây dựng chủ nghĩa xã hội.
+Dialogue: 0,0:02:03.73,0:02:06.33,Default,,0,0,0,,Trong quá trình hình\Nthành Liên bang Xô viết,
+Dialogue: 0,0:02:06.33,0:02:08.87,Default,,0,0,0,,V.I. Lê-nin giữ vai trò\Nđặc biệt quan trọng.
+Dialogue: 0,0:02:09.43,0:02:13.27,Default,,0,0,0,,Ông không chỉ là người lãnh\Nđạo Cách mạng tháng Mười mà còn
+Dialogue: 0,0:02:13.27,0:02:18.30,Default,,0,0,0,,có những đóng góp to lớn về tư tưởng\Nvà đường lối xây dựng nhà nước liên bang.
+Dialogue: 0,0:02:18.87,0:02:23.17,Default,,0,0,0,,Lê-nin chủ trương thành lập một liên\Nbang dựa trên nguyên tắc tự nguyện,
+Dialogue: 0,0:02:23.17,0:02:25.47,Default,,0,0,0,,bình đẳng và đoàn kết giữa các dân tộc.
+Dialogue: 0,0:02:26.07,0:02:31.40,Default,,0,0,0,,Theo ông, việc thống nhất các nước cộng hòa\Nkhông được thực hiện bằng sự áp đặt hay cưỡng ép,
+Dialogue: 0,0:02:31.40,0:02:35.17,Default,,0,0,0,,mà phải xuất phát từ nguyện vọng\Nvà lợi ích chung của các dân tộc.
+Dialogue: 0,0:02:35.77,0:02:39.57,Default,,0,0,0,,Đặc biệt, Lê-nin nhấn mạnh quyền\Nbình đẳng giữa các dân tộc,
+Dialogue: 0,0:02:39.57,0:02:44.60,Default,,0,0,0,,phản đối tư tưởng dân tộc lớn, dân tộc\Nhẹp hòi và mọi hình thức áp bức dân tộc.
+Dialogue: 0,0:02:45.17,0:02:50.03,Default,,0,0,0,,Mỗi nước cộng hòa có quyền tự quyết,\Nkể cả quyền tự do rút khỏi liên bang.
+Dialogue: 0,0:02:50.60,0:02:53.20,Default,,0,0,0,,Tư tưởng ấy thể hiện một quan điểm tiến bộ
+Dialogue: 0,0:02:53.20,0:02:55.50,Default,,0,0,0,,trong việc giải quyết vấn đề dân tộc,
+Dialogue: 0,0:02:55.50,0:02:58.10,Default,,0,0,0,,hướng tới xây dựng một nhà nước thống nhất
+Dialogue: 0,0:02:58.10,0:03:01.67,Default,,0,0,0,,nhưng vẫn tôn trọng quyền bình\Nđẳng của các nước cộng hòa.
+Dialogue: 0,0:03:02.27,0:03:04.57,Default,,0,0,0,,Đây cũng là điểm khác biệt đáng chú ý
+Dialogue: 0,0:03:04.57,0:03:07.30,Default,,0,0,0,,khi so sánh với chế độ\NNga hoàng trước đây –
+Dialogue: 0,0:03:07.30,0:03:09.23,Default,,0,0,0,,một chế độ quân chủ chuyên chế,
+Dialogue: 0,0:03:09.23,0:03:11.77,Default,,0,0,0,,trong đó quyền lực tập trung vào hoàng đế
+Dialogue: 0,0:03:11.77,0:03:15.07,Default,,0,0,0,,và tồn tại sự bất bình đẳng,\Náp bức giữa các dân tộc.
+Dialogue: 0,0:03:15.67,0:03:18.57,Default,,0,0,0,,Bên cạnh đó, nhà nước Xô\Nviết đề cao vai trò
+Dialogue: 0,0:03:18.57,0:03:23.03,Default,,0,0,0,,của công nhân, nông dân và binh\Nlính thông qua hệ thống các Xô viết.
+Dialogue: 0,0:03:23.63,0:03:26.63,Default,,0,0,0,,Đây là mô hình tổ chức\Nchính quyền được xây dựng
+Dialogue: 0,0:03:26.63,0:03:30.80,Default,,0,0,0,,trên cơ sở những quan điểm chính\Ntrị mới sau Cách mạng tháng Mười.
+Dialogue: 0,0:03:31.40,0:03:33.73,Default,,0,0,0,,Có thể khẳng định, tư tưởng của Lê-nin
+Dialogue: 0,0:03:33.73,0:03:36.73,Default,,0,0,0,,về một liên bang tự nguyện,\Nbình đẳng và đoàn kết
+Dialogue: 0,0:03:36.73,0:03:40.60,Default,,0,0,0,,đã đặt nền tảng quan trọng cho\Nsự ra đời của Liên bang Xô viết.
+Dialogue: 0,0:03:41.20,0:03:43.50,Default,,0,0,0,,Quá trình thành lập Liên bang Xô viết
+Dialogue: 0,0:03:43.50,0:03:46.23,Default,,0,0,0,,được đánh dấu bằng\Nnhững sự kiện quan trọng.
+Dialogue: 0,0:03:46.83,0:03:49.80,Default,,0,0,0,,Sau thắng lợi của Cách\Nmạng tháng Mười năm 1917,
+Dialogue: 0,0:03:49.80,0:03:52.47,Default,,0,0,0,,chính quyền Xô viết\Nđược thành lập tại Nga.
+Dialogue: 0,0:03:53.03,0:03:57.63,Default,,0,0,0,,Trong những năm tiếp theo, cùng với sự\Nphát triển của phong trào cách mạng,
+Dialogue: 0,0:03:57.63,0:04:02.27,Default,,0,0,0,,các nước cộng hòa Xô viết lần lượt ra\Nđời tại những vùng lãnh thổ khác nhau.
+Dialogue: 0,0:04:02.83,0:04:05.50,Default,,0,0,0,,Trong giai đoạn từ năm 1919 đến năm 1922,
+Dialogue: 0,0:04:05.50,0:04:08.43,Default,,0,0,0,,các nước cộng hòa Xô\Nviết từng bước tăng cường
+Dialogue: 0,0:04:08.43,0:04:11.10,Default,,0,0,0,,hợp tác về quân sự, kinh tế và chính trị.
+Dialogue: 0,0:04:11.67,0:04:15.13,Default,,0,0,0,,Mối quan hệ liên kết ngày\Ncàng chặt chẽ đã tạo tiền đề
+Dialogue: 0,0:04:15.13,0:04:18.57,Default,,0,0,0,,cho việc thành lập một nhà\Nnước liên bang thống nhất.
+Dialogue: 0,0:04:19.17,0:04:22.27,Default,,0,0,0,,Đến năm 1922, vấn đề thống\Nnhất các nước cộng hòa
+Dialogue: 0,0:04:22.27,0:04:24.30,Default,,0,0,0,,được đặt ra một cách chính thức.
+Dialogue: 0,0:04:24.90,0:04:27.47,Default,,0,0,0,,Ngày 30 tháng 12 năm 1922, tại Mát-xcơ-va,
+Dialogue: 0,0:04:27.47,0:04:31.00,Default,,0,0,0,,Đại hội Xô viết toàn Liên bang\Nlần thứ nhất được tổ chức.
+Dialogue: 0,0:04:31.60,0:04:35.63,Default,,0,0,0,,Đại hội đã thông qua Tuyên ngôn\Nthành lập và Hiệp ước thành lập
+Dialogue: 0,0:04:35.63,0:04:38.47,Default,,0,0,0,,Liên bang Cộng hòa Xã\Nhội chủ nghĩa Xô viết.
+Dialogue: 0,0:04:39.07,0:04:41.70,Default,,0,0,0,,Ban đầu, Liên bang gồm bốn nước cộng hòa:
+Dialogue: 0,0:04:41.70,0:04:44.67,Default,,0,0,0,,Một là, Cộng hòa Xã hội\Nchủ nghĩa Xô viết Nga.
+Dialogue: 0,0:04:44.67,0:04:47.90,Default,,0,0,0,,Hai là, Cộng hòa Xã hội\Nchủ nghĩa Xô viết Ukraina.
+Dialogue: 0,0:04:48.47,0:04:51.57,Default,,0,0,0,,Ba là, Cộng hòa Xã hội\Nchủ nghĩa Xô viết Belarus.
+Dialogue: 0,0:04:51.57,0:04:55.67,Default,,0,0,0,,Bốn là, Cộng hòa Xã hội chủ nghĩa\NXô viết Liên bang Ngoại Kavkaz.
+Dialogue: 0,0:04:56.23,0:05:00.43,Default,,0,0,0,,Sự kiện ngày 30 tháng 12 năm 1922\Nđánh dấu sự ra đời chính thức
+Dialogue: 0,0:05:00.43,0:05:03.60,Default,,0,0,0,,của Liên bang Cộng hòa\NXã hội chủ nghĩa Xô viết,
+Dialogue: 0,0:05:03.60,0:05:05.37,Default,,0,0,0,,thường được gọi là Liên Xô.
+Dialogue: 0,0:05:05.97,0:05:07.80,Default,,0,0,0,,Đến ngày 31 tháng 1 năm 1924,
+Dialogue: 0,0:05:07.80,0:05:10.73,Default,,0,0,0,,Hiến pháp đầu tiên của\NLiên Xô được thông qua,
+Dialogue: 0,0:05:10.73,0:05:15.07,Default,,0,0,0,,tiếp tục hoàn thiện cơ sở pháp lý\Nvà tổ chức của nhà nước liên bang.
+Dialogue: 0,0:05:15.67,0:05:19.57,Default,,0,0,0,,Sự ra đời của Liên bang Xô viết\Nmang ý nghĩa lịch sử to lớn,
+Dialogue: 0,0:05:19.57,0:05:22.60,Default,,0,0,0,,không chỉ đối với các\Nnước cộng hòa thành viên
+Dialogue: 0,0:05:22.60,0:05:24.80,Default,,0,0,0,,mà còn đối với tình hình thế giới.
+Dialogue: 0,0:05:25.37,0:05:29.03,Default,,0,0,0,,Trước hết, đây là kết quả của\Nquá trình đoàn kết và hợp tác
+Dialogue: 0,0:05:29.03,0:05:30.97,Default,,0,0,0,,giữa các nước cộng hòa Xô viết,
+Dialogue: 0,0:05:30.97,0:05:33.90,Default,,0,0,0,,tạo điều kiện để cùng\Nnhau củng cố chính quyền,
+Dialogue: 0,0:05:33.90,0:05:36.43,Default,,0,0,0,,khôi phục kinh tế và xây dựng xã hội mới.
+Dialogue: 0,0:05:37.03,0:05:40.23,Default,,0,0,0,,Thứ hai, sự thành lập\NLiên Xô đánh dấu sự ra đời
+Dialogue: 0,0:05:40.23,0:05:44.40,Default,,0,0,0,,của nhà nước liên bang xã hội\Nchủ nghĩa đầu tiên trên thế giới.
+Dialogue: 0,0:05:45.00,0:05:47.60,Default,,0,0,0,,Đây là một sự kiện có ảnh hưởng sâu rộng
+Dialogue: 0,0:05:47.60,0:05:50.70,Default,,0,0,0,,đến tiến trình phát triển\Ncủa lịch sử hiện đại.
+Dialogue: 0,0:05:51.30,0:05:54.13,Default,,0,0,0,,Thứ ba, sự ra đời của\NLiên Xô đã cổ vũ mạnh mẽ
+Dialogue: 0,0:05:54.13,0:05:58.03,Default,,0,0,0,,phong trào cách mạng và phong\Ntrào đấu tranh giải phóng dân tộc
+Dialogue: 0,0:05:58.03,0:06:00.67,Default,,0,0,0,,tại nhiều quốc gia,\Nđặc biệt là các dân tộc
+Dialogue: 0,0:06:00.67,0:06:04.20,Default,,0,0,0,,đang đấu tranh chống chủ nghĩa\Nthực dân và giành độc lập.
+Dialogue: 0,0:06:04.80,0:06:07.93,Default,,0,0,0,,Từ đó, Liên Xô trở thành\Nmột nhân tố quan trọng
+Dialogue: 0,0:06:07.93,0:06:10.80,Default,,0,0,0,,trong đời sống chính\Ntrị quốc tế thế kỉ XX.
+Dialogue: 0,0:06:11.40,0:06:14.93,Default,,0,0,0,,Sự ra đời của Liên bang Cộng\Nhòa Xã hội chủ nghĩa Xô viết
+Dialogue: 0,0:06:14.93,0:06:16.47,Default,,0,0,0,,ngày 30 tháng 12 năm 1922
+Dialogue: 0,0:06:16.47,0:06:19.33,Default,,0,0,0,,là kết quả của những\Nđiều kiện lịch sử cụ thể,
+Dialogue: 0,0:06:19.33,0:06:21.67,Default,,0,0,0,,xuất phát từ nhu cầu đoàn kết, hợp tác
+Dialogue: 0,0:06:21.67,0:06:25.37,Default,,0,0,0,,và bảo vệ thành quả cách mạng\Ncủa các nước cộng hòa Xô viết.
+Dialogue: 0,0:06:25.97,0:06:28.80,Default,,0,0,0,,Đặc biệt, tư tưởng của\NLê-nin về sự tự nguyện,
+Dialogue: 0,0:06:28.80,0:06:31.17,Default,,0,0,0,,bình đẳng và đoàn kết giữa các dân tộc
+Dialogue: 0,0:06:31.17,0:06:35.67,Default,,0,0,0,,đã góp phần quan trọng định hướng quá\Ntrình thành lập nhà nước liên bang.
+Dialogue: 0,0:06:36.23,0:06:39.03,Default,,0,0,0,,Sự kiện này không chỉ\Nđánh dấu một bước ngoặt
+Dialogue: 0,0:06:39.03,0:06:42.23,Default,,0,0,0,,trong lịch sử nước Nga và\Ncác nước cộng hòa Xô viết,
+Dialogue: 0,0:06:42.23,0:06:44.60,Default,,0,0,0,,mà còn tạo nên những ảnh hưởng sâu sắc
+Dialogue: 0,0:06:44.60,0:06:47.13,Default,,0,0,0,,đối với lịch sử thế giới trong thế kỉ XX.
+Dialogue: 0,0:06:47.70,0:06:49.43,Default,,0,0,0,,Liên bang Xô viết ra đời –
+Dialogue: 0,0:06:49.43,0:06:53.13,Default,,0,0,0,,một dấu mốc quan trọng trong\Nlịch sử thế giới hiện đại.

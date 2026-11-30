@@ -21,7 +21,9 @@ import {RealScene, BgShot, WipeText, ease, easeIO} from '../kit';
 import {Cap, RiseIcon} from '../realparts';
 import {CREDITS} from '../credits';
 
-export const REAL_L_FRAMES = 1098;
+// Item 36 (owner, 2026-11-30): the credits (S52, frames 858-1097) are removed; the owner puts them in the video description.
+// The scene now ends at 858: the date fades out under the closing red cover (L3 leaves at 846 to 858). `Credits` below is never reached.
+export const REAL_L_FRAMES = 858;
 
 const SHOTS: BgShot[] = [
   {src: 'field_l', from: 0, dim: 0.6},

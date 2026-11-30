@@ -25,7 +25,8 @@ const work = join(here, 'out', 'final_work');
 const FPS = 30;
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'];
 // Same numbers as REAL_<X>_FRAMES in src/scenes/Real<X>.tsx (and in gen_cues.py).
-const FRAMES = {A: 984, B: 1206, C: 990, D: 945, E: 1272, F: 1260, G: 972, H: 1119, I: 1131, J: 1101, K: 1071, L: 1098};
+// Item 36: A is 849 (intro plays faster, was 984) and L is 858 (credits removed, was 1098). The owner must re-render A and L.
+const FRAMES = {A: 849, B: 1206, C: 990, D: 945, E: 1272, F: 1260, G: 972, H: 1119, I: 1131, J: 1101, K: 1071, L: 858};
 const TOTAL = LETTERS.reduce((s, L) => s + FRAMES[L], 0);
 const MAXMB = Number(process.env.MAXMB || 90);
 const LIMIT = process.env.LIMIT ? Number(process.env.LIMIT) : 0;
@@ -145,6 +146,13 @@ if (py) {
   console.log('Python not found: using the committed subtitles/subtitles_FINAL.ass.');
 }
 if (!existsSync(join(here, 'subtitles', 'subtitles_FINAL.ass'))) die('subtitles/subtitles_FINAL.ass is missing.');
+// item 36: the final video plays SPEED times faster than the joined scenes. gen_cues.py writes the same number to final_plan.json.
+if (!existsSync(join(here, 'final_plan.json'))) die('final_plan.json is missing. Run: python3 gen_cues.py');
+const PLAN = JSON.parse(readFileSync(join(here, 'final_plan.json'), 'utf8'));
+if (PLAN.frames_in !== TOTAL) die(`final_plan.json is for ${PLAN.frames_in} frames but the scenes add up to ${TOTAL}. Run: python3 gen_cues.py`);
+const FINAL_FRAMES = PLAN.frames_out;
+console.log(`  Plan: ${TOTAL} frames, speed x${PLAN.speed} -> ${FINAL_FRAMES} frames = ${(FINAL_FRAMES / FPS).toFixed(1)} s (${Math.floor(FINAL_FRAMES / FPS / 60)}:${String(Math.floor((FINAL_FRAMES / FPS) % 60)).padStart(2, '0')})`);
+if (FINAL_FRAMES / FPS >= 419) die('The final video would not be under 6:59. Stop.');
 
 // ---------- step 2: join, no re-encode ----------
 FF = pick();
@@ -161,7 +169,7 @@ const joined = join(work, 'joined.mp4');
   if (!info || info.frames !== TOTAL) die(`Joined video has ${info && info.frames} frames, expected ${TOTAL}.`);
   console.log(`  joined.mp4: ${info.frames} frames = ${(info.frames / FPS).toFixed(1)} s, ${(info.size / 1e6).toFixed(0)} MB`);
 }
-console.log('Step 2 done when: joined frames = 13149. [done]');
+console.log(`Step 2 done when: joined frames = ${TOTAL}. [done]`);
 
 // ---------- step 3: burn the subtitles ----------
 step(3, 'burn the subtitles (one encode of the whole video)');
@@ -170,7 +178,7 @@ const stamp = `${p2(d.getMonth() + 1)}${p2(d.getDate())}_${p2(d.getHours())}${p2
 const finalName = `final_${stamp}`;
 const burned = join(work, `${finalName}.mp4`);
 // Relative paths and forward slashes keep the filter string safe on Windows (no drive letter, no colon).
-const vf = 'subtitles=subtitles/subtitles_FINAL.ass:fontsdir=public/fonts';
+const vf = `setpts=PTS/${PLAN.speed},fps=${FPS},subtitles=subtitles/subtitles_FINAL.ass:fontsdir=public/fonts`; // speed first, then the subtitles (cue frames are already divided by the speed)
 const encoders = (ffmpeg(['-hide_banner', '-encoders']).stdout || '') + '';
 const canGpu = HWACCEL !== 'disable' && /h264_nvenc/.test(encoders);
 const common = ['-y', '-hide_banner', '-loglevel', 'error', '-stats', '-i', joined, ...(LIMIT ? ['-t', String(LIMIT)] : []), '-vf', vf, '-an', '-pix_fmt', 'yuv420p', '-movflags', '+faststart'];
@@ -188,7 +196,7 @@ if (!burnedOk) {
 }
 {
   const info = probe(burned);
-  const want = LIMIT ? LIMIT * FPS : TOTAL;
+  const want = LIMIT ? LIMIT * FPS : FINAL_FRAMES;
   if (!info || Math.abs(info.frames - want) > 1) die(`Burned video has ${info && info.frames} frames, expected ${want}.`);
   console.log(`  ${finalName}.mp4: ${info.frames} frames, ${(info.size / 1e6).toFixed(0)} MB`);
 }
@@ -244,7 +252,7 @@ const listName = 'FINAL_list.txt';
 if (parts.length > 1) writeFileSync(join(genDir, listName), parts.map((f) => `file '${f}'`).join('\n') + '\n');
 writeFileSync(
   join(genDir, 'FINAL_README.txt'),
-  `Final video: ${finalName} (7:18, 1920x1080, 30 fps, Vietnamese subtitles burned in)\n` +
+  `Final video: ${finalName} (${Math.floor(FINAL_FRAMES / FPS / 60)}:${String(Math.floor((FINAL_FRAMES / FPS) % 60)).padStart(2, '0')}, 1920x1080, 30 fps, Vietnamese subtitles burned in)\n` +
     (parts.length > 1
       ? `Parts (each under ${MAXMB} MB): ${parts.join(', ')}\nJoin: cd generated-example && ffmpeg -f concat -safe 0 -i ${listName} -c copy ${finalName}.mp4\n`
       : `One file: ${parts[0]}\n`) +

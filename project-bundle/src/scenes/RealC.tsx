@@ -12,8 +12,8 @@
 import React from 'react';
 import {Img, staticFile, useCurrentFrame} from 'remotion';
 import {CREAM, RED} from '../lib';
-import {RealScene, Beat, BgShot, WipeText, Icon, ease, easeIO} from '../kit';
-import {Cap, Strip, IconLabel} from '../realparts';
+import {RealScene, Beat, BgShot, WipeText, ease, easeIO} from '../kit';
+import {Cap, Strip, IconLabel, RiseIcon} from '../realparts';
 
 export const REAL_C_FRAMES = 990;
 
@@ -24,57 +24,28 @@ const SHOTS: BgShot[] = [
   {src: 'poster_labour_c', from: 717, fade: 30, dim: 0.62},
 ];
 
-/* ---------- C1 (S12): early 1920s. A line with four nodes. Then the nodes are pulled into a black hole and the shield appears out of it. ----------
-   Item 35 (owner, 2026-11-30): plain pull-in, NO wind-up, NO stretch, NO wobble, NO overshoot.
-   All four nodes start and end on the SAME frame (T1 to T2), speed up, curl around the centre and shrink to nothing.
-   Switch: C1_MODE = 'fade' gives only a soft fade-out of the line and nodes, then the shield fades in. */
-const C1_MODE: 'hole' | 'fade' = 'hole';
+/* ---------- C1 (S12): early 1920s. A line with four nodes; the nodes converge and a shield draws on. ---------- */
 const C1: React.FC<{f: number}> = ({f}) => {
   const Y = 640, CX = 960;
   const START = [400, 700, 1220, 1520];
-  const T1 = 92, T2 = 124;                               // pull start, pull end (same for every node)
   const draw = easeIO(f, 14, 66);                       // the line draws on from the first node to the last
   const lineEnd = START[0] + (START[3] - START[0]) * draw;
-  const e = ease(f, T1, T2, (t) => t * t * t);          // accelerating pull, 0 -> 1
-  const hole = C1_MODE === 'hole';
-  const lineFade = hole ? 1 - ease(f, T1, T1 + 14) : 1 - ease(f, 100, 124);
-  const nodeFade = hole ? 1 : 1 - ease(f, 100, 124);
-  const pos = (x: number) => {
-    if (!hole) return {x, y: Y};
-    const d = x - CX, rho = Math.abs(d) * (1 - e), side = d < 0 ? Math.PI : 0;
-    const ang = side + e * e * Math.PI * 1.2;      // curl grows late: straight in first, then around the centre   // all curl the same way, like water in a drain
-    return {x: CX + rho * Math.cos(ang), y: Y + rho * Math.sin(ang) * 0.5};
-  };
-  const x0 = Math.min(...START), x1 = Math.min(Math.max(...START), lineEnd);
-  const holeR = hole ? 46 * ease(f, T1 - 8, T2) * (1 - ease(f, T2, T2 + 16)) : 0;   // dark centre grows while it pulls, then closes
-  const shP = ease(f, T2 - 4, T2 + 20);                   // shield fades in out of the centre (no overshoot)
+  const xs = START.map((x, i) => x + (CX - x) * easeIO(f, 78 + i * 6, 144 + i * 6));
+  const fade = 1 - ease(f, 142, 162);                   // nodes and line fade out as the shield rises
+  const x0 = Math.min(...xs), x1 = Math.min(Math.max(...xs), lineEnd);
   return (
     <>
       <Strip f={f} at={4} />
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-        {holeR > 1 && <>
-          <circle cx={CX} cy={Y} r={holeR * 1.9} fill="url(#c1hole)" />
-          <circle cx={CX} cy={Y} r={holeR} fill="#000" stroke={CREAM} strokeWidth={2.5} strokeOpacity={0.3} />
-        </>}
-        <defs><radialGradient id="c1hole"><stop offset="0.45" stopColor="#000" stopOpacity={0.85} /><stop offset="1" stopColor="#000" stopOpacity={0} /></radialGradient></defs>
-        {lineFade > 0.01 && x1 - x0 > 1 && (hole && f >= T1
-          ? null
-          : <line x1={x0} y1={Y} x2={x1} y2={Y} stroke={CREAM} strokeWidth={5} opacity={lineFade} />)}
-        {hole && f >= T1 && lineFade > 0.01 && <line x1={x0 + (CX - x0) * e} y1={Y} x2={x1 + (CX - x1) * e} y2={Y} stroke={CREAM} strokeWidth={5} opacity={lineFade} />}
-        {START.map((x, i) => {
-          const reach = (x - START[0]) / (START[3] - START[0]);      // a node shows only after the line has reached it
-          const grow = Math.max(0, Math.min(1, (draw * 1.08 - reach) / 0.08));   // draw*1.08: the LAST node shows too (before, r was always 0)
-          const r = 16 * grow * (hole ? 1 - e * e : 1);
-          const p = pos(x);
-          return r > 0.8 && nodeFade > 0.01 ? <circle key={i} cx={p.x} cy={p.y} r={r} fill={RED} stroke={CREAM} strokeWidth={3.5} opacity={nodeFade} /> : null;
+        {x1 - x0 > 1 && <line x1={x0} y1={Y} x2={x1} y2={Y} stroke={CREAM} strokeWidth={5} opacity={fade} />}
+        {xs.map((x, i) => {
+          const reach = (START[i] - START[0]) / (START[3] - START[0]);      // a node shows only after the line has reached it
+          const r = 16 * Math.max(0, Math.min(1, (draw - reach) / 0.08));
+          return r > 1 ? <circle key={i} cx={x} cy={Y} r={r} fill={RED} stroke={CREAM} strokeWidth={3.5} opacity={fade} /> : null;
         })}
       </svg>
       <WipeText text="1920" at={22} until={72} frame={f} x={START[0] - 260} y={Y + 40} w={520} size={60} align="center" />
-      {f >= T2 - 4 && (
-        <div style={{position: 'absolute', left: CX - 120, top: Y - 120, width: 240, height: 240, opacity: shP, scale: 0.85 + 0.15 * shP}}>
-          <Icon name="shield" p={1} size={240} />
-        </div>
-      )}
+      <RiseIcon f={f} at={128} left={CX - 120} top={Y - 120} size={240} name="shield" />
       <WipeText text="LIÊN BANG" at={172} frame={f} x={CX - 260} y={Y + 128} w={520} size={56} align="center" color={RED} />
       <Cap text="ĐẦU NHỮNG NĂM 1920" f={f} at={12} until={74} />
       <Cap text="NHÀ NƯỚC LIÊN BANG" f={f} at={88} until={138} />
