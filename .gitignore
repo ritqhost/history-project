@@ -8,3 +8,4 @@ project-bundle/queue_done.log
 generated-example/full_*.mp4
 generated-example/list_*.txt
 __pycache__/
+project-bundle/audio/work/
