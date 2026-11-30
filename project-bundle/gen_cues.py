@@ -86,6 +86,12 @@ def split_long(txt):
     return [txt[:best + 1].strip(), txt[best + 1:].strip()]
 
 
+# Per-unit cue window (lead, tail) in seconds, instead of the default (0.35, 0.25).
+# INSTRUCTIONS item 34 (b): S13 has 176 chars in 10.0 s (18.7 chars/s with the default). It borrows time from the
+# end of S12 and the start of S14 (their cues stay under 16.5 chars/s). Negative = starts before / ends after the unit.
+UNIT_WINDOW = {'S12': (0.35, 0.50), 'S13': (-0.20, -0.35), 'S14': (0.75, 0.25)}
+
+
 def cues_a_to_e():
     scenes = json.load(open(os.path.join(HERE, 'scenes.json'), encoding='utf-8'))
     cues = json.load(open(os.path.join(HERE, 'cues.json'), encoding='utf-8'))
@@ -96,8 +102,9 @@ def cues_a_to_e():
         if t0 >= limit - 1e-6:
             break
         parts = cues.get(s['id']) or split_long(s['text'])
-        a = t0 + 0.35
-        b = t0 + s['dur'] - 0.25
+        lead, tail = UNIT_WINDOW.get(s['id'], (0.35, 0.25))
+        a = t0 + lead
+        b = t0 + s['dur'] - tail
         total = sum(len(p.replace(' / ', ' ')) for p in parts)
         cur = a
         for p in parts:

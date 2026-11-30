@@ -81,31 +81,31 @@ Nhu cầu liên kết giữa các nước
 cộng hòa ngày càng trở nên cấp thiết.
 
 18
-00:01:13,333 --> 00:01:16,233
+00:01:13,333 --> 00:01:16,100
 Đến đầu những năm 1920,
 việc thành lập một nhà
 
 19
-00:01:16,233 --> 00:01:19,867
+00:01:16,100 --> 00:01:19,600
 nước liên bang thống nhất
 đã trở thành yêu cầu khách quan.
 
 20
-00:01:20,433 --> 00:01:25,567
+00:01:19,900 --> 00:01:25,633
 Trước hết, các nước cộng hòa Xô viết có chung mục
 tiêu bảo vệ thành quả của Cách mạng tháng Mười,
 
 21
-00:01:25,567 --> 00:01:29,867
+00:01:25,633 --> 00:01:30,433
 chống lại sự chống phá của các thế lực
 thù địch và củng cố chính quyền cách mạng.
 
 22
-00:01:30,433 --> 00:01:32,767
+00:01:30,867 --> 00:01:33,033
 Thứ hai, sau nhiều năm chiến tranh,
 
 23
-00:01:32,767 --> 00:01:36,633
+00:01:33,033 --> 00:01:36,633
 nền kinh tế của các nước cộng
 hòa đều bị tổn thất nặng nề.
 
