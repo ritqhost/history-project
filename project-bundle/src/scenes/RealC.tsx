@@ -42,8 +42,8 @@ const C1: React.FC<{f: number}> = ({f}) => {
   const pos = (x: number) => {
     if (!hole) return {x, y: Y};
     const d = x - CX, rho = Math.abs(d) * (1 - e), side = d < 0 ? Math.PI : 0;
-    const ang = side + e * Math.PI * 1.1;   // all curl the same way, like water in a drain
-    return {x: CX + rho * Math.cos(ang), y: Y + rho * Math.sin(ang) * 0.55};
+    const ang = side + e * e * Math.PI * 1.2;      // curl grows late: straight in first, then around the centre   // all curl the same way, like water in a drain
+    return {x: CX + rho * Math.cos(ang), y: Y + rho * Math.sin(ang) * 0.5};
   };
   const x0 = Math.min(...START), x1 = Math.min(Math.max(...START), lineEnd);
   const holeR = hole ? 46 * ease(f, T1 - 8, T2) * (1 - ease(f, T2, T2 + 16)) : 0;   // dark centre grows while it pulls, then closes
@@ -54,7 +54,7 @@ const C1: React.FC<{f: number}> = ({f}) => {
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
         {holeR > 1 && <>
           <circle cx={CX} cy={Y} r={holeR * 1.9} fill="url(#c1hole)" />
-          <circle cx={CX} cy={Y} r={holeR} fill="#000" stroke={CREAM} strokeWidth={2.5} strokeOpacity={0.55} />
+          <circle cx={CX} cy={Y} r={holeR} fill="#000" stroke={CREAM} strokeWidth={2.5} strokeOpacity={0.3} />
         </>}
         <defs><radialGradient id="c1hole"><stop offset="0.45" stopColor="#000" stopOpacity={0.85} /><stop offset="1" stopColor="#000" stopOpacity={0} /></radialGradient></defs>
         {lineFade > 0.01 && x1 - x0 > 1 && (hole && f >= T1
