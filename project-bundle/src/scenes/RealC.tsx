@@ -61,7 +61,7 @@ const C1: React.FC<{f: number}> = ({f}) => {
         {f < T2 && x1 - x0 > 1 && <line x1={x0} y1={Y} x2={x1} y2={Y} stroke={CREAM} strokeWidth={taut} opacity={fade} />}
         {f < T2 && xs.map((x, i) => {
           const reach = (START[i] - START[0]) / (START[3] - START[0]);      // a node shows only after the line has reached it
-          const r = 16 * swell * Math.max(0, Math.min(1, (draw - reach) / 0.08));
+          const r = 16 * swell * Math.max(0, Math.min(1, (draw * 1.08 - reach) / 0.08)); // draw*1.08: the LAST node (reach = 1) now shows too (before it never did: r = 0, only 3 dots, item 15 type bug)
           return r > 1 ? <ellipse key={i} cx={x} cy={Y} rx={r * (1 + 0.9 * speed)} ry={r * (1 - 0.22 * speed)} fill={RED} stroke={CREAM} strokeWidth={3.5} /> : null;
         })}
         {f >= T2 && fade > 0.01 && (() => {
