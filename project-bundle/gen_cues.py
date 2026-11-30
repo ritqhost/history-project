@@ -33,10 +33,10 @@ SCENE_FRAMES = {
 # Item 36 (owner, 2026-11-30: final video under 7:00, preferably under 6:59):
 #  - scene A intro plays in 105 instead of 240 frames (A_SKIP = 135 frames less; the intro has no subtitle)
 #  - scene L has no credits (S52, 240 frames less; S52 had no subtitle)
-#  - make_final.mjs plays the joined video SPEED times faster (setpts + fps 30). All cue frames are divided by SPEED here,
-#    so the burned subtitles stay in step. Written to final_plan.json, which make_final.mjs reads.
+#  - SPEED must stay 1.0 (owner, 2026-11-30: "please don't do speed up, it is already fast for our narrator"). INSTRUCTIONS item 37.
+#    The code path stays (cue frames are divided by SPEED, written to final_plan.json) but it is OFF. Do NOT change SPEED.
 A_SKIP = 135
-SPEED = 1.03
+SPEED = 1.0
 ORDER = list(SCENE_FRAMES)
 SCENE_START = {}
 _t = 0
