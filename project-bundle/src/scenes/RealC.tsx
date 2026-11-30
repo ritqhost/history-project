@@ -10,10 +10,11 @@
 //   C4 S15 mutual help restores production and life         717-990 | poster_labour_c (#70, new crop) + 3 flat posters (#63, #75, #55)
 // Layout: caption y 170 (C4: y 70) | story graphics y 520-840 | subtitle zone y >= 860 stays empty.
 import React from 'react';
-import {Img, staticFile, useCurrentFrame} from 'remotion';
+import {Img, staticFile, useCurrentFrame, Easing} from 'remotion';
 import {CREAM, RED} from '../lib';
-import {RealScene, Beat, BgShot, WipeText, ease, easeIO} from '../kit';
-import {Cap, Strip, IconLabel, RiseIcon} from '../realparts';
+import {RealScene, Beat, BgShot, WipeText, Icon, ease, easeIO} from '../kit';
+import {spr} from '../life';
+import {Cap, Strip, IconLabel} from '../realparts';
 
 export const REAL_C_FRAMES = 990;
 
@@ -24,28 +25,58 @@ const SHOTS: BgShot[] = [
   {src: 'poster_labour_c', from: 717, fade: 30, dim: 0.62},
 ];
 
-/* ---------- C1 (S12): early 1920s. A line with four nodes; the nodes converge and a shield draws on. ---------- */
+/* ---------- C1 (S12): early 1920s. Four separate nodes are PULLED together by the need for a union; they merge and the shield grows from the merge point. ----------
+   Item 35 (owner, 2026-11-30): the old version slid the nodes one by one (each ended at a different frame, so they were out of sync)
+   and only translated them. Now the motion has a reason and secondary motion, and it is used ONLY here:
+   1. wind-up (78-92): the line goes taut, the nodes swell and are pulled 4% AWAY from the centre (anticipation)
+   2. pull (92-124): all four nodes start and arrive on the SAME frame, they accelerate (ease-in) and stretch along the motion (squash and stretch)
+   3. impact (124): one merged node squashes flat and rebounds (spring overshoot = follow-through)
+   4. the shield grows out of that node: scale from 0.2 with overshoot, tilt swings past zero, then it rests (no idle wiggle) */
 const C1: React.FC<{f: number}> = ({f}) => {
   const Y = 640, CX = 960;
   const START = [400, 700, 1220, 1520];
+  const T0 = 78, T1 = 92, T2 = 124;                      // wind-up start, pull start, impact (same for all nodes)
   const draw = easeIO(f, 14, 66);                       // the line draws on from the first node to the last
   const lineEnd = START[0] + (START[3] - START[0]) * draw;
-  const xs = START.map((x, i) => x + (CX - x) * easeIO(f, 78 + i * 6, 144 + i * 6));
-  const fade = 1 - ease(f, 142, 162);                   // nodes and line fade out as the shield rises
+  const inE = Easing.in(Easing.cubic);
+  const pullE = ease(f, T1, T2, inE);
+  const k = f < T1 ? 1 + 0.04 * ease(f, T0, T1) : 1.04 * (1 - pullE);   // distance factor: 1 -> 1.04 (wind-up) -> 0 (impact)
+  const speed = Math.max(0, (ease(f, T1, T2, inE) - ease(f - 1, T1, T2, inE)) * (T2 - T1) / 3);   // 0..1, highest just before impact
+  const xs = START.map((x) => CX + (x - CX) * k);
+  const swell = 1 + 0.18 * ease(f, T0, T1) * (1 - ease(f, T1, T1 + 6));      // nodes swell while the line is taut
+  const hit = f - T2;
+  const sp = spr(hit, 0.5, 0.15);                         // merged node: 0 -> overshoot -> 1
+  const fade = 1 - ease(f, T2 + 12, T2 + 30);             // line and nodes are hidden behind the growing shield
   const x0 = Math.min(...xs), x1 = Math.min(Math.max(...xs), lineEnd);
+  const taut = 5 - 1.6 * ease(f, T0, T1) * (1 - ease(f, T1, T1 + 10));       // the line thins under tension, then relaxes
+  // shield: grows out of the merge point
+  const sh = f - T2;
+  const ss = spr(sh, 0.42, 0.12);
+  const shScale = 0.2 + 0.8 * ss;
+  const shTilt = -12 * (1 - ss);
   return (
     <>
       <Strip f={f} at={4} />
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-        {x1 - x0 > 1 && <line x1={x0} y1={Y} x2={x1} y2={Y} stroke={CREAM} strokeWidth={5} opacity={fade} />}
-        {xs.map((x, i) => {
+        {f < T2 && x1 - x0 > 1 && <line x1={x0} y1={Y} x2={x1} y2={Y} stroke={CREAM} strokeWidth={taut} opacity={fade} />}
+        {f < T2 && xs.map((x, i) => {
           const reach = (START[i] - START[0]) / (START[3] - START[0]);      // a node shows only after the line has reached it
-          const r = 16 * Math.max(0, Math.min(1, (draw - reach) / 0.08));
-          return r > 1 ? <circle key={i} cx={x} cy={Y} r={r} fill={RED} stroke={CREAM} strokeWidth={3.5} opacity={fade} /> : null;
+          const r = 16 * swell * Math.max(0, Math.min(1, (draw - reach) / 0.08));
+          return r > 1 ? <ellipse key={i} cx={x} cy={Y} rx={r * (1 + 0.9 * speed)} ry={r * (1 - 0.22 * speed)} fill={RED} stroke={CREAM} strokeWidth={3.5} /> : null;
         })}
+        {f >= T2 && fade > 0.01 && (() => {
+          const r = 16 + 8 * sp;
+          const squash = 1 - sp;                                              // 1 at impact: flat and wide, then overshoots the other way
+          return <ellipse cx={CX} cy={Y} rx={r * (1 + 0.7 * squash)} ry={r * (1 - 0.45 * squash)} fill={RED} stroke={CREAM} strokeWidth={3.5} opacity={fade} />;
+        })()}
       </svg>
       <WipeText text="1920" at={22} until={72} frame={f} x={START[0] - 260} y={Y + 40} w={520} size={60} align="center" />
-      <RiseIcon f={f} at={128} left={CX - 120} top={Y - 120} size={240} name="shield" />
+      {f >= T2 && (
+        <div style={{position: 'absolute', left: CX - 120, top: Y - 120, width: 240, height: 240, opacity: ease(f, T2, T2 + 8),
+          scale: shScale, rotate: `${shTilt}deg`, transformOrigin: '50% 50%'}}>
+          <Icon name="shield" p={1} size={240} />
+        </div>
+      )}
       <WipeText text="LIÊN BANG" at={172} frame={f} x={CX - 260} y={Y + 128} w={520} size={56} align="center" color={RED} />
       <Cap text="ĐẦU NHỮNG NĂM 1920" f={f} at={12} until={74} />
       <Cap text="NHÀ NƯỚC LIÊN BANG" f={f} at={88} until={138} />
