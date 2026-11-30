@@ -15,13 +15,21 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {CREAM, RED} from '../lib';
-import {RealScene, Beat, BgShot, WipeText, ease, easeIO} from '../kit';
+import {RealScene, Beat, BgShot, WipeText, ease, easeIO, cutFrame, cutLen} from '../kit';
 import {Cap, Strip, IconLabel} from '../realparts';
 import {MAP, MOSCOW} from '../mapdata';
 import {LABELS} from '../maplabels';
 import {CLIPS} from '../map1922';
 
-export const REAL_B_FRAMES = 1206;
+// Item 38: the scene below is written on the OLD timeline of 1206 frames. `CUTS_B` skips still frames at the end of each Beat
+// (6 frames each, 5 at the S09 pause) so the pause between sentences is 12 frames. Same numbers as CUTS['B'] in gen_cues.py.
+const B_OLD = 1206;
+const CUTS_B: ReadonlyArray<readonly [number, number]> = [[226, 6], [403, 6], [607, 6], [803, 5], [1042, 6], [1187, 6]];
+// The background photo dissolves into the next photo during the last 24 frames before a Beat starts. Skipping frames inside a dissolve
+// shows as a jump, so the BACKGROUND uses its own cuts: the same lengths, placed just before each dissolve starts (the old photo only
+// drifts there). The dissolve and the next Beat still end on the same frame. The last two cuts have no dissolve: same as CUTS_B.
+const CUTS_B_BG: ReadonlyArray<readonly [number, number]> = [[210, 6], [387, 6], [591, 6], [787, 5], [1042, 6], [1187, 6]];
+export const REAL_B_FRAMES = B_OLD - cutLen(CUTS_B); // 1171
 
 const SHOTS: BgShot[] = [
   {src: 'lenin_speech', from: 0, dim: 0.5},
@@ -199,16 +207,18 @@ const B6: React.FC<{f: number}> = ({f}) => (
 
 /* ---------- the real scene ---------- */
 export const RealB: React.FC = () => {
-  const f = useCurrentFrame();
+  const n = useCurrentFrame();
+  const f = cutFrame(n, CUTS_B);
+  const fb = cutFrame(n, CUTS_B_BG); // background, ambient light, camera drift, grain, end transition
   return (
-    <RealScene shots={SHOTS} frame={f}>
+    <RealScene shots={SHOTS} frame={fb} total={B_OLD}>
       <Beat f={f} from={0} to={232} leave={14}>{(lf) => <B1 f={lf} />}</Beat>
       <Beat f={f} from={240} to={409} leave={14}>{(lf) => <B2 f={lf} />}</Beat>
       <Beat f={f} from={417} to={613} leave={14}>{(lf) => <B3 f={lf} />}</Beat>
       <Beat f={f} from={621} to={808} leave={14}>{(lf) => <B4 f={lf} />}</Beat>
       <MapLayer f={f} />
       <Beat f={f} from={816} to={1048} leave={14}>{(lf) => <B5 f={lf} />}</Beat>
-      <Beat f={f} from={1056} to={REAL_B_FRAMES} leave={0}>{(lf) => <B6 f={lf} />}</Beat>
+      <Beat f={f} from={1056} to={B_OLD} leave={0}>{(lf) => <B6 f={lf} />}</Beat>
     </RealScene>
   );
 };

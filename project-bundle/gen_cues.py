@@ -43,7 +43,30 @@ _t = 0
 for _L in ORDER:
     SCENE_START[_L] = _t
     _t += SCENE_FRAMES[_L]
-TOTAL_FRAMES = _t
+TOTAL_FRAMES = _t  # joined length BEFORE the item 38 cuts (the cue frames below are computed on this timeline)
+
+# Item 38 (owner, 2026-11-30: "2, the content stay the same"): shorter pause between sentences, 0.6 s -> 0.4 s (12 frames).
+# CUTS[scene] = list of (start, length): `length` still frames are skipped from the scene timeline at `start`
+# (frames on the pre-cut timeline, counted from the scene start). Each cut sits in the still hold at the end of a Beat
+# (or just before the end Transition). The same numbers are CUTS_<X> in src/scenes/Real<X>.tsx (they must match).
+# Built so far: B (test). C to L and A: not yet.
+CUTS = {
+    'B': [(226, 6), (403, 6), (607, 6), (803, 5), (1042, 6), (1187, 6)],
+}
+CUT_TOTAL = sum(l for v in CUTS.values() for _, l in v)
+NEW_TOTAL_FRAMES = TOTAL_FRAMES - CUT_TOTAL
+_GCUTS = sorted((SCENE_START[L] + st, ln) for L, v in CUTS.items() for st, ln in v)  # global, pre-cut timeline
+
+
+def cut_start(x):
+    """Cue START on the pre-cut timeline -> the new timeline (every cut that lies fully before x is removed)."""
+    out = x
+    for g, ln in _GCUTS:
+        if g + ln <= x:
+            out -= ln
+        elif g < x:
+            raise ValueError(f'cue frame {x} lies inside the cut {g}-{g + ln}')
+    return out
 
 STOPW = {'của', 'và', 'là', 'các', 'những', 'một', 'trong', 'với', 'để', 'chưa', 'đã', 'được', 'có', 'về', 'cho',
          'tại', 'bị', 'sự', 'việc', 'như', 'thuộc', 'khi', 'nhưng', 'mà', 'nội', 'thắng', 'đặc', 'tình', 'nước',
@@ -186,12 +209,19 @@ def main():
     for p in problems:
         print('PROBLEM:', p)
 
+    # item 38: move every cue to the new timeline. The start moves by the cuts before it; the LENGTH of the cue stays
+    # (the narrator needs the same time for each sentence, only the pause after it gets shorter).
+    for c in cues:
+        length = c['end'] - c['start']
+        c['start'] = cut_start(c['start'])
+        c['end'] = c['start'] + length
+
     # item 36: the final video is played SPEED times faster, so every cue frame is divided by SPEED
     for c in cues:
         c['start'] = round(c['start'] / SPEED)
         c['end'] = max(c['start'] + 1, round(c['end'] / SPEED))
-    frames_out = round(TOTAL_FRAMES / SPEED)
-    json.dump({'speed': SPEED, 'frames_in': TOTAL_FRAMES, 'frames_out': frames_out},
+    frames_out = round(NEW_TOTAL_FRAMES / SPEED)
+    json.dump({'speed': SPEED, 'frames_in': NEW_TOTAL_FRAMES, 'frames_out': frames_out},
               open(os.path.join(HERE, 'final_plan.json'), 'w'), indent=1)
 
     json.dump([{k: c[k] for k in ('start', 'end', 'text')} for c in cues],
@@ -212,7 +242,7 @@ def main():
         sec = (c['end'] - c['start']) / FPS
         worst.append((chars / sec, c['start'], c['text'].replace('\n', ' ')))
     worst.sort(reverse=True)
-    print(f'cues: {len(cues)} | joined scenes: {TOTAL_FRAMES} frames | speed x{SPEED} | FINAL video: {frames_out} frames = {frames_out / FPS:.1f} s = {int(frames_out / FPS // 60)}:{frames_out / FPS % 60:04.1f} | last cue ends at {cues[-1]["end"]}')
+    print(f'cues: {len(cues)} | joined scenes: {NEW_TOTAL_FRAMES} frames (cut {CUT_TOTAL}) | speed x{SPEED} | FINAL video: {frames_out} frames = {frames_out / FPS:.1f} s = {int(frames_out / FPS // 60)}:{frames_out / FPS % 60:04.1f} | last cue ends at {cues[-1]["end"]}')
     if frames_out / FPS >= 6 * 60 + 59:
         print('PROBLEM: final video is NOT under 6:59')
         problems.append('too long')

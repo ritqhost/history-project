@@ -324,6 +324,18 @@ export const Icon: React.FC<{name: string; p: number; size?: number; color?: str
   );
 };
 
+/* ------------------------------ Shorter pauses (item 38) ------------------------------ */
+// Owner (2026-11-30): pause between sentences 0.6 s -> 0.4 s, content unchanged. A scene skips a few STILL frames at the end of
+// a Beat. `cuts` = list of [start, length] on the OLD timeline (frames [start, start+length) are never shown). The scene keeps all
+// its own frame numbers (old timeline): it only calls `cutFrame(useCurrentFrame(), CUTS)` once and uses the result as `f`.
+// The same numbers are in CUTS in gen_cues.py (subtitles). Cuts must be in ascending order.
+export const cutLen = (cuts: ReadonlyArray<readonly [number, number]>) => cuts.reduce((a, c) => a + c[1], 0);
+export const cutFrame = (frame: number, cuts: ReadonlyArray<readonly [number, number]>) => {
+  let o = frame;
+  for (const [start, len] of cuts) if (o >= start) o += len;
+  return o;
+};
+
 /* ------------------------------ Real scenes (30-45 s) ------------------------------ */
 // A real scene = ONE continuous picture. Real photos dissolve into each other behind the content (no cuts),
 // content comes and goes inside Beat blocks, and the light-leak Transition is used only at the scene start/end.
