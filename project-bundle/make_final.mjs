@@ -26,7 +26,7 @@ const FPS = 30;
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'];
 // Same numbers as REAL_<X>_FRAMES in src/scenes/Real<X>.tsx (and in gen_cues.py).
 // Item 36: A is 849 (intro plays faster, was 984) and L is 858 (credits removed, was 1098). The owner must re-render A and L.
-const FRAMES = {A: 849, B: 1171, C: 990, D: 945, E: 1272, F: 1260, G: 972, H: 1119, I: 1131, J: 1101, K: 1071, L: 858};
+const FRAMES = {A: 849, B: 1171, C: 978, D: 921, E: 1242, F: 1236, G: 948, H: 1089, I: 1107, J: 1077, K: 1053, L: 858};
 const TOTAL = LETTERS.reduce((s, L) => s + FRAMES[L], 0);
 // Check the length of the plan BEFORE anything is rendered (a render takes a long time). Speed is 1 (item 37), so the video = the joined scenes.
 if (TOTAL / FPS >= 419) {

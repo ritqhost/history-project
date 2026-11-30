@@ -15,10 +15,14 @@
 import React from 'react';
 import {Img, staticFile, useCurrentFrame} from 'remotion';
 import {CREAM, RED} from '../lib';
-import {RealScene, BgShot, WipeText, ease, easeIO} from '../kit';
+import {RealScene, BgShot, WipeText, ease, easeIO, cutFrame, cutLen} from '../kit';
 import {Cap, Strip, RiseIcon} from '../realparts';
 
-export const REAL_D_FRAMES = 945;
+// Item 41: shorter pauses (owner, item 38: 0.6 s -> 0.4 s). The scene below is written on the OLD timeline of 945 frames.
+// `CUTS_D` skips 6 still frames inside each pause (frames [start, start+6) are never shown). Same numbers as CUTS['D'] in gen_cues.py.
+const D_OLD = 945;
+const CUTS_D: ReadonlyArray<readonly [number, number]> = [[197, 6], [464, 6], [769, 6], [926, 6]];
+export const REAL_D_FRAMES = D_OLD - cutLen(CUTS_D); // 921
 
 const SHOTS: BgShot[] = [
   {src: 'village', from: 0, dim: 0.5},
@@ -125,9 +129,10 @@ const D4: React.FC<{f: number}> = ({f}) => {
 
 /* ---------- the real scene ---------- */
 export const RealD: React.FC = () => {
-  const f = useCurrentFrame();
+  const n = useCurrentFrame();
+  const f = cutFrame(n, CUTS_D);
   return (
-    <RealScene shots={SHOTS} frame={f}>
+    <RealScene shots={SHOTS} frame={f} total={D_OLD}>
       <Strip f={f} at={4} />
       <Flow f={f} />
       {/* S16 */}

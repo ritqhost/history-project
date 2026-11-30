@@ -49,9 +49,18 @@ TOTAL_FRAMES = _t  # joined length BEFORE the item 38 cuts (the cue frames below
 # CUTS[scene] = list of (start, length): `length` still frames are skipped from the scene timeline at `start`
 # (frames on the pre-cut timeline, counted from the scene start). Each cut sits in the still hold at the end of a Beat
 # (or just before the end Transition). The same numbers are CUTS_<X> in src/scenes/Real<X>.tsx (they must match).
-# Built so far: B (test). C to L and A: not yet.
+# Built so far: B (test), C to K (item 41). A and L: not yet.
 CUTS = {
     'B': [(226, 6), (403, 6), (607, 6), (803, 5), (1042, 6), (1187, 6)],
+    'C': [(719, 6), (970, 6)],
+    'D': [(197, 6), (464, 6), (769, 6), (926, 6)],
+    'E': [(279, 6), (502, 6), (796, 6), (1104, 6), (1253, 6)],
+    'F': [(343, 6), (758, 6), (1006, 6), (1241, 6)],
+    'G': [(287, 6), (470, 6), (653, 6), (944, 6)],
+    'H': [(266, 6), (490, 6), (665, 6), (874, 6), (1100, 6)],
+    'I': [(283, 6), (515, 6), (818, 6), (1112, 6)],
+    'J': [(298, 6), (643, 6), (889, 6), (1082, 6)],
+    'K': [(413, 6), (623, 6), (1052, 6)],
 }
 CUT_TOTAL = sum(l for v in CUTS.values() for _, l in v)
 NEW_TOTAL_FRAMES = TOTAL_FRAMES - CUT_TOTAL

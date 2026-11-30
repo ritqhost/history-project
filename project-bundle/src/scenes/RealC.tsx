@@ -12,10 +12,14 @@
 import React from 'react';
 import {Img, staticFile, useCurrentFrame} from 'remotion';
 import {CREAM, RED} from '../lib';
-import {RealScene, Beat, BgShot, WipeText, ease, easeIO} from '../kit';
+import {RealScene, Beat, BgShot, WipeText, ease, easeIO, cutFrame, cutLen} from '../kit';
 import {Cap, Strip, IconLabel, RiseIcon} from '../realparts';
 
-export const REAL_C_FRAMES = 990;
+// Item 41: shorter pauses (owner, item 38: 0.6 s -> 0.4 s). The scene below is written on the OLD timeline of 990 frames.
+// `CUTS_C` skips 6 still frames inside each pause (frames [start, start+6) are never shown). Same numbers as CUTS['C'] in gen_cues.py.
+const C_OLD = 990;
+const CUTS_C: ReadonlyArray<readonly [number, number]> = [[719, 6], [970, 6]];
+export const REAL_C_FRAMES = C_OLD - cutLen(CUTS_C); // 978
 
 const SHOTS: BgShot[] = [
   {src: 'hall', from: 0, dim: 0.5},
@@ -108,13 +112,14 @@ const C4: React.FC<{f: number}> = ({f}) => (
 
 /* ---------- the real scene ---------- */
 export const RealC: React.FC = () => {
-  const f = useCurrentFrame();
+  const n = useCurrentFrame();
+  const f = cutFrame(n, CUTS_C);
   return (
-    <RealScene shots={SHOTS} frame={f}>
+    <RealScene shots={SHOTS} frame={f} total={C_OLD}>
       <Beat f={f} from={0} to={205} leave={14}>{(lf) => <C1 f={lf} />}</Beat>
       <Beat f={f} from={213} to={505} leave={14}>{(lf) => <C2 f={lf} />}</Beat>
       <Beat f={f} from={513} to={709} leave={14}>{(lf) => <C3 f={lf} />}</Beat>
-      <Beat f={f} from={717} to={REAL_C_FRAMES} leave={0}>{(lf) => <C4 f={lf} />}</Beat>
+      <Beat f={f} from={717} to={C_OLD} leave={0}>{(lf) => <C4 f={lf} />}</Beat>
     </RealScene>
   );
 };

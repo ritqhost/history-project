@@ -17,10 +17,14 @@
 import React from 'react';
 import {Img, staticFile, useCurrentFrame} from 'remotion';
 import {CREAM, RED} from '../lib';
-import {RealScene, BgShot, WipeText, ease, easeIO} from '../kit';
+import {RealScene, BgShot, WipeText, ease, easeIO, cutFrame, cutLen} from '../kit';
 import {Cap, Strip, IconLabel, RiseIcon} from '../realparts';
 
-export const REAL_H_FRAMES = 1119;
+// Item 41: shorter pauses (owner, item 38: 0.6 s -> 0.4 s). The scene below is written on the OLD timeline of 1119 frames.
+// `CUTS_H` skips 6 still frames inside each pause (frames [start, start+6) are never shown). Same numbers as CUTS['H'] in gen_cues.py.
+const H_OLD = 1119;
+const CUTS_H: ReadonlyArray<readonly [number, number]> = [[266, 6], [490, 6], [665, 6], [874, 6], [1100, 6]];
+export const REAL_H_FRAMES = H_OLD - cutLen(CUTS_H); // 1089
 
 const SHOTS: BgShot[] = [
   {src: 'drill_h', from: 0, dim: 0.6},
@@ -205,9 +209,10 @@ const H5: React.FC<{f: number}> = ({f}) => {
 
 /* ---------- the real scene ---------- */
 export const RealH: React.FC = () => {
-  const f = useCurrentFrame();
+  const n = useCurrentFrame();
+  const f = cutFrame(n, CUTS_H);
   return (
-    <RealScene shots={SHOTS} frame={f}>
+    <RealScene shots={SHOTS} frame={f} total={H_OLD}>
       <Strip f={f} at={4} />
       <H1 f={f} />
       <H2 f={f} />

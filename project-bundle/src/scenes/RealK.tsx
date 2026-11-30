@@ -15,11 +15,15 @@
 import React from 'react';
 import {Img, staticFile, useCurrentFrame} from 'remotion';
 import {CREAM, RED} from '../lib';
-import {RealScene, BgShot, WipeText, ease, easeIO} from '../kit';
+import {RealScene, BgShot, WipeText, ease, easeIO, cutFrame, cutLen} from '../kit';
 import {Cap, IconLabel} from '../realparts';
 import {WORLD_LAND, WORLD_GRAT, WORLD_MOSCOW} from '../worldmap';
 
-export const REAL_K_FRAMES = 1071;
+// Item 41: shorter pauses (owner, item 38: 0.6 s -> 0.4 s). The scene below is written on the OLD timeline of 1071 frames.
+// `CUTS_K` skips 6 still frames inside each pause (frames [start, start+6) are never shown). Same numbers as CUTS['K'] in gen_cues.py.
+const K_OLD = 1071;
+const CUTS_K: ReadonlyArray<readonly [number, number]> = [[413, 6], [623, 6], [1052, 6]];
+export const REAL_K_FRAMES = K_OLD - cutLen(CUTS_K); // 1053
 
 const SHOTS: BgShot[] = [
   {src: 'village_k', from: 0, dim: 0.58},
@@ -147,9 +151,10 @@ const K3Icons: React.FC<{f: number}> = ({f}) => (
 
 /* ---------- the real scene ---------- */
 export const RealK: React.FC = () => {
-  const f = useCurrentFrame();
+  const n = useCurrentFrame();
+  const f = cutFrame(n, CUTS_K);
   return (
-    <RealScene shots={SHOTS} frame={f}>
+    <RealScene shots={SHOTS} frame={f} total={K_OLD}>
       <StripK f={f} at={640} />
       <K3Date f={f} />
       <K3Icons f={f} />

@@ -15,13 +15,17 @@
 import React from 'react';
 import {Img, staticFile, useCurrentFrame} from 'remotion';
 import {CREAM, RED} from '../lib';
-import {RealScene, BgShot, WipeText, ease, easeIO} from '../kit';
+import {RealScene, BgShot, WipeText, ease, easeIO, cutFrame, cutLen} from '../kit';
 import {Cap, Strip} from '../realparts';
 import {MAP} from '../mapdata';
 import {LABELS} from '../maplabels';
 import {CLIPS} from '../map1922';
 
-export const REAL_G_FRAMES = 972;
+// Item 41: shorter pauses (owner, item 38: 0.6 s -> 0.4 s). The scene below is written on the OLD timeline of 972 frames.
+// `CUTS_G` skips 6 still frames inside each pause (frames [start, start+6) are never shown). Same numbers as CUTS['G'] in gen_cues.py.
+const G_OLD = 972;
+const CUTS_G: ReadonlyArray<readonly [number, number]> = [[287, 6], [470, 6], [653, 6], [944, 6]];
+export const REAL_G_FRAMES = G_OLD - cutLen(CUTS_G); // 948
 
 const SHOTS: BgShot[] = [
   {src: 'village_g', from: 0, dim: 0.55},
@@ -171,9 +175,10 @@ const MapLayer: React.FC<{f: number}> = ({f}) => {
 
 /* ---------- the real scene ---------- */
 export const RealG: React.FC = () => {
-  const f = useCurrentFrame();
+  const n = useCurrentFrame();
+  const f = cutFrame(n, CUTS_G);
   return (
-    <RealScene shots={SHOTS} frame={f}>
+    <RealScene shots={SHOTS} frame={f} total={G_OLD}>
       <Strip f={f} at={4} />
       <G1 f={f} />
       <Timeline f={f} />
